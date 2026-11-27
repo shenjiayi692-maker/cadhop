@@ -40,6 +40,7 @@ async function open(file) {
   track('file_open', { ext });
   status(`Reading ${file.name} (${(file.size / 1048576).toFixed(1)} MB)…`);
   src = { name: file.name.replace(/\.[^.]+$/, ''), ext, buf: await file.arrayBuffer() };
+  $('scale').value = 'auto';
   await load();
 }
 
@@ -127,8 +128,8 @@ function show(obj) {
   view.holder.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(view.holder), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
   view.controls.target.copy(c); view.camera.position.copy(c).add(new THREE.Vector3(r * 1.8, r * 1.4, r * 2.3)); view.camera.near = r / 1000; view.camera.far = r * 100; view.camera.updateProjectionMatrix();
-  info();
   fillFormats();
+  info();
 }
 
 function stats(obj) {
@@ -138,11 +139,18 @@ function stats(obj) {
   const box = new THREE.Box3().setFromObject(obj); const s = box.getSize(new THREE.Vector3());
   return { tris, parts, s };
 }
+function exportScale() {
+  const selected = $('scale').value;
+  if (selected !== 'auto') return Number(selected);
+  return ['glb', 'gltf'].includes(src.ext) && $('format').value === 'stl' ? 1000 : 1;
+}
+
 function info() {
-  const { tris, parts, s } = stats(model.clone()); const k = +$('scale').value;
+  const { tris, parts, s } = stats(model.clone()); const k = exportScale();
   const f = (n) => (n * k).toLocaleString('en-US', { maximumFractionDigits: 2 });
-  const unit = CAD.includes(src.ext) || k !== 1 ? 'mm' : 'units (usually mm)';
-  $('info').innerHTML = `Size: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString('en-US')}</b> triangles · <b>${parts}</b> part${parts === 1 ? '' : 's'}`;
+  const format = $('format').value;
+  const unit = format === 'stl' ? 'mm (slicer interpretation)' : format === 'glb' ? 'm' : ['step', '3mf'].includes(format) ? 'mm' : 'units';
+  $('info').innerHTML = `Estimated export size: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString('en-US')}</b> triangles · <b>${parts}</b> part${parts === 1 ? '' : 's'}`;
 }
 
 function fillFormats() {
@@ -151,14 +159,14 @@ function fillFormats() {
   sel.value = list.includes(cur) ? cur : tool.dataset.out;
   $('download').textContent = 'Download ' + LABEL[sel.value];
 }
-$('format').addEventListener('change', () => { $('download').textContent = 'Download ' + LABEL[$('format').value]; });
+$('format').addEventListener('change', () => { $('download').textContent = 'Download ' + LABEL[$('format').value]; if (model) info(); });
 $('scale').addEventListener('change', () => model && info());
 if (tool.dataset.quality === 'true') $('qualityWrap').hidden = false;
 $('quality').addEventListener('change', () => src && CAD.includes(src.ext) && load());
 
 // ---------- export ----------
 function scaled() {
-  const g = new THREE.Group(); const k = +$('scale').value; g.scale.setScalar(k);
+  const g = new THREE.Group(); const k = exportScale(); g.scale.setScalar(k);
   g.add(model.clone()); g.updateMatrixWorld(true); return g;
 }
 function worldParts(root) {

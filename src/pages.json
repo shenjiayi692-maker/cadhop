@@ -305,13 +305,13 @@
     ],
     "steps": [
       "Drop your .glb file into the box.",
-      "Check the preview and size — scale it in your slicer if needed.",
+      "Check the estimated STL dimensions in millimetres. Use Scale to override the automatic conversion if needed.",
       "Click Download STL."
     ],
     "faq": [
       [
         "Why is my print the wrong size?",
-        "glTF is in metres while slicers read STL as millimetres. Tick 'metres to mm' before downloading to scale it by 1000."
+        "glTF is in metres while slicers read STL as millimetres. Automatic scale multiplies coordinates by 1000 for STL. Choose Keep size if the source already uses millimetre coordinates."
       ],
       [
         "Does it work with .gltf + .bin?",
