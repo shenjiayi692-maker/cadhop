@@ -1,0 +1,16 @@
+{
+  "name": "cadhop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Convert and view 3D/CAD files (STEP, STL, 3MF, OBJ, GLB) in the browser. Files never leave your computer.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "npm run build && python3 -m http.server 8090 --directory dist"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "occt-import-js": "0.0.23",
+    "three": "0.187.0"
+  }
+}

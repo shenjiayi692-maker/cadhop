@@ -1,0 +1,199 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { STLExporter } from 'three/addons/exporters/STLExporter.js';
+import { OBJExporter } from 'three/addons/exporters/OBJExporter.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { zipSync, strToU8 } from '/vendor/fflate.module.js';
+import { weld, write3mf, writeStep } from '/exporters.js';
+
+const $ = (id) => document.getElementById(id);
+const tool = $('tool');
+const ACCEPT = tool.dataset.accept.split(',');
+const ALL = ['step', 'stp', 'iges', 'igs', 'brep', 'stl', '3mf', 'obj', 'glb', 'gltf'];
+const CAD = ['step', 'stp', 'iges', 'igs', 'brep'];
+const LABEL = { stl: 'STL', '3mf': '3MF', obj: 'OBJ', glb: 'GLB', step: 'STEP' };
+const QUALITY = { coarse: [0.003, 0.8], normal: [0.001, 0.5], fine: [0.0001, 0.15] };
+
+let src = null; // { name, ext, buf }
+let model = null; // THREE.Object3D in file units
+let view = null;
+
+const status = (msg, cls = '') => { const s = $('status'); s.textContent = msg; s.className = 'status ' + cls; };
+const tick = () => new Promise((r) => setTimeout(r, 30));
+const track = (name, p = {}) => { try { window.gtag && window.gtag('event', name, p); } catch (e) {} };
+
+// ---------- file input ----------
+const drop = $('drop');
+['dragenter', 'dragover'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (ev) => ev.dataTransfer.files[0] && open(ev.dataTransfer.files[0]));
+$('file').addEventListener('change', (ev) => ev.target.files[0] && open(ev.target.files[0]));
+$('reset').addEventListener('click', () => { $('file').value = ''; $('file').click(); });
+
+async function open(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!ALL.includes(ext)) return status(`.${ext} files are not supported. Try STEP, STP, IGES, STL, 3MF, OBJ or GLB.`, 'err');
+  track('file_open', { ext });
+  status(`Reading ${file.name} (${(file.size / 1048576).toFixed(1)} MB)…`);
+  src = { name: file.name.replace(/\.[^.]+$/, ''), ext, buf: await file.arrayBuffer() };
+  await load();
+}
+
+async function load() {
+  try {
+    await tick();
+    model = await parse(src);
+    show(model);
+    const ok = ACCEPT.includes(src.ext) ? '' : ' (this page is for ' + ACCEPT.slice(0, 2).join('/').toUpperCase() + ' files, but this one works too)';
+    status(`Loaded ${src.name}.${src.ext}${ok}.`, 'ok');
+    track('file_loaded', { ext: src.ext });
+  } catch (e) {
+    console.error(e); model = null;
+    status('Could not read this file: ' + (e.message || e) + '. If it opens in other programs, please tell us via the feedback link.', 'err');
+    track('file_error', { ext: src.ext });
+  }
+}
+
+// ---------- parsing ----------
+let occtPromise = null;
+function occt() {
+  if (!occtPromise) occtPromise = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = '/vendor/occt-import-js.js';
+    s.onload = () => window.occtimportjs({ locateFile: (f) => '/vendor/' + f }).then(res, rej);
+    s.onerror = () => rej(new Error('CAD engine failed to load'));
+    document.head.appendChild(s);
+  });
+  return occtPromise;
+}
+
+async function parse({ ext, buf }) {
+  if (CAD.includes(ext)) {
+    status('Loading the CAD engine (about 7 MB, only the first time)…'); await tick();
+    const o = await occt();
+    status('Turning the solid into a mesh…'); await tick();
+    const [lin, ang] = QUALITY[$('quality').value] || QUALITY.normal;
+    const params = { linearUnit: 'millimeter', linearDeflectionType: 'bounding_box_ratio', linearDeflection: lin, angularDeflection: ang };
+    const data = new Uint8Array(buf);
+    const r = ext === 'brep' ? o.ReadBrepFile(data, params) : (ext === 'iges' || ext === 'igs') ? o.ReadIgesFile(data, params) : o.ReadStepFile(data, params);
+    if (!r.success || !r.meshes.length) throw new Error('no solids or surfaces found');
+    const g = new THREE.Group();
+    for (const m of r.meshes) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(m.attributes.position.array, 3));
+      if (m.attributes.normal) geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.attributes.normal.array, 3));
+      geo.setIndex(Array.from(m.index.array));
+      if (!m.attributes.normal) geo.computeVertexNormals();
+      const color = m.color ? new THREE.Color(m.color[0], m.color[1], m.color[2]) : new THREE.Color(0x8aa4c8);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, metalness: 0.1, roughness: 0.6, side: THREE.DoubleSide }));
+      mesh.name = m.name || 'part'; g.add(mesh);
+    }
+    return g;
+  }
+  if (ext === 'stl') {
+    const geo = new STLLoader().parse(buf); geo.computeVertexNormals();
+    return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x8aa4c8, roughness: 0.6, side: THREE.DoubleSide }));
+  }
+  if (ext === 'obj') return new OBJLoader().parse(new TextDecoder().decode(buf));
+  if (ext === '3mf') return new ThreeMFLoader().parse(buf);
+  if (ext === 'glb' || ext === 'gltf') return (await new GLTFLoader().parseAsync(buf, '')).scene;
+  throw new Error('unsupported');
+}
+
+// ---------- viewer ----------
+function show(obj) {
+  $('viewer').hidden = false; $('info').hidden = false; $('controls').hidden = false;
+  if (!view) {
+    const el = $('viewer');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    el.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 1e7);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
+    const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(1, 2, 3); camera.add(d); scene.add(camera);
+    const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+    const resize = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+    new ResizeObserver(resize).observe(el); resize();
+    const loop = () => { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }; loop();
+    view = { scene, camera, controls, holder: new THREE.Group() }; scene.add(view.holder);
+  }
+  view.holder.clear(); view.holder.add(obj);
+  // CAD and STL are usually Z-up; glTF is Y-up. Show Z-up files standing upright.
+  view.holder.rotation.x = ['glb', 'gltf', 'obj'].includes(src.ext) ? 0 : -Math.PI / 2;
+  view.holder.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(view.holder), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
+  view.controls.target.copy(c); view.camera.position.copy(c).add(new THREE.Vector3(r * 1.8, r * 1.4, r * 2.3)); view.camera.near = r / 1000; view.camera.far = r * 100; view.camera.updateProjectionMatrix();
+  info();
+  fillFormats();
+}
+
+function stats(obj) {
+  obj.updateMatrixWorld(true);
+  let tris = 0, parts = 0;
+  obj.traverse((m) => { if (m.isMesh) { parts++; const g = m.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+  const box = new THREE.Box3().setFromObject(obj); const s = box.getSize(new THREE.Vector3());
+  return { tris, parts, s };
+}
+function info() {
+  const { tris, parts, s } = stats(model.clone()); const k = +$('scale').value;
+  const f = (n) => (n * k).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const unit = CAD.includes(src.ext) || k !== 1 ? 'mm' : 'units (usually mm)';
+  $('info').innerHTML = `Size: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString('en-US')}</b> triangles · <b>${parts}</b> part${parts === 1 ? '' : 's'}`;
+}
+
+function fillFormats() {
+  const sel = $('format'); const list = tool.dataset.outputs.split(','); const cur = sel.value;
+  sel.innerHTML = list.map((x) => `<option value="${x}">${LABEL[x]}</option>`).join('');
+  sel.value = list.includes(cur) ? cur : tool.dataset.out;
+  $('download').textContent = 'Download ' + LABEL[sel.value];
+}
+$('format').addEventListener('change', () => { $('download').textContent = 'Download ' + LABEL[$('format').value]; });
+$('scale').addEventListener('change', () => model && info());
+if (tool.dataset.quality === 'true') $('qualityWrap').hidden = false;
+$('quality').addEventListener('change', () => src && CAD.includes(src.ext) && load());
+
+// ---------- export ----------
+function scaled() {
+  const g = new THREE.Group(); const k = +$('scale').value; g.scale.setScalar(k);
+  g.add(model.clone()); g.updateMatrixWorld(true); return g;
+}
+function worldParts(root) {
+  const parts = []; const v = new THREE.Vector3();
+  root.traverse((m) => {
+    if (!m.isMesh) return;
+    const p = m.geometry.attributes.position, idx = m.geometry.index; const soup = [];
+    const n = idx ? idx.count : p.count;
+    for (let i = 0; i < n; i++) { v.fromBufferAttribute(p, idx ? idx.getX(i) : i).applyMatrix4(m.matrixWorld); soup.push(v.x, v.y, v.z); }
+    parts.push({ name: m.name, ...weld(soup) });
+  });
+  return parts;
+}
+function save(data, ext, mime) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime }));
+  a.download = `${src.name}.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$('download').addEventListener('click', async () => {
+  if (!model) return;
+  const fmt = $('format').value; const btn = $('download'); btn.disabled = true;
+  status(`Writing ${LABEL[fmt]}…`); await tick();
+  try {
+    const root = scaled();
+    if (fmt === 'stl') save(new STLExporter().parse(root, { binary: true }), 'stl', 'model/stl');
+    else if (fmt === 'obj') save(new OBJExporter().parse(root), 'obj', 'text/plain');
+    else if (fmt === 'glb') save(await new GLTFExporter().parseAsync(root, { binary: true }), 'glb', 'model/gltf-binary');
+    else if (fmt === '3mf') save(write3mf(worldParts(root), zipSync, strToU8), '3mf', 'model/3mf');
+    else if (fmt === 'step') {
+      const parts = worldParts(root); const all = { positions: [], indices: [] };
+      for (const p of parts) { const o = all.positions.length / 3; all.positions.push(...p.positions); for (const i of p.indices) all.indices.push(i + o); }
+      if (all.indices.length / 3 > 300000) throw new Error('more than 300,000 triangles — simplify the mesh first');
+      save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
+    }
+    status(`Done — ${src.name}.${fmt} is in your downloads.`, 'ok');
+    track('file_download', { from: src.ext, to: fmt });
+  } catch (e) { console.error(e); status('Export failed: ' + (e.message || e), 'err'); }
+  btn.disabled = false;
+});

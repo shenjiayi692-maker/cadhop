@@ -1,0 +1,358 @@
+[
+  {
+    "slug": "",
+    "kw": "3d file converter",
+    "title": "Free 3D File Converter & Viewer — Unlimited, No Upload",
+    "h1": "Convert and view 3D files in your browser",
+    "description": "Free online 3D converter and viewer with no daily limits. Open STEP, IGES, STL, 3MF, OBJ and GLB files, check dimensions, export to STL, 3MF, OBJ, GLB or STEP. No upload.",
+    "lead": "Drop a CAD or mesh file. You get a 3D preview with the part's size, then download it in the format you need. Everything runs on your device — nothing is uploaded.",
+    "kind": "convert",
+    "accept": [
+      "step",
+      "stp",
+      "iges",
+      "igs",
+      "brep",
+      "stl",
+      "3mf",
+      "obj",
+      "glb",
+      "gltf"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb",
+      "step"
+    ],
+    "steps": [
+      "Drop your 3D or CAD file into the box (or click to choose it).",
+      "Rotate the preview and check the size shown under it.",
+      "Pick an output format and click Download."
+    ],
+    "faq": [
+      [
+        "Are my files uploaded?",
+        "No. The conversion runs in your browser with WebAssembly. Your file is never sent to a server, so it is safe for client or unreleased parts."
+      ],
+      [
+        "Which formats can I open?",
+        "STEP (.step, .stp), IGES (.iges, .igs), BREP, STL (binary and ASCII), 3MF, OBJ and glTF/GLB."
+      ],
+      [
+        "Is there a file size limit?",
+        "There is no fixed limit; it depends on your computer's memory. Files of a few hundred MB usually work on a desktop browser."
+      ]
+    ]
+  },
+  {
+    "slug": "3mf-to-stl",
+    "kw": "3mf to stl",
+    "title": "3MF to STL Converter — Free & Unlimited, No Upload",
+    "h1": "Convert 3MF to STL",
+    "description": "Convert .3mf files from Bambu Studio, PrusaSlicer, Cura or Windows 3D Builder to STL for free. Runs in your browser — no upload, no sign-up, no limits.",
+    "lead": "Slicer project saved as .3mf but another program only takes STL? Drop the 3MF here. Every object on the plate is kept in place and merged into one STL, or you can keep them as separate parts in OBJ or GLB.",
+    "kind": "convert",
+    "accept": [
+      "3mf"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "obj",
+      "glb"
+    ],
+    "steps": [
+      "Drop your .3mf file into the box.",
+      "Check the preview and the overall size of the plate.",
+      "Click Download STL."
+    ],
+    "faq": [
+      [
+        "Why convert 3MF to STL?",
+        "3MF is the default project format of Bambu Studio, PrusaSlicer and Windows 3D Builder. Many older slicers, CNC/CAM tools and online print services still only accept STL."
+      ],
+      [
+        "Are colors and print settings kept?",
+        "No. STL only stores geometry, so colors, materials and slicer settings are dropped. Use GLB if you need to keep colors."
+      ],
+      [
+        "Do multiple objects stay in position?",
+        "Yes. All objects and their placement on the build plate are kept in the exported file."
+      ]
+    ]
+  },
+  {
+    "slug": "step-to-stl",
+    "kw": "step to stl",
+    "title": "STEP to STL Converter — Free & Unlimited, No Upload (STP to STL)",
+    "h1": "Convert STEP (.step / .stp) to STL",
+    "description": "Convert STEP and STP CAD files to STL for 3D printing, free and in your browser. Choose mesh quality, check dimensions, download. Files are never uploaded. No daily limits.",
+    "lead": "Got a STEP file from a CAD program or a supplier and need an STL for your slicer? Drop it here. The solid is turned into a triangle mesh on your computer, and you can choose finer or coarser triangles.",
+    "kind": "convert",
+    "accept": [
+      "step",
+      "stp",
+      "iges",
+      "igs",
+      "brep"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "quality": true,
+    "steps": [
+      "Drop your .step or .stp file into the box.",
+      "Pick a mesh quality: Fine for small curved parts, Normal for most prints.",
+      "Check the size in the preview, then click Download STL."
+    ],
+    "faq": [
+      [
+        "Is STEP to STL lossless?",
+        "No. STEP stores exact curved surfaces; STL approximates them with flat triangles. Choose Fine quality for smoother curves, at the cost of a bigger file."
+      ],
+      [
+        "What units does the STL use?",
+        "STL has no units. The values are written in the STEP file's units, which is millimetres for almost all files. Your slicer will read them as millimetres."
+      ],
+      [
+        "Can it open IGES files too?",
+        "Yes, .iges and .igs files work the same way."
+      ]
+    ]
+  },
+  {
+    "slug": "stl-to-step",
+    "kw": "stl to step",
+    "title": "STL to STEP Converter — Free & Unlimited, No Upload (STL to STP)",
+    "h1": "Convert STL to STEP (.step / .stp)",
+    "description": "Convert STL meshes to STEP files that open in Fusion, SolidWorks, FreeCAD and Onshape. Free, runs in your browser, no upload. No daily limits.",
+    "lead": "Need to bring an STL into a CAD program that only imports STEP? Drop it here. You get a STEP file made of the mesh's triangles (a faceted solid) that CAD programs can open, measure and use as a reference.",
+    "kind": "convert",
+    "accept": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb",
+      "gltf"
+    ],
+    "out": "step",
+    "outputs": [
+      "step"
+    ],
+    "steps": [
+      "Drop your .stl file into the box.",
+      "Check the preview and triangle count (very large meshes make heavy STEP files).",
+      "Click Download STEP."
+    ],
+    "faq": [
+      [
+        "Will I get smooth editable surfaces?",
+        "No. Every triangle becomes a flat face, because an STL does not contain the original curves. You can measure it, align parts to it, or cut and combine it in CAD, but you cannot change a hole's diameter as a feature."
+      ],
+      [
+        "Which programs open the result?",
+        "The file is written as a STEP AP214 faceted solid. It opens in FreeCAD, Fusion, SolidWorks, Onshape and most CAD viewers."
+      ],
+      [
+        "My STEP is huge — why?",
+        "STEP is a text format and stores every triangle. Reduce the mesh in your modelling software first if it has more than a few hundred thousand triangles."
+      ]
+    ]
+  },
+  {
+    "slug": "step-file-viewer",
+    "kw": "step file viewer",
+    "title": "STEP File Viewer Online — Open STP & IGES Files Free, No Upload",
+    "h1": "Free online STEP file viewer",
+    "description": "Open .step, .stp and .iges files in your browser without CAD software. Rotate, zoom and check the size of the part. No sign-up, files are never uploaded.",
+    "lead": "No CAD program on this computer? Drop a STEP or STP file to see it in 3D, check its overall size, and list its parts. Nothing is uploaded.",
+    "kind": "view",
+    "accept": [
+      "step",
+      "stp",
+      "iges",
+      "igs",
+      "brep"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "steps": [
+      "Drop your .step or .stp file into the box.",
+      "Drag to rotate, scroll to zoom, right-drag to pan.",
+      "Read the size under the preview, or download the model as STL or GLB."
+    ],
+    "faq": [
+      [
+        "Do I need to install anything?",
+        "No. The viewer runs in Chrome, Edge, Firefox and Safari on desktop."
+      ],
+      [
+        "Is it safe for confidential parts?",
+        "Yes. The file is read on your own computer; it is never sent anywhere."
+      ],
+      [
+        "Can I measure the part?",
+        "The overall size (bounding box) is shown in millimetres. Point-to-point measuring is planned."
+      ]
+    ]
+  },
+  {
+    "slug": "stl-viewer",
+    "kw": "stl viewer",
+    "title": "STL Viewer Online — Open STL Files Free in Your Browser",
+    "h1": "Free online STL viewer",
+    "description": "View STL files online for free. Rotate, zoom, check size in mm and triangle count before printing. Works with binary and ASCII STL. No upload.",
+    "lead": "Drop an STL to check it before you print: see it in 3D, read its size in millimetres and its triangle count. Nothing is uploaded.",
+    "kind": "view",
+    "accept": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb",
+      "gltf"
+    ],
+    "out": "3mf",
+    "outputs": [
+      "3mf",
+      "obj",
+      "glb",
+      "step"
+    ],
+    "steps": [
+      "Drop your .stl file into the box.",
+      "Drag to rotate, scroll to zoom, right-drag to pan.",
+      "Check the size and triangle count shown under the preview."
+    ],
+    "faq": [
+      [
+        "Binary or ASCII STL?",
+        "Both work."
+      ],
+      [
+        "Why is my model tiny or huge?",
+        "STL has no units. Most files are in millimetres; if the size looks 25.4× off, the file was saved in inches."
+      ],
+      [
+        "Can I convert it too?",
+        "Yes, pick a format below the preview and click Download."
+      ]
+    ]
+  },
+  {
+    "slug": "obj-to-stl",
+    "kw": "obj to stl",
+    "title": "OBJ to STL Converter — Free & Unlimited, No Upload",
+    "h1": "Convert OBJ to STL",
+    "description": "Convert Wavefront .obj models to STL for 3D printing. Free, in your browser, no upload or sign-up. No daily limits.",
+    "lead": "Drop an .obj model. All of its parts are merged into one STL ready for your slicer.",
+    "kind": "convert",
+    "accept": [
+      "obj"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "glb",
+      "step"
+    ],
+    "steps": [
+      "Drop your .obj file into the box.",
+      "Check the preview and size.",
+      "Click Download STL."
+    ],
+    "faq": [
+      [
+        "Are textures kept?",
+        "No, STL only stores geometry. Choose GLB to keep the model for viewing on the web."
+      ],
+      [
+        "My OBJ has an .mtl file — do I need it?",
+        "Not for STL. The .mtl only holds colors and textures."
+      ]
+    ]
+  },
+  {
+    "slug": "glb-to-stl",
+    "kw": "glb to stl",
+    "title": "GLB to STL Converter — Free & Unlimited, No Upload (glTF to STL)",
+    "h1": "Convert GLB / glTF to STL",
+    "description": "Convert .glb and .gltf models to STL for 3D printing. Free, runs in your browser, files never uploaded. No daily limits.",
+    "lead": "Drop a .glb model (from Sketchfab, Blender, an AI 3D generator or a game asset) and download a single STL for printing.",
+    "kind": "convert",
+    "accept": [
+      "glb",
+      "gltf"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "step"
+    ],
+    "steps": [
+      "Drop your .glb file into the box.",
+      "Check the preview and size — scale it in your slicer if needed.",
+      "Click Download STL."
+    ],
+    "faq": [
+      [
+        "Why is my print the wrong size?",
+        "glTF is in metres while slicers read STL as millimetres. Tick 'metres to mm' before downloading to scale it by 1000."
+      ],
+      [
+        "Does it work with .gltf + .bin?",
+        "Use a single .glb file. Separate .gltf with external .bin files is not supported yet."
+      ]
+    ]
+  },
+  {
+    "slug": "stl-to-3mf",
+    "kw": "stl to 3mf",
+    "title": "STL to 3MF Converter — Free & Unlimited, No Upload",
+    "h1": "Convert STL to 3MF",
+    "description": "Convert STL files to 3MF for Bambu Studio, PrusaSlicer and Windows 3D Builder. Smaller files, units included. Free, in your browser. No daily limits.",
+    "lead": "Drop an STL and get a 3MF with millimetre units set, typically much smaller than the STL.",
+    "kind": "convert",
+    "accept": [
+      "stl",
+      "obj",
+      "glb",
+      "gltf",
+      "step",
+      "stp"
+    ],
+    "out": "3mf",
+    "outputs": [
+      "3mf"
+    ],
+    "steps": [
+      "Drop your .stl file into the box.",
+      "Check the preview and size.",
+      "Click Download 3MF."
+    ],
+    "faq": [
+      [
+        "Why use 3MF instead of STL?",
+        "3MF stores units, keeps files compressed and is the native format of modern slicers."
+      ],
+      [
+        "Are print settings added?",
+        "No, the 3MF holds only the model. Your slicer adds its own settings."
+      ]
+    ]
+  }
+]

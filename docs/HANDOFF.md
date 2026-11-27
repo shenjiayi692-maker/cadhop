@@ -1,0 +1,72 @@
+# 3D Convert（临时名）— 交接
+
+## 是什么
+纯前端 3D/CAD 格式转换 + 查看站。STEP/STP/IGES/BREP/STL/3MF/OBJ/GLB 读入，导出 STL/3MF/OBJ/GLB/STEP。文件不上传。
+选词依据：`~/Projects/哥飞知识库/第三轮选词-新词与查看器-2026-11-26.md`（样板站 convert3d.org，美国自然流量约 23.5K/月，"每对格式一页"）。
+
+## 结构（仿 geounpack2）
+- `src/pages.json`：每页一条（slug、标题、说明、可接受格式、默认输出、FAQ）。加页=加一条。
+- `src/app.js`：读文件、three.js 预览、导出；STEP/IGES 用 occt-import-js（wasm 7.3MB，首次加载）。
+- `src/exporters.js`：3MF 与 STEP 写出器（STEP 为 AP214 平面三角面实体，封闭网格→MANIFOLD_SOLID_BREP）。
+- `scripts/build.mjs`：生成 `dist/`。环境变量：`SITE_URL`（正式域名）、`BRAND`（品牌名）、`NOINDEX=1`（预览不收录）、`OUT`（输出目录）。
+- 测试：`node scripts/test-writers.mjs`（STEP 写出后用 OCCT 读回核尺寸）；`node scripts/smoke-browser.cjs`（需 playwright，无头浏览器端到端：STEP→STL/3MF/OBJ/GLB、装配体、IGES、STL→3MF→STL→STEP、GLB 缩放×1000），均要求 failures: 0。
+
+## 状态（2026-11-26）
+- 9 页首版完成，两套测试全过。截图核过预览与尺寸显示。
+- 未做：域名、品牌名、Cloudflare 部署、GA/统计、Search Console、隐私页、反馈入口。
+- 已知限制：STL→STEP 为三角面片（页面已说明）；.gltf 外挂 .bin 不支持；大 STEP 在主线程网格化会卡几秒（后续可移到 Web Worker）。
+
+## 下一步
+1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
+2. 上线后提交 sitemap 到 Search Console；按《出海网站实操手册》发布检查走一遍。
+3. 第二批页面（按 Semrush 量×KD）：stl-to-obj、glb-to-obj、gcode-to-stl、sldprt-to-stl（需确认可行）、dxf viewer、gerber viewer、iges-to-stl、step-to-obj。
+
+## 进度日志
+### 2026-11-26 第 1 步：品牌名与域名（候选已出；Jiayi 要求先补立项复核，见下节）
+- 查询方式：Verisign RDAP（`rdap.verisign.com/com/v1/domain/<名>.com`，404=未注册）。查询时间 2026-11-26。
+- 5 个候选（.com 当时均未注册）：
+  1. **CadHop** — cadhop.com（推荐：6 字母、好拼好记，"在格式间跳转"，不局限网格或 STEP）
+  2. Meshverter — meshverter.com（mesh+converter，含义直白，但偏网格，STEP 用户感知弱）
+  3. CadMorph — cadmorph.com
+  4. Partverter — partverter.com（part 贴合机械零件用户）
+  5. CadVerto — cadverto.com
+- 被排除：meshport/stepshift/modelswap/cadport 等 30 个 .com 已被注册；避开与样板站 convert3d.org 相近的名字（防混淆）。
+- 注意：RDAP 只说明未注册，不排除注册局溢价价；结账时核对首年和续费价格。
+- 待办：Jiayi 选名 → 自行在注册商购买（建议直接在 Cloudflare Registrar 买，DNS 省一步）→ 告知后进入第 2 步部署。
+
+### 2026-11-26 立项复核（按《出海网站实操手册》选题卡第 3–5 步补做）
+**第 3 步 竞品实测**（同一测试件：CAx-IF 标准装配体 as1-oc-214.stp，434KB；内置浏览器，美国英文页）
+| 竞品 | 处理方式 | 结果 | 可复现缺陷 / 变现方式 |
+|---|---|---|---|
+| convert3d.org/step-to-stl | 浏览器本地（网络只见统计请求） | 约 3 秒转完，装配体完整，可选源单位、旋转 | **免费版每天限 1 次转换下载**（定价页 Free=Daily limit 1 credit/file）；之后 $18/3 次或 Pro $29/月。→ 证明有人为此付费；它的付费墙就是我们的切入口 |
+| imagetostl.com/convert/file/step/to/stl | **上传到服务器**（页面自述），单文件 ≤500MB，批量 200 | 转换正确，有预览 | AdSense 一页 14 个广告位；**第一次点"Convert"先弹全屏插页广告**并尝试开第三方广告标签页，转换没有开始，要关广告再点一次；底部常驻广告 |
+| 3dviewer.net | 浏览器本地，开源 | 查看效果最好，显示尺寸/单位 | 是查看器不是转换页：导出藏在工具栏；没有 STL→STEP；没有"每对格式一页"的落地页 |
+
+**差异定位（据实测修正）：** "文件不上传"不能当主卖点（convert3d.org 也是本地）。主卖点改为：**免费不限次数 + 本地处理不上传 + 无插页广告**。分别对应 convert3d 的每日 1 次、imagetostl 的上传和插页。
+→ 待改：首页与各页标题/首屏文案把"Unlimited, free"放到"No upload"前面（部署前改）。
+
+**第 4 步 收入账（粗算，RPM 为假设值，未核实）**
+- 广告：假设工具页 RPM $2–8/千次访问。新站 6 个月内做到 5K–10K 访问/月 → 约 $10–80/月；做到 convert3d 的量级（约 23.5K/月）→ 约 $50–190/月。
+- 付费：convert3d 的 $18/3 次、$29/月 定价说明有付费意愿；我们首版不收费，等出现重复大量使用再测批量付费。
+- 成本：纯前端，Cloudflare Pages 免费额度；域名约 $10/年。交付边际成本≈0。
+- 结论：慢慢养的小收入站，成本极低，可接受。
+
+**第 5 步 立项一行**
+用户为什么点我：搜 step to stl / 3mf to stl 的 3D 打印和机械用户，嫌 convert3d 每天只能免费下 1 次、imagetostl 要上传还弹插页；我们免费不限次、本地处理、无插页。
+第一批用户：Reddit r/3Dprinting、r/cad、r/fusion360 里"怎么把 STEP 转 STL"的提问帖，用真实场景演示一次。
+每次交付成本：≈0（浏览器本地计算）。
+**放弃条件：** 上线 8 周核心页（step-to-stl、3mf-to-stl、stl-to-step）在 Search Console 仍无曝光 → 先查抓取/收录；12 周后每周总展示仍 <1000 且无点击 → 停止扩页，只保留不维护。预期按"1–3 个月看到稳定展示"，不按新词站 3–5 天判断。
+
+**Trends（Jiayi 2026-11-26 手动查看）：** 美国近 5 年 step to stl / 3mf to stl / stl to step 曲线呈波动状态，未见持续下滑。
+
+**复核结论：** 需求、差异、变现三项都有实测证据，可以进入买域名。Trends 已确认无持续下滑。→ 立项通过，进入选名买域名。
+
+### 2026-11-26 域名策略（按哥飞知识库）
+- 知识库两种做法：①关键词域名（《一个关键词一个域名》《养网站防老第7步》，顺序 关键词.com → 加横杠.com → .net），适合单一关键词站；②品牌词域名（《Fast3D.io 为什么用小词做域名》），站内覆盖多个大词、短期拿不到大词时，起一个独一无二、有意义的品牌名，各页用标题/描述/H1 覆盖关键词。
+- 本站是"每对格式一页"（首版 9 页、计划 20+），属②。可注册的关键词域名 stl-to-step.com 只对应一对格式；3d-file-converter.com 是泛词，像 convert3d 的同义词，无法形成品牌搜索。手册复核也指出"精确匹配域名有固定权重"缺官方依据。→ 用品牌词。
+- **推荐 CadHop（cadhop.com）**：网上没有同名网站/产品；6 字母；含 CAD，"hop"=在格式间跳。小缺点：CAD 也是加元缩写，搜带空格的 "cad hop" 会出汇率页，品牌词以一个词 "cadhop" 传播即可。
+- 备选 Meshverter。**剔除 CadVerto**：与 Theorem Solutions 的 CAD 转换产品商标 CADverter 过近。
+- 待 Jiayi 购买 cadhop.com（建议 Cloudflare Registrar，买前看首年/续费价）。
+
+### 第二批页面（来自选词线 2026-11-26，首版上线后再做）
+按量×KD 与实现难度排序：image-to-stl 4.4K/20 · png-to-stl 2.4K/28 → lithophane-maker 3.6K/40（CPC $3.6）→ svg-to-stl 1.9K/24 → svg-to-dxf 1.9K/17 · dxf-to-svg 880/12（与 dxf viewer 同做）→ stl-to-obj、glb-to-obj → gcode-viewer 1.0K/18。均可纯前端实现，受众相同。原"下一步 3"中的列表合并到这里，逐页先写清独立解决什么问题再生成。

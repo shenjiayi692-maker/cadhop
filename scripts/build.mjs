@@ -1,0 +1,61 @@
+// Static site generator: one working tool page per entry in src/pages.json.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const NOINDEX = process.env.NOINDEX === '1';
+const SITE = (process.env.SITE_URL || 'https://cadhop.com').replace(/\/$/, '');
+const BRAND = process.env.BRAND || 'CadHop';
+const src = path.join(root, 'src'), dist = path.resolve(process.env.OUT || path.join(root, 'dist')), nm = path.join(root, 'node_modules');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pages = JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8'));
+const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
+
+try { fs.rmSync(dist, { recursive: true, force: true }); } catch { /* no delete permission: overwrite in place */ }
+const cp = (from, to) => { fs.mkdirSync(path.dirname(path.join(dist, to)), { recursive: true }); fs.copyFileSync(from, path.join(dist, to)); };
+const t = path.join(nm, 'three');
+cp(path.join(t, 'build/three.module.js'), 'vendor/three/three.module.js');
+cp(path.join(t, 'build/three.core.js'), 'vendor/three/three.core.js');
+for (const f of ['controls/OrbitControls.js', 'loaders/STLLoader.js', 'loaders/OBJLoader.js', 'loaders/3MFLoader.js', 'loaders/GLTFLoader.js',
+  'exporters/STLExporter.js', 'exporters/OBJExporter.js', 'exporters/GLTFExporter.js', 'libs/fflate.module.js', 'utils/BufferGeometryUtils.js', 'utils/SkeletonUtils.js'])
+  cp(path.join(t, 'examples/jsm', f), 'vendor/three/addons/' + f);
+cp(path.join(nm, 'three/examples/jsm/libs/fflate.module.js'), 'vendor/fflate.module.js');
+for (const f of ['occt-import-js.js', 'occt-import-js.wasm']) cp(path.join(nm, 'occt-import-js/dist', f), 'vendor/' + f);
+for (const f of ['app.js', 'exporters.js', 'styles.css']) cp(path.join(src, f), f);
+for (const f of fs.readdirSync(path.join(root, 'public'))) cp(path.join(root, 'public', f), f);
+
+const url = (p) => `${SITE}/${p.slug ? p.slug + '/' : ''}`;
+const nav = ['3mf-to-stl', 'step-to-stl', 'stl-to-step', 'step-file-viewer', 'stl-viewer']
+  .map((s) => pages.find((p) => p.slug === s)).map((p) => `<a href="/${p.slug}/">${esc(p.kw.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/Stl|Step|3mf|Obj|Glb/g, (m) => m.toUpperCase()))}</a>`).join('');
+
+for (const p of pages) {
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: url(p), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: p.description },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ];
+  const accLabel = [...new Set(p.accept.map((x) => ({ stp: 'step', igs: 'iges' }[x] || x)))].slice(0, 3).map((x) => x.toUpperCase()).join(' / ');
+  const vars = {
+    title: esc(p.title), description: esc(p.description), canonical: url(p), brand: esc(BRAND), nav,
+    robots: NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : '',
+    jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
+    h1: esc(p.h1), h1lower: esc(p.h1.charAt(0).toLowerCase() + p.h1.slice(1)), lead: esc(p.lead),
+    accept: p.accept.join(','), acceptAttr: p.accept.map((x) => '.' + x).join(','), acceptLabel: accLabel,
+    out: p.out, outputs: p.outputs.join(','), kind: p.kind, quality: p.quality ? 'true' : 'false',
+    steps: p.steps.map((s) => `<li>${esc(s)}</li>`).join(''),
+    faq: p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
+    related: pages.filter((x) => x !== p).map((x) => `<li><a href="/${x.slug}${x.slug ? '/' : ''}">${esc(x.h1)}</a></li>`).join(''),
+  };
+  const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
+  const dir = path.join(dist, p.slug); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), html);
+}
+
+// licenses page
+const lic = ['three/LICENSE', 'occt-import-js/LICENSE.md', 'occt-import-js/dist/license.occt.txt', 'fflate/LICENSE']
+  .map((f) => path.join(nm, f)).filter(fs.existsSync).map((f) => `<h2>${esc(path.relative(nm, f))}</h2><pre>${esc(fs.readFileSync(f, 'utf8'))}</pre>`).join('');
+fs.mkdirSync(path.join(dist, 'licenses'), { recursive: true });
+fs.writeFileSync(path.join(dist, 'licenses/index.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open-source licenses | ${esc(BRAND)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><main><h1>Open-source licenses</h1><p>This site runs three.js (MIT), occt-import-js (LGPL-2.1, built on Open CASCADE Technology, LGPL-2.1 with exception) and fflate (MIT), loaded unmodified as separate files.</p>${lic}<p><a href="/">Back</a></p></main>`);
+
+fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${url(p)}</loc></url>`).join('')}</urlset>\n`);
+console.log(`built ${pages.length} pages → dist/ (SITE=${SITE}${NOINDEX ? ', noindex' : ''})`);
