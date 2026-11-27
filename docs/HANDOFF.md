@@ -1,4 +1,4 @@
-# 3D Convert（临时名）— 交接
+# CadHop（cadhop.com）— 交接
 
 ## 是什么
 纯前端 3D/CAD 格式转换 + 查看站。STEP/STP/IGES/BREP/STL/3MF/OBJ/GLB 读入，导出 STL/3MF/OBJ/GLB/STEP。文件不上传。
@@ -66,7 +66,17 @@
 - 本站是"每对格式一页"（首版 9 页、计划 20+），属②。可注册的关键词域名 stl-to-step.com 只对应一对格式；3d-file-converter.com 是泛词，像 convert3d 的同义词，无法形成品牌搜索。手册复核也指出"精确匹配域名有固定权重"缺官方依据。→ 用品牌词。
 - **推荐 CadHop（cadhop.com）**：网上没有同名网站/产品；6 字母；含 CAD，"hop"=在格式间跳。小缺点：CAD 也是加元缩写，搜带空格的 "cad hop" 会出汇率页，品牌词以一个词 "cadhop" 传播即可。
 - 备选 Meshverter。**剔除 CadVerto**：与 Theorem Solutions 的 CAD 转换产品商标 CADverter 过近。
-- 待 Jiayi 购买 cadhop.com（建议 Cloudflare Registrar，买前看首年/续费价）。
+- ✅ 2026-11-27 Jiayi 已购买 cadhop.com。
 
 ### 第二批页面（来自选词线 2026-11-26，首版上线后再做）
 按量×KD 与实现难度排序：image-to-stl 4.4K/20 · png-to-stl 2.4K/28 → lithophane-maker 3.6K/40（CPC $3.6）→ svg-to-stl 1.9K/24 → svg-to-dxf 1.9K/17 · dxf-to-svg 880/12（与 dxf viewer 同做）→ stl-to-obj、glb-to-obj → gcode-viewer 1.0K/18。均可纯前端实现，受众相同。原"下一步 3"中的列表合并到这里，逐页先写清独立解决什么问题再生成。
+
+### 2026-11-27 第 2 步：部署准备（进行中）
+- ✅ 首屏文案按复核改：各转换页标题 "Free & Unlimited, No Upload"，转换页描述加 "No daily limits."，上传框加 "free, no limits"。首页标题 "Free 3D File Converter & Viewer — Unlimited, No Upload"。
+- ✅ build.mjs 默认 SITE_URL=https://cadhop.com、BRAND=CadHop（防止漏配环境变量时 canonical 指向 example.com）；package.json name=cadhop。
+- ✅ 正式构建检查：9 页 canonical 均为 https://cadhop.com/…，无 noindex，robots.txt 指向 sitemap，sitemap 不含 /licenses/。
+- ✅ 测试：test-writers failures: 0；smoke-browser（无头 Chrome 端到端）failures: 0（本机无 playwright，在云端工作区跑）。
+- ✅ 本地 git 首个提交 4995e73（在云端工作区，源码不含 node_modules/dist/samples）。
+- ✅ GitHub 私有仓库 shenjiayi692-maker/cadhop（Jiayi 2026-11-27 建），已推送 main = 4995e73。此后以仓库为源码准，本文件夹同步保留。
+- ⏳ Cloudflare Pages：Jiayi 已登录；GitHub 已授权（Cloudflare Pages app 能看到 cadhop 仓库）。项目配置已填（名 cadhop、分支 main、构建 `npm run build`、输出 `dist`），两次点 Save and Deploy 失败：创建项目的请求 net::ERR_NETWORK_IO_SUSPENDED（浏览器面板隐藏时被挂起）、项目未建成。待面板显示后重试。
+- 之后：Cloudflare Pages 连接该仓库（构建命令 `npm run build`，输出 `dist`，Node 20+），绑定 cadhop.com，www → 裸域 301。
