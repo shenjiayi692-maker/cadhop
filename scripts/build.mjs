@@ -56,6 +56,9 @@ const lic = ['three/LICENSE', 'occt-import-js/LICENSE.md', 'occt-import-js/dist/
 fs.mkdirSync(path.join(dist, 'licenses'), { recursive: true });
 fs.writeFileSync(path.join(dist, 'licenses/index.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open-source licenses | ${esc(BRAND)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><main><h1>Open-source licenses</h1><p>This site runs three.js (MIT), occt-import-js (LGPL-2.1, built on Open CASCADE Technology, LGPL-2.1 with exception) and fflate (MIT), loaded unmodified as separate files.</p>${lic}<p><a href="/">Back</a></p></main>`);
 
+// 404 page: its presence makes Cloudflare Pages return real 404s instead of serving the home page for unknown paths
+fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | ${esc(BRAND)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/">${esc(BRAND)}</a></header><main><h1>Page not found</h1><p>This page doesn't exist. Try one of the free converters:</p><ul>${pages.map((p) => `<li><a href="/${p.slug}${p.slug ? '/' : ''}">${esc(p.h1)}</a></li>`).join('')}</ul></main></html>`);
+
 fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${url(p)}</loc></url>`).join('')}</urlset>\n`);
 console.log(`built ${pages.length} pages → dist/ (SITE=${SITE}${NOINDEX ? ', noindex' : ''})`);
