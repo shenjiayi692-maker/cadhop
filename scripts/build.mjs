@@ -66,4 +66,22 @@ fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><m
 
 fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${url(p)}</loc></url>`).join('')}<url><loc>${SITE}/privacy/</loc></url></urlset>\n`);
+// Cache busting: our own scripts and styles are requested with ?v=<content hash>, so a visitor never gets
+// a new page with an old cached script (Cloudflare adds a browser cache time to them).
+{
+  const crypto = await import('node:crypto');
+  const own = ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'styles.css'];
+  const v = crypto.createHash('sha1').update(own.map((f) => fs.readFileSync(path.join(src, f))).join('\0')).digest('hex').slice(0, 10);
+  const appPath = path.join(dist, 'app.js');
+  let app = fs.readFileSync(appPath, 'utf8');
+  for (const f of ['relief.js', 'exporters.js']) app = app.replace(`from '/${f}'`, `from '/${f}?v=${v}'`);
+  app = app.replace("new Worker('/cad-worker.js')", `new Worker('/cad-worker.js?v=${v}')`);
+  if (!app.includes(`?v=${v}`) || app.split(`?v=${v}`).length !== 4) throw new Error('cache-busting: app.js imports not found');
+  fs.writeFileSync(appPath, app);
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'vendor' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  for (const f of walk(dist)) {
+    const html = fs.readFileSync(f, 'utf8').replace('href="/styles.css"', `href="/styles.css?v=${v}"`).replace('src="/app.js"', `src="/app.js?v=${v}"`);
+    fs.writeFileSync(f, html);
+  }
+}
 console.log(`built ${pages.length} pages → dist/ (SITE=${SITE}${NOINDEX ? ', noindex' : ''})`);
