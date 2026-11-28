@@ -27,7 +27,7 @@
 - 首页承接通用词（3d viewer / 3d file viewer）：首页标题已是 "Free 3D File Converter & Viewer"，暂不新开 /3d-viewer、/stl-converter，等 Search Console 有曝光数据再看是否要拆页。
 - **第二批新页顺序（Claude 定，按"竞品流量 × 实现成本"）**。每页先写清独立解决什么问题（手册扩页条件），一批 2–3 页上线，看一周数据再做下一批：
   1. ✅ glb-to-obj、stl-to-obj（11-28 上线，提交 61c2f0c）— 用户要 OBJ 给 Blender/游戏引擎/材质流程（glb→obj 竞品 ~1K/月，stl→obj ~620）。
-  2. image-to-stl、png-to-stl、jpg-to-stl — 用户有一张图片想打印成浮雕/灯罩；竞品流量最大（~6.9K/月），灰度→高度图网格，中等工作量；可与 lithophane-maker 共用。
+  2. ✅ image-to-stl、png-to-stl、jpg-to-stl（11-28 上线，提交 4d0776a）— 用户有一张图片想打印成浮雕/透光灯片；竞品流量最大（~6.9K/月）。lithophane-maker 独立页可后续用同一引擎加。
   3. compress / simplify mesh（obj file shrinker）— 用户模型太大传不上去或切片卡；KD 6 最低；需 meshoptimizer wasm。
   4. gcode-to-stl — 用户只有切片后的 G-code、丢了原模型；中等难度。
   5. png/jpg-to-dxf、svg-to-stl、svg-to-dxf — 激光切割/CNC 用户；需 potrace（GPL，先查许可）。
@@ -38,7 +38,15 @@
 - ✅ 新页 /glb-to-obj/（"Textures Kept"）、/stl-to-obj/，已进 sitemap（共 12 个 URL）和各页"Other free tools"内链。
 - ✅ OBJ 导出升级（所有页面的 OBJ 选项都受益）：只有几何的模型（STL 或单一颜色）→ 单个 .obj；有贴图或多种颜色 → .zip（.obj + .mtl + 基础色贴图 PNG），Blender/Maya/游戏引擎可带贴图导入。glTF 贴图 V 方向已翻转成 OBJ 约定。法线/粗糙度等贴图、动画骨骼不在 OBJ 格式内，页面 FAQ 已写明。
 - ✅ 验证：Khronos 官方示例 Duck.glb、BoxTextured.glb 导出后用 OBJLoader+MTLLoader 重新导入，与原 GLB 渲染对比一致（贴图方向正确）；STL → 单个 .obj 无材质引用；test-writers、smoke-browser 均 failures 0；线上 cadhop.com/glb-to-obj/ 实测 Duck.glb → Duck.zip。
-- 待观察：一周后看 glb-to-obj / stl-to-obj 的 open 与 export_ok 数；再决定是否做第 2 组（image/png/jpg-to-stl）。
+- 待观察：一周后看 glb-to-obj / stl-to-obj 的 open 与 export_ok 数。
+
+### 2026-11-29 00:20 第二批 · 第 2 组上线（提交 4d0776a、20215eb）
+- ✅ 新页 /image-to-stl/（通用浮雕）、/png-to-stl/（logo/图标，透明=底板）、/jpg-to-stl/（照片→透光灯片 lithophane，附打印参数）。sitemap 共 15 个 URL。三页 FAQ 各不相同，避免重复内容。
+- ✅ `src/relief.js`：图片→封闭实体（顶面高度图 + 四周侧壁 + 平底），单位 mm；对比度拉伸使最高点 = 底厚 + 浮雕高度；透明像素 = 底板。控件：宽度、底厚、浮雕高度、凸起部分（深色/浅色）、细节（150/300/500 px），改参数即时重建。导出 STL/3MF/OBJ/GLB（不提供 STEP，高度图转 STEP 过大）。
+- ✅ 测试：`scripts/test-relief.mjs`（边检查=封闭且朝外、体积与理论值一致、图片方向、明暗映射、对比度拉伸）failures 0；浏览器端到端（PNG logo、JPG 照片、改参数、四种格式导出、STL 逐边检查封闭）failures 0；原有三套测试 failures 0。线上 cadhop.com/png-to-stl/ 实测 PNG → STL 100 × 66.6 × 3 mm。
+- 🐞 修复（所有页面）：样式 `.controls{display:flex}` 盖过了 `hidden` 属性，导致**未放文件时**每页都显示空的格式下拉框和下载按钮，STEP 专用的 "Mesh quality" 也出现在 STL 等页面。加 `[hidden]{display:none!important}`，线上已确认。
+- 🐞 修复（缓存）：Cloudflare 默认给脚本/样式 4 小时浏览器缓存，部署后老访客会拿到"新页面 + 旧脚本"（实际发生：png-to-stl 报"不支持 .png"）。两层修复：① 构建时自有脚本和样式加 `?v=内容哈希`；② cadhop.com → Caching → Browser Cache TTL 改为 "Respect Existing Headers"（页面与脚本 `max-age=0, must-revalidate`，/vendor 仍一年 immutable）。线上已核对响应头。
+  - 同样的 4 小时缓存问题可能也存在于 geounpack / openolder / findshuttercount（未检查，本线不碰）。
 
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
