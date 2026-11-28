@@ -345,6 +345,95 @@
     ]
   },
   {
+    "slug": "glb-to-obj",
+    "kw": "glb to obj",
+    "title": "GLB to OBJ Converter — Free & Unlimited, Textures Kept, No Upload",
+    "h1": "Convert GLB / glTF to OBJ",
+    "description": "Convert .glb and .gltf models to OBJ with the .mtl file and textures, ready for Blender, Maya or a game engine. Free, in your browser, no upload, no daily limits.",
+    "lead": "Got a .glb from Sketchfab, an AI 3D generator or a game asset pack, and your program only takes OBJ? Drop it here. Textured models download as a .zip with the .obj, its .mtl and the texture images, so they open with their colors.",
+    "kind": "convert",
+    "accept": [
+      "glb",
+      "gltf"
+    ],
+    "out": "obj",
+    "outputs": [
+      "obj",
+      "stl",
+      "3mf",
+      "step"
+    ],
+    "steps": [
+      "Drop your .glb file into the box.",
+      "Check the preview — textures and colors are shown as they will be exported.",
+      "Click Download OBJ. Unzip it and open the .obj; keep the .mtl and images in the same folder."
+    ],
+    "faq": [
+      [
+        "Are textures and colors kept?",
+        "Yes. Each material is written to the .mtl file with its base color, and its base-color texture is saved as a PNG next to the .obj. Other maps (normal, roughness, metallic) are not part of the OBJ format and are left out."
+      ],
+      [
+        "Why do I get a .zip instead of an .obj?",
+        "An OBJ cannot hold its own colors or images: they live in a separate .mtl file and image files. The zip keeps them together. A model with a single plain color downloads as one .obj."
+      ],
+      [
+        "Are animations and rigs kept?",
+        "No. OBJ only stores the mesh in its current pose. Bones, animations and morph targets are dropped."
+      ],
+      [
+        "What size will the OBJ be?",
+        "The same numbers as the GLB, which uses metres. Blender reads them as metres. For 3D printing in millimetres choose \"metres → mm\" under Scale."
+      ],
+      [
+        "Does it work with .gltf files?",
+        "Yes for .gltf files with everything embedded. A .gltf that points to a separate .bin or image files is not supported yet; export it as .glb first."
+      ]
+    ]
+  },
+  {
+    "slug": "stl-to-obj",
+    "kw": "stl to obj",
+    "title": "STL to OBJ Converter — Free & Unlimited, No Upload",
+    "h1": "Convert STL to OBJ",
+    "description": "Convert STL files to Wavefront OBJ for Blender, Unity, Unreal or any program that imports OBJ. Free, runs in your browser, no upload, no daily limits.",
+    "lead": "Need a 3D-print STL in a program that only takes OBJ? Drop it here. The mesh is converted on your computer and downloads as a single .obj with smooth-shading normals.",
+    "kind": "convert",
+    "accept": [
+      "stl"
+    ],
+    "out": "obj",
+    "outputs": [
+      "obj",
+      "3mf",
+      "glb",
+      "step"
+    ],
+    "steps": [
+      "Drop your .stl file into the box.",
+      "Check the preview and the size shown under it.",
+      "Click Download OBJ."
+    ],
+    "faq": [
+      [
+        "Will the OBJ have colors or textures?",
+        "No. An STL stores only triangles, so there is nothing to carry over. You can add materials in Blender or your game engine after importing."
+      ],
+      [
+        "Does the size change?",
+        "No. STL and OBJ have no units, so the numbers stay the same. A part designed in millimetres imports as millimetres in most CAD tools; Blender treats the numbers as metres, so scale by 0.001 there if needed."
+      ],
+      [
+        "Binary or ASCII STL?",
+        "Both work."
+      ],
+      [
+        "Is OBJ smaller than STL?",
+        "Usually yes. OBJ shares corner points between triangles, while STL repeats them for every triangle, so the OBJ is often about half the size."
+      ]
+    ]
+  },
+  {
     "slug": "stl-to-3mf",
     "kw": "stl to 3mf",
     "title": "STL to 3MF Converter — Free & Unlimited, No Upload",

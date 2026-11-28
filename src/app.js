@@ -207,9 +207,58 @@ function worldParts(root) {
   });
   return parts;
 }
-function save(data, ext, mime) {
+// OBJ export. Plain .obj when the model has no materials worth keeping (e.g. STL);
+// otherwise a .zip with model.obj + model.mtl + texture PNGs, which Blender, Maya and game engines import with textures.
+async function exportObj(root) {
+  const base = (src.name || 'model').replace(/[^\w.-]+/g, '_');
+  const copy = root.clone(true); copy.updateMatrixWorld(true);
+  const mats = new Map(); // original material -> { name, mtl lines }
+  const files = {};
+  let textured = false; const colors = new Set();
+  const texPng = async (tex) => {
+    const img = tex && tex.image; if (!img || !img.width) return null;
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    c.getContext('2d').drawImage(img, 0, 0);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    return new Uint8Array(await blob.arrayBuffer());
+  };
+  const meshes = []; copy.traverse((m) => { if (m.isMesh) meshes.push(m); });
+  for (const m of meshes) {
+    const mat = Array.isArray(m.material) ? m.material[0] : m.material;
+    if (!mats.has(mat)) {
+      const name = 'material_' + (mats.size + 1);
+      const c = mat && mat.color ? mat.color : new THREE.Color(0.8, 0.8, 0.8);
+      colors.add(c.getHexString());
+      const lines = [`newmtl ${name}`, `Kd ${c.r.toFixed(4)} ${c.g.toFixed(4)} ${c.b.toFixed(4)}`, 'Ka 0 0 0', 'Ks 0 0 0', `d ${mat && mat.transparent ? (mat.opacity ?? 1).toFixed(3) : '1'}`, 'illum 1'];
+      const png = mat && mat.map ? await texPng(mat.map) : null;
+      if (png) { const f = `${name}.png`; files[f] = png; lines.push(`map_Kd ${f}`); textured = true; }
+      mats.set(mat, { name, lines, flipV: !!(mat && mat.map && mat.map.flipY === false) });
+    }
+    const info = mats.get(mat);
+    m.material = new THREE.MeshBasicMaterial({ name: info.name });
+    // glTF textures use v pointing down (flipY = false); OBJ uses v pointing up.
+    const uv = m.geometry.attributes.uv;
+    if (uv && info.flipV) {
+      m.geometry = m.geometry.clone(); const u2 = m.geometry.attributes.uv;
+      for (let i = 0; i < u2.count; i++) u2.setY(i, 1 - u2.getY(i));
+    }
+  }
+  const needMtl = textured || colors.size > 1;
+  if (!needMtl || src.ext === 'stl') {
+    copy.traverse((m) => { if (m.isMesh) m.material = new THREE.MeshBasicMaterial(); });
+    return { data: new OBJExporter().parse(copy), ext: 'obj', mime: 'text/plain' };
+  }
+  const obj = `# ${BRAND_NOTE}\nmtllib ${base}.mtl\n` + new OBJExporter().parse(copy);
+  const mtl = [...mats.values()].map((x) => x.lines.join('\n')).join('\n\n') + '\n';
+  files[`${base}.obj`] = strToU8(obj); files[`${base}.mtl`] = strToU8(mtl);
+  return { data: zipSync(files), ext: 'zip', mime: 'application/zip' };
+}
+const BRAND_NOTE = 'Converted with CadHop (cadhop.com) in the browser';
+let lastSaved = '';
+function save(data, ext, mime, name = `${src.name}.${ext}`) {
+  lastSaved = name;
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime }));
-  a.download = `${src.name}.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 $('download').addEventListener('click', async () => {
   if (!model) return;
@@ -218,7 +267,7 @@ $('download').addEventListener('click', async () => {
   try {
     const root = scaled();
     if (fmt === 'stl') save(new STLExporter().parse(root, { binary: true }), 'stl', 'model/stl');
-    else if (fmt === 'obj') save(new OBJExporter().parse(root), 'obj', 'text/plain');
+    else if (fmt === 'obj') { const r = await exportObj(root); save(r.data, r.ext, r.mime); }
     else if (fmt === 'glb') save(await new GLTFExporter().parseAsync(root, { binary: true }), 'glb', 'model/gltf-binary');
     else if (fmt === '3mf') save(write3mf(worldParts(root), zipSync, strToU8), '3mf', 'model/3mf');
     else if (fmt === 'step') {
@@ -227,7 +276,7 @@ $('download').addEventListener('click', async () => {
       if (all.indices.length / 3 > 300000) throw new Error('more than 300,000 triangles — simplify the mesh first');
       save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
     }
-    status(`Done — ${src.name}.${fmt} is in your downloads.`, 'ok');
+    status(`Done — ${lastSaved} is in your downloads.`, 'ok');
     track('export_ok', src.ext + ':' + fmt);
   } catch (e) { console.error(e); status('Export failed: ' + (e.message || e), 'err'); track('export_fail', src.ext + ':' + fmt); }
   btn.disabled = false;
