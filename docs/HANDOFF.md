@@ -106,3 +106,18 @@
 - ⏳ 待 Jiayi 点确认：邮件转发规则 hello@cadhop.com → shenjiayi692@gmail.com，表单已填好，Claude 的保存被安全策略拦下 → Jiayi 在 Email Routing → Routing rules 页面点 Save。
 - ⏳ 待 Jiayi：GitHub → Settings → Applications → Installed GitHub Apps → Cloudflare Workers and Pages → Configure，需先通过 GitHub 邮件验证（sudo 模式）→ Repository access 加 cadhop → Save。
 - 之后 Claude：在 Cloudflare 重新触发部署（47bf371 尚未上线，因自动部署未通），线上验证 /api/e 返回 204、D1 里出现 site=cadhop.com 的计数、/privacy/ 200；再推一个提交确认自动部署恢复。
+
+### 2026-11-28 14:30 收尾核查（首版上线完成）
+- ✅ 自动部署恢复：Jiayi 在 GitHub 的 Cloudflare Workers and Pages 应用里加了 cadhop 仓库权限；"disconnected" 警告消失；推送 f49504c 后几秒自动构建并上线。以后改代码 push 到 main 即自动部署。
+- ✅ 邮件：转发规则 hello@cadhop.com → shenjiayi692@gmail.com，状态 Active（Jiayi 点的 Save）。待 Jiayi：从另一个邮箱发一封测试信确认能收到；可在 Gmail 建过滤器 `[CadHop feedback]`。
+- ✅ 线上核查（cadhop.com）：页脚有 Privacy 链接和 hello@cadhop.com；/privacy/ 200 且在 sitemap；/api/e 204；/nope/ 404。
+- ✅ 统计写入：D1 site-events 的 counts 表已有 site=cadhop.com 的记录（open/open_ok=stp、view=utm:launchcheck）。**2026-11-28 detail 含 launchcheck 的行和这批 open 行是上线测试数据，复盘时排除。**
+- 查数方法：Cloudflare → D1 → site-events → Studio，运行只读查询
+  `SELECT day, page, event, detail, n FROM counts WHERE site='cadhop.com' ORDER BY day DESC, n DESC`
+- 手册「每条路线都要过的发布检查」四项状态：域名与部署 ✅｜搜索可见性 ✅（sitemap 待 Google 抓取）｜统计与反馈 ✅｜扩页条件：按第二批页面清单逐页说明独立需求后再做。
+
+## 下一步
+1. 11-30 前后复查 Search Console：sitemap 状态变 Success、发现 10 个 URL；网址检查 /step-to-stl/ 是否已抓取。
+2. 推广（手册路线一第 5 步）：找 Reddit r/3Dprinting、r/cad 等"STEP 怎么转 STL"的真实提问，按场景演示；链接带 utm_source。
+3. 一周后第一次看数：成功次数 ÷ 开始次数（open_ok/open、export_ok/open_ok），失败集中在哪种格式就先修。
+4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
