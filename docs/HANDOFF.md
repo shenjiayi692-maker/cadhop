@@ -78,5 +78,31 @@
 - ✅ 测试：test-writers failures: 0；smoke-browser（无头 Chrome 端到端）failures: 0（本机无 playwright，在云端工作区跑）。
 - ✅ 本地 git 首个提交 4995e73（在云端工作区，源码不含 node_modules/dist/samples）。
 - ✅ GitHub 私有仓库 shenjiayi692-maker/cadhop（Jiayi 2026-11-27 建），已推送 main = 4995e73。此后以仓库为源码准，本文件夹同步保留。
-- ⏳ Cloudflare Pages：Jiayi 已登录；GitHub 已授权（Cloudflare Pages app 能看到 cadhop 仓库）。项目配置已填（名 cadhop、分支 main、构建 `npm run build`、输出 `dist`），两次点 Save and Deploy 失败：创建项目的请求 net::ERR_NETWORK_IO_SUSPENDED（浏览器面板隐藏时被挂起）、项目未建成。待面板显示后重试。
-- 之后：Cloudflare Pages 连接该仓库（构建命令 `npm run build`，输出 `dist`，Node 20+），绑定 cadhop.com，www → 裸域 301。
+- ✅ Cloudflare Pages 项目 cadhop 已建成（2026-11-27），首个提交 4995e73 部署成功：https://cadhop.pages.dev 。线上核查：9 页 + sitemap + robots + wasm 均 200；canonical 指向 https://cadhop.com/…；无 noindex；STEP→STL 实测（CAx-IF as1-oc-214.stp）18 个零件、200×150×84 mm，与 3dviewer.net 一致。
+- ✅ 404 修复已推送（5e10e43 + 95e913d：build.mjs 生成 dist/404.html，未知路径返回真 404；本文件夹 build.mjs 已同步）。**但尚未上线**——见下条。
+- ⚠️ 自动部署失效：Cloudflare 显示 "This project is disconnected from your Git account"，推送 5e10e43、95e913d 后都没有触发构建。官方排查文档对此的办法是在 GitHub 上卸载再重装 Cloudflare Pages 应用（需 Jiayi 本人操作）。可能原因：创建项目时浏览器面板隐藏，请求被挂起又重放，一次提交建出了 4 个重复部署。
+- ✅ 自定义域名 cadhop.com：Active、SSL 已开，https://cadhop.com 9 页均 200（16:45 核查）。www.cadhop.com 点了 Activate 但没加上（面板隐藏时请求失败），待重试；之后加 www → 裸域 301 跳转规则。
+- 操作注意：内置浏览器面板隐藏时，Cloudflare 后台的提交请求会被挂起（ERR_NETWORK_IO_SUSPENDED）。在后台做写操作前，先让面板保持显示。
+- 诊断（16:45）：openolder、geounpack 同日推送后都正常自动部署 → GitHub 授权没问题，只有 cadhop 项目自身的 Git 连接坏了。方案：删除 cadhop Pages 项目后从同一仓库重建（Jiayi 16:47 同意）。第一次删除在面板隐藏时操作，未生效，待面板显示后重做。
+
+### 2026-11-28 第 2 步完成：上线 + 收录提交
+- ✅ 删旧项目（先移除 cadhop.com 绑定，再删；Jiayi 11-27 同意）→ 从同一仓库重建 Pages 项目 cadhop（构建 `npm run build`、输出 `dist`），一次部署 95e913d 成功，含 404 修复。
+- ✅ 域名：cadhop.com、www.cadhop.com 均 Active + SSL；DNS 两条 CNAME（@、www → cadhop.pages.dev）均已代理。
+- ✅ www → 裸域 301：cadhop.com 域名下的 Redirect Rule（模板 "Redirect from WWW to root"，`https://www.*` → `https://${1}`，301，保留查询参数）。实测 www.cadhop.com/step-to-stl/?utm_source=test → https://cadhop.com/step-to-stl/?utm_source=test。
+- ✅ 发布检查 · 搜索可见性：9 页 200；/nope/ 真 404；无斜杠自动补斜杠；canonical 指向 https://cadhop.com/…；无 noindex；sitemap 200、application/xml、9 个 URL。
+- ✅ 发布检查 · 手机：375px 视口，从首页点导航普通链接进 /step-to-stl/，STEP 装配体转换成功（18 件、200×150×84 mm），下载按钮可见，无横向溢出。
+- ✅ Search Console：网域资源 sc-domain:cadhop.com，用 DNS TXT 验证（Cloudflare 手动加 google-site-verification 记录，未授权 Google 访问 Cloudflare）。已提交 https://cadhop.com/sitemap.xml（刚提交显示 Couldn't fetch，属排队状态，待复查）；/step-to-stl/ 已请求编入索引（Indexing requested）。
+- ⚠️ 自动部署仍未修好：重建后的新项目同样显示 "disconnected from your Git account"。openolder/geounpack 自动部署正常 → 判断是 GitHub 上 Cloudflare 应用的仓库访问范围没包含 cadhop。待 Jiayi：GitHub → Settings → Applications → Installed GitHub Apps → Cloudflare Workers and Pages → Configure → Repository access 里加上 cadhop → 保存。之后 Claude 推一个提交验证。
+- ✅ 统计与反馈方案：Jiayi 11-28 定为沿用 findshuttercount 做法（见下节）。
+- 复查（建议 11-30 前后）：Search Console 里 sitemap 状态变 Success、发现 9 页；网址检查 /step-to-stl/ 是否已抓取。
+
+### 2026-11-28 统计与反馈（沿用 findshuttercount 做法）
+- ✅ 代码（提交 47bf371，已推送；本文件夹已同步为仓库最新版，含 Jiayi Mac 上推的 aa56bcf、8cd7712 GLB 尺寸修复）：
+  - `functions/api/e.js`：Pages Function，写共享 D1 `site-events` 的 counts 表（与其他站同表，site 列区分）。只收本站页面发来的请求；只存每日总数（日期、站点、页面、事件、简短分类），不存 IP/文件名/cookie。
+  - 事件：view（分类=来源：utm_source、来源站域名、internal 或 direct）、open（格式）、open_ok、open_fail（格式或 unsupported:扩展名）、export_ok / export_fail（"step:stl" 这类 源:目标）。对应手册的「来源 → 落地页 → 开始 → 成功/失败」。
+  - `/privacy/` 隐私页（已进 sitemap）；页脚加 Privacy 链接和反馈邮箱 hello@cadhop.com；读文件失败提示里也给邮箱。
+  - 测试：e.js 单测（mock D1，合法/非法事件、他站来源、无 DB）failures 0；smoke-browser 模拟 /api/e 并检查事件不带文件名，failures 0。
+- ✅ Cloudflare：cadhop Pages 项目绑定 D1 `DB` → `site-events`（生产环境）；cadhop.com 邮件路由 DNS 记录（MX/SPF 等）已自动添加。
+- ⏳ 待 Jiayi 点确认：邮件转发规则 hello@cadhop.com → shenjiayi692@gmail.com，表单已填好，Claude 的保存被安全策略拦下 → Jiayi 在 Email Routing → Routing rules 页面点 Save。
+- ⏳ 待 Jiayi：GitHub → Settings → Applications → Installed GitHub Apps → Cloudflare Workers and Pages → Configure，需先通过 GitHub 邮件验证（sudo 模式）→ Repository access 加 cadhop → Save。
+- 之后 Claude：在 Cloudflare 重新触发部署（47bf371 尚未上线，因自动部署未通），线上验证 /api/e 返回 204、D1 里出现 site=cadhop.com 的计数、/privacy/ 200；再推一个提交确认自动部署恢复。
