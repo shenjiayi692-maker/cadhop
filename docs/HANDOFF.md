@@ -26,13 +26,19 @@
 - ✅ 第 1 条（现有页补 STP 写法）已做，提交 66e7e06：step-to-stl、stl-to-step、step-file-viewer 的标题/描述/首段覆盖 STP；新增 FAQ "What is a STP file?"、"How do I open a STP file without CAD software?"、"How do I convert STP to STL?"、"Is a .stp file the same as a .step file?"（自动进 FAQPage 结构化数据）。两套测试 failures 0。
 - 首页承接通用词（3d viewer / 3d file viewer）：首页标题已是 "Free 3D File Converter & Viewer"，暂不新开 /3d-viewer、/stl-converter，等 Search Console 有曝光数据再看是否要拆页。
 - **第二批新页顺序（Claude 定，按"竞品流量 × 实现成本"）**。每页先写清独立解决什么问题（手册扩页条件），一批 2–3 页上线，看一周数据再做下一批：
-  1. glb-to-obj、stl-to-obj — 用户要 OBJ 给 Blender/游戏引擎/材质流程；现有导出能力，成本≈0（glb→obj 竞品 ~1K/月，stl→obj ~620）。
+  1. ✅ glb-to-obj、stl-to-obj（11-28 上线，提交 61c2f0c）— 用户要 OBJ 给 Blender/游戏引擎/材质流程（glb→obj 竞品 ~1K/月，stl→obj ~620）。
   2. image-to-stl、png-to-stl、jpg-to-stl — 用户有一张图片想打印成浮雕/灯罩；竞品流量最大（~6.9K/月），灰度→高度图网格，中等工作量；可与 lithophane-maker 共用。
   3. compress / simplify mesh（obj file shrinker）— 用户模型太大传不上去或切片卡；KD 6 最低；需 meshoptimizer wasm。
   4. gcode-to-stl — 用户只有切片后的 G-code、丢了原模型；中等难度。
   5. png/jpg-to-dxf、svg-to-stl、svg-to-dxf — 激光切割/CNC 用户；需 potrace（GPL，先查许可）。
   6. FBX 相关（glb-to-fbx、fbx-to-stl/obj）— 需 assimpjs（Assimp BSD，wasm 体积大），放最后。
 - 不做（同意路线图）：sldprt/blend/max/skp 专有格式、与 3D 打印无关的图片小工具、Roblox 模型。多语言与 DWG 远期。
+
+### 2026-11-28 23:45 第二批 · 第 1 组上线（提交 61c2f0c）
+- ✅ 新页 /glb-to-obj/（"Textures Kept"）、/stl-to-obj/，已进 sitemap（共 12 个 URL）和各页"Other free tools"内链。
+- ✅ OBJ 导出升级（所有页面的 OBJ 选项都受益）：只有几何的模型（STL 或单一颜色）→ 单个 .obj；有贴图或多种颜色 → .zip（.obj + .mtl + 基础色贴图 PNG），Blender/Maya/游戏引擎可带贴图导入。glTF 贴图 V 方向已翻转成 OBJ 约定。法线/粗糙度等贴图、动画骨骼不在 OBJ 格式内，页面 FAQ 已写明。
+- ✅ 验证：Khronos 官方示例 Duck.glb、BoxTextured.glb 导出后用 OBJLoader+MTLLoader 重新导入，与原 GLB 渲染对比一致（贴图方向正确）；STL → 单个 .obj 无材质引用；test-writers、smoke-browser 均 failures 0；线上 cadhop.com/glb-to-obj/ 实测 Duck.glb → Duck.zip。
+- 待观察：一周后看 glb-to-obj / stl-to-obj 的 open 与 export_ok 数；再决定是否做第 2 组（image/png/jpg-to-stl）。
 
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
