@@ -287,6 +287,7 @@
   {
     "slug": "glb-to-stl",
     "kw": "glb to stl",
+    "uploadHint": "Choose a .glb or self-contained .gltf file. If your model uses a separate .bin or texture file, export it as one .glb first.",
     "title": "GLB to STL Converter — Free & Unlimited, No Upload (glTF to STL)",
     "h1": "Convert GLB / glTF to STL",
     "description": "Convert .glb and .gltf models to STL for 3D printing. Free, runs in your browser, files never uploaded. No daily limits.",
@@ -305,7 +306,7 @@
     ],
     "steps": [
       "Drop your .glb file into the box.",
-      "Check the estimated STL dimensions in millimetres. Use Scale to override the automatic conversion if needed.",
+      "Check the estimated STL size. A cube measuring 0.1 m on each side should show 100 × 100 × 100 mm with Automatic scale. Use Scale to override it if needed.",
       "Click Download STL."
     ],
     "faq": [

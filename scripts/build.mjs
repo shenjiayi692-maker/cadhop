@@ -42,6 +42,7 @@ for (const p of pages) {
     h1: esc(p.h1), h1lower: esc(p.h1.charAt(0).toLowerCase() + p.h1.slice(1)), lead: esc(p.lead),
     accept: p.accept.join(','), acceptAttr: p.accept.map((x) => '.' + x).join(','), acceptLabel: accLabel,
     out: p.out, outputs: p.outputs.join(','), kind: p.kind, quality: p.quality ? 'true' : 'false',
+    uploadHint: esc(p.uploadHint || 'or click to choose · free, no limits · files stay on your computer'),
     steps: p.steps.map((s) => `<li>${esc(s)}</li>`).join(''),
     faq: p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
     related: pages.filter((x) => x !== p).map((x) => `<li><a href="/${x.slug}${x.slug ? '/' : ''}">${esc(x.h1)}</a></li>`).join(''),
