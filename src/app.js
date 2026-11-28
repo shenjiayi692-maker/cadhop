@@ -8,13 +8,15 @@ import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { OBJExporter } from 'three/addons/exporters/OBJExporter.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { zipSync, strToU8 } from '/vendor/fflate.module.js';
+import { buildRelief, heights } from '/relief.js';
 import { weld, write3mf, writeStep } from '/exporters.js';
 
 const $ = (id) => document.getElementById(id);
 const tool = $('tool');
 const ACCEPT = tool.dataset.accept.split(',');
-const ALL = ['step', 'stp', 'iges', 'igs', 'brep', 'stl', '3mf', 'obj', 'glb', 'gltf'];
+const ALL = ['step', 'stp', 'iges', 'igs', 'brep', 'stl', '3mf', 'obj', 'glb', 'gltf', 'png', 'jpg', 'jpeg', 'webp', 'bmp'];
 const CAD = ['step', 'stp', 'iges', 'igs', 'brep'];
+const IMG = ['png', 'jpg', 'jpeg', 'webp', 'bmp'];
 const LABEL = { stl: 'STL', '3mf': '3MF', obj: 'OBJ', glb: 'GLB', step: 'STEP' };
 const QUALITY = { coarse: [0.003, 0.8], normal: [0.001, 0.5], fine: [0.0001, 0.15] };
 
@@ -48,7 +50,7 @@ $('reset').addEventListener('click', () => { $('file').value = ''; $('file').cli
 
 async function open(file) {
   const ext = file.name.split('.').pop().toLowerCase();
-  if (!ALL.includes(ext)) { track('open_fail', 'unsupported:' + ext); return status(`.${ext} files are not supported. Try STEP, STP, IGES, STL, 3MF, OBJ or GLB.`, 'err'); }
+  if (!ALL.includes(ext)) { track('open_fail', 'unsupported:' + ext); return status(`.${ext} files are not supported. Try STEP, STP, IGES, STL, 3MF, OBJ, GLB, or a PNG/JPG picture.`, 'err'); }
   track('open', ext);
   status(`Reading ${file.name} (${(file.size / 1048576).toFixed(1)} MB)…`);
   src = { name: file.name.replace(/\.[^.]+$/, ''), ext, buf: await file.arrayBuffer() };
@@ -116,6 +118,7 @@ async function parse({ ext, buf }) {
     }
     return g;
   }
+  if (IMG.includes(ext)) return relief(src);
   if (ext === 'stl') {
     const geo = new STLLoader().parse(buf); geo.computeVertexNormals();
     return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x8aa4c8, roughness: 0.6, side: THREE.DoubleSide }));
@@ -126,9 +129,38 @@ async function parse({ ext, buf }) {
   throw new Error('unsupported');
 }
 
+// ---------- picture → relief (image-to-stl pages) ----------
+async function relief(s) {
+  if (!s.bitmap) s.bitmap = await createImageBitmap(new Blob([s.buf]));
+  const bm = s.bitmap;
+  const cols = Math.max(2, Math.min(Number($('rDetail').value) || 300, bm.width));
+  const rows = Math.max(2, Math.round(cols * bm.height / bm.width));
+  const c = document.createElement('canvas'); c.width = cols; c.height = rows;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(bm, 0, 0, cols, rows);
+  const h = heights(ctx.getImageData(0, 0, cols, rows).data, $('rMode').value === 'dark');
+  const num = (id, lo, hi, d) => { const v = Number($(id).value); return v >= lo && v <= hi ? v : d; };
+  const r = buildRelief(h, cols, rows, { widthMM: num('rWidth', 10, 500, 100), baseMM: num('rBase', 0.2, 20, 1), reliefMM: num('rRelief', 0.2, 50, 2) });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(r.positions, 3));
+  geo.setIndex(new THREE.BufferAttribute(r.indices, 1));
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xd9dde3, roughness: 0.7, side: THREE.DoubleSide }));
+  mesh.name = 'relief';
+  return mesh;
+}
+let reliefTimer = 0;
+for (const id of ['rWidth', 'rBase', 'rRelief', 'rMode', 'rDetail']) {
+  $(id).addEventListener(id.startsWith('rW') || id.startsWith('rB') || id.startsWith('rR') ? 'input' : 'change', () => {
+    if (!src || !IMG.includes(src.ext)) return;
+    clearTimeout(reliefTimer); reliefTimer = setTimeout(async () => { model = await parse(src); show(model, true); }, 250);
+  });
+}
+
 // ---------- viewer ----------
-function show(obj) {
+function show(obj, keepCamera = false) {
   $('viewer').hidden = false; $('info').hidden = false; $('controls').hidden = false;
+  $('reliefWrap').hidden = !IMG.includes(src.ext);
   if (!view) {
     const el = $('viewer');
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -149,6 +181,7 @@ function show(obj) {
   view.holder.rotation.x = ['glb', 'gltf', 'obj'].includes(src.ext) ? 0 : -Math.PI / 2;
   view.holder.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(view.holder), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
+  if (keepCamera) { fillFormats(); info(); return; }
   view.controls.target.copy(c); view.camera.position.copy(c).add(new THREE.Vector3(r * 1.8, r * 1.4, r * 2.3)); view.camera.near = r / 1000; view.camera.far = r * 100; view.camera.updateProjectionMatrix();
   fillFormats();
   info();
@@ -168,7 +201,7 @@ function exportScale() {
   const sourceInMetres = ['glb', 'gltf'].includes(src.ext);
   if (sourceInMetres && ['stl', '3mf', 'step'].includes(format)) return 1000;
   // Interpret STL coordinates as millimetres, following the slicer convention.
-  if (format === 'glb' && (CAD.includes(src.ext) || ['3mf', 'stl'].includes(src.ext))) return 0.001;
+  if (format === 'glb' && (CAD.includes(src.ext) || IMG.includes(src.ext) || ['3mf', 'stl'].includes(src.ext))) return 0.001;
   return 1;
 }
 

@@ -434,6 +434,148 @@
     ]
   },
   {
+    "slug": "image-to-stl",
+    "kw": "image to stl",
+    "title": "Image to STL Converter — Free & Unlimited, No Upload (PNG, JPG)",
+    "h1": "Convert an image to STL",
+    "description": "Turn a PNG or JPG picture into a 3D-printable STL relief. Set width, base and height in mm, preview in 3D, download. Free, in your browser, no upload.",
+    "lead": "Drop a picture and get a solid you can print: each pixel's brightness becomes a height. Set the size in millimetres, choose whether dark or light areas stand out, and check the 3D preview before you download.",
+    "kind": "convert",
+    "accept": [
+      "png",
+      "jpg",
+      "jpeg",
+      "webp",
+      "bmp"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "steps": [
+      "Drop a PNG, JPG or WebP picture into the box.",
+      "Set the width, base thickness and relief height in millimetres; pick whether dark or light areas are raised.",
+      "Turn the preview to check it, then click Download STL and slice it as usual."
+    ],
+    "faq": [
+      [
+        "How does a picture become 3D?",
+        "Each pixel's brightness becomes a height on top of a flat base. With \"Dark areas\" raised, the darkest part of the picture reaches the full relief height and the lightest stays at the base; \"Light areas\" does the opposite."
+      ],
+      [
+        "What settings should I start with?",
+        "For a sign or relief: 100 mm wide, 1 mm base, 2 mm relief. For a lithophane (a thin picture you hold up to light): dark areas raised, 0.8 mm base, 2.4 mm relief, printed upright in white filament at 100% infill."
+      ],
+      [
+        "Which pictures work best?",
+        "High-contrast pictures: logos, line drawings, silhouettes and well-lit photos. Busy or low-contrast photos give a noisy surface; increase the contrast in a photo editor first."
+      ],
+      [
+        "Is the STL ready to print?",
+        "Yes. It is one closed solid with a flat bottom, so slicers accept it without repairs."
+      ],
+      [
+        "Is my picture uploaded?",
+        "No. The picture is read and turned into a 3D model by code running in your browser."
+      ]
+    ]
+  },
+  {
+    "slug": "png-to-stl",
+    "kw": "png to stl",
+    "title": "PNG to STL Converter — Free & Unlimited, No Upload",
+    "h1": "Convert PNG to STL",
+    "description": "Convert a PNG logo or icon to a 3D-printable STL; transparent areas become the flat base. Set size in mm, preview in 3D. Free, in your browser, no upload.",
+    "lead": "Have a logo or icon as a PNG? Drop it here to get a raised version you can print as a sign, stamp, keychain or badge. Transparent parts of the PNG stay flat at the base height.",
+    "kind": "convert",
+    "accept": [
+      "png",
+      "jpg",
+      "jpeg",
+      "webp",
+      "bmp"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "steps": [
+      "Drop your .png file into the box.",
+      "Set the width in millimetres and how high the logo should stand above the base.",
+      "Check the 3D preview, then click Download STL."
+    ],
+    "faq": [
+      [
+        "What happens to a transparent background?",
+        "Transparent pixels are treated as background and stay at the base height, so a logo on a transparent PNG comes out as a raised logo on a flat plate."
+      ],
+      [
+        "My logo comes out sunken instead of raised",
+        "Switch \"Raised part\" between Dark areas and Light areas. A dark logo on white needs Dark areas; a white logo on black needs Light areas."
+      ],
+      [
+        "How do I get crisp edges?",
+        "Use a PNG at least 500 pixels wide with plain colors, and choose High detail. Anti-aliased edges become a short slope, which prints fine at normal layer heights."
+      ],
+      [
+        "Can I print the logo in a second color?",
+        "Yes: in your slicer, add a filament change at the layer where the base ends (the base thickness you set)."
+      ]
+    ]
+  },
+  {
+    "slug": "jpg-to-stl",
+    "kw": "jpg to stl",
+    "title": "JPG to STL Converter — Free & Unlimited, Photo to Lithophane",
+    "h1": "Convert JPG to STL",
+    "description": "Turn a JPG photo into a 3D-printable STL lithophane or relief. Set thickness in mm, preview in 3D, download. Free, in your browser, no upload, no limits.",
+    "lead": "Drop a photo to turn it into a lithophane: a thin printed panel that shows the picture when light shines through it. Thick parts block light and look dark, thin parts glow, so the photo appears when it is backlit.",
+    "kind": "convert",
+    "accept": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp",
+      "bmp"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "steps": [
+      "Drop your .jpg or .jpeg photo into the box.",
+      "Keep \"Dark areas\" raised; set base about 0.8 mm and relief about 2.4 mm for a lithophane.",
+      "Download STL and print it standing upright, in white filament, at 100% infill and a 0.12–0.16 mm layer height."
+    ],
+    "faq": [
+      [
+        "What is a lithophane?",
+        "A panel whose thickness follows the brightness of a photo. Held in front of a lamp or window, thick areas look dark and thin areas bright, so the photo appears. It looks like a plain relief in normal light."
+      ],
+      [
+        "Which photos work best?",
+        "Portraits and scenes with clear light and shadow. Crop to the subject, and raise the contrast a little before converting; very dark or very bright photos lose detail."
+      ],
+      [
+        "How big should I print it?",
+        "100–150 mm wide is a good start. Bigger prints show more detail; choose High detail for prints over 150 mm."
+      ],
+      [
+        "Can I use a PNG instead?",
+        "Yes, PNG and WebP work the same way here."
+      ]
+    ]
+  },
+  {
     "slug": "stl-to-3mf",
     "kw": "stl to 3mf",
     "title": "STL to 3MF Converter — Free & Unlimited, No Upload",

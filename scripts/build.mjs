@@ -22,7 +22,7 @@ for (const f of ['controls/OrbitControls.js', 'loaders/STLLoader.js', 'loaders/O
   cp(path.join(t, 'examples/jsm', f), 'vendor/three/addons/' + f);
 cp(path.join(nm, 'three/examples/jsm/libs/fflate.module.js'), 'vendor/fflate.module.js');
 for (const f of ['occt-import-js.js', 'occt-import-js.wasm']) cp(path.join(nm, 'occt-import-js/dist', f), 'vendor/' + f);
-for (const f of ['app.js', 'cad-worker.js', 'exporters.js', 'styles.css']) cp(path.join(src, f), f);
+for (const f of ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'styles.css']) cp(path.join(src, f), f);
 for (const f of fs.readdirSync(path.join(root, 'public'))) cp(path.join(root, 'public', f), f);
 
 const url = (p) => `${SITE}/${p.slug ? p.slug + '/' : ''}`;
