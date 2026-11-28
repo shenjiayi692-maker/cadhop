@@ -14,7 +14,25 @@
 ## 状态（2026-11-26）
 - 9 页首版完成，两套测试全过。截图核过预览与尺寸显示。
 - 未做：域名、品牌名、Cloudflare 部署、GA/统计、Search Console、隐私页、反馈入口。
-- 已知限制：STL→STEP 为三角面片（页面已说明）；.gltf 外挂 .bin 不支持；大 STEP 在主线程网格化会卡几秒（后续可移到 Web Worker）。
+- 已知限制：STL→STEP 为三角面片（页面已说明）；.gltf 外挂 .bin 不支持（等数据看失败量再定）。~~大 STEP 在主线程网格化会卡几秒~~ 已于 11-28 移到 Web Worker。
+
+### 2026-11-28 15:10 上线后优化（提交 452399f，已自动部署）
+- ✅ STEP/IGES/BREP 网格化移到 Web Worker（`src/cad-worker.js`，build 复制到 dist 根目录）。实测 CAx-IF 装配体 Fine 质量：页面最长卡顿 1679 ms → 280 ms（剩余为 three.js 首次渲染），总耗时基本不变。线上 cadhop.com 实测转换正常。
+- ✅ 分享标签：每页 og:title/description/url/image + twitter:card=summary_large_image；预览图 `public/og.png`（1200×630，测试装配体的真实渲染 + 站名与卖点）。
+- 本文件夹已同步为仓库最新版（含 Jiayi Mac 上推的 e9d51df：glTF 输入说明与 STL 缩放示例）。
+- ✅ Bing Webmaster Tools：Jiayi 登录（Google 账号）；Claude 手动添加 https://cadhop.com/，用 XML 文件验证（`public/BingSiteAuth.xml`，提交 e399894），未授权 Bing 读取 Search Console；已提交 sitemap（状态 Submitted / Processing）。
+
+### 2026-11-28 15:40 采纳选词线《页面路线图-CadHop-2026-11-28》
+- ✅ 第 1 条（现有页补 STP 写法）已做，提交 66e7e06：step-to-stl、stl-to-step、step-file-viewer 的标题/描述/首段覆盖 STP；新增 FAQ "What is a STP file?"、"How do I open a STP file without CAD software?"、"How do I convert STP to STL?"、"Is a .stp file the same as a .step file?"（自动进 FAQPage 结构化数据）。两套测试 failures 0。
+- 首页承接通用词（3d viewer / 3d file viewer）：首页标题已是 "Free 3D File Converter & Viewer"，暂不新开 /3d-viewer、/stl-converter，等 Search Console 有曝光数据再看是否要拆页。
+- **第二批新页顺序（Claude 定，按"竞品流量 × 实现成本"）**。每页先写清独立解决什么问题（手册扩页条件），一批 2–3 页上线，看一周数据再做下一批：
+  1. glb-to-obj、stl-to-obj — 用户要 OBJ 给 Blender/游戏引擎/材质流程；现有导出能力，成本≈0（glb→obj 竞品 ~1K/月，stl→obj ~620）。
+  2. image-to-stl、png-to-stl、jpg-to-stl — 用户有一张图片想打印成浮雕/灯罩；竞品流量最大（~6.9K/月），灰度→高度图网格，中等工作量；可与 lithophane-maker 共用。
+  3. compress / simplify mesh（obj file shrinker）— 用户模型太大传不上去或切片卡；KD 6 最低；需 meshoptimizer wasm。
+  4. gcode-to-stl — 用户只有切片后的 G-code、丢了原模型；中等难度。
+  5. png/jpg-to-dxf、svg-to-stl、svg-to-dxf — 激光切割/CNC 用户；需 potrace（GPL，先查许可）。
+  6. FBX 相关（glb-to-fbx、fbx-to-stl/obj）— 需 assimpjs（Assimp BSD，wasm 体积大），放最后。
+- 不做（同意路线图）：sldprt/blend/max/skp 专有格式、与 3D 打印无关的图片小工具、Roblox 模型。多语言与 DWG 远期。
 
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
