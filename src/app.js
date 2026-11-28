@@ -72,34 +72,44 @@ async function load() {
 }
 
 // ---------- parsing ----------
-let occtPromise = null;
-function occt() {
-  if (!occtPromise) occtPromise = new Promise((res, rej) => {
-    const s = document.createElement('script'); s.src = '/vendor/occt-import-js.js';
-    s.onload = () => window.occtimportjs({ locateFile: (f) => '/vendor/' + f }).then(res, rej);
-    s.onerror = () => rej(new Error('CAD engine failed to load'));
-    document.head.appendChild(s);
+// CAD files are meshed by Open CASCADE in a Web Worker (src/cad-worker.js) so the page stays responsive.
+let worker = null, jobId = 0;
+const jobs = new Map();
+function cadWorker() {
+  if (!worker) {
+    worker = new Worker('/cad-worker.js');
+    worker.onmessage = ({ data }) => {
+      const job = jobs.get(data.id); if (!job) return;
+      if (data.stage) return job.stage(data.stage);
+      jobs.delete(data.id);
+      data.error ? job.reject(new Error(data.error)) : job.resolve(data.meshes);
+    };
+    worker.onerror = (e) => { for (const j of jobs.values()) j.reject(new Error('CAD engine failed to load')); jobs.clear(); worker = null; e.preventDefault(); };
+  }
+  return worker;
+}
+function meshCad(ext, buf, params, stage) {
+  return new Promise((resolve, reject) => {
+    const id = ++jobId; jobs.set(id, { resolve, reject, stage });
+    cadWorker().postMessage({ id, ext, buf: buf.slice(0), params }); // copy: the original stays for re-meshing at another quality
   });
-  return occtPromise;
 }
 
 async function parse({ ext, buf }) {
   if (CAD.includes(ext)) {
-    status('Loading the CAD engine (about 7 MB, only the first time)…'); await tick();
-    const o = await occt();
-    status('Turning the solid into a mesh…'); await tick();
     const [lin, ang] = QUALITY[$('quality').value] || QUALITY.normal;
     const params = { linearUnit: 'millimeter', linearDeflectionType: 'bounding_box_ratio', linearDeflection: lin, angularDeflection: ang };
-    const data = new Uint8Array(buf);
-    const r = ext === 'brep' ? o.ReadBrepFile(data, params) : (ext === 'iges' || ext === 'igs') ? o.ReadIgesFile(data, params) : o.ReadStepFile(data, params);
-    if (!r.success || !r.meshes.length) throw new Error('no solids or surfaces found');
+    status('Reading the CAD file…');
+    const meshes = await meshCad(ext, buf, params, (st) => status(st === 'engine'
+      ? 'Loading the CAD engine (about 7 MB, only the first time)…'
+      : 'Turning the solid into a mesh… (large files can take a while; the page stays usable)'));
     const g = new THREE.Group();
-    for (const m of r.meshes) {
+    for (const m of meshes) {
       const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(m.attributes.position.array, 3));
-      if (m.attributes.normal) geo.setAttribute('normal', new THREE.Float32BufferAttribute(m.attributes.normal.array, 3));
-      geo.setIndex(Array.from(m.index.array));
-      if (!m.attributes.normal) geo.computeVertexNormals();
+      geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+      if (m.nrm) geo.setAttribute('normal', new THREE.BufferAttribute(m.nrm, 3));
+      geo.setIndex(new THREE.BufferAttribute(m.idx, 1));
+      if (!m.nrm) geo.computeVertexNormals();
       const color = m.color ? new THREE.Color(m.color[0], m.color[1], m.color[2]) : new THREE.Color(0x8aa4c8);
       const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, metalness: 0.1, roughness: 0.6, side: THREE.DoubleSide }));
       mesh.name = m.name || 'part'; g.add(mesh);
