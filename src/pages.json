@@ -89,8 +89,8 @@
     "kw": "step to stl",
     "title": "STEP to STL Converter — Free & Unlimited, No Upload (STP to STL)",
     "h1": "Convert STEP (.step / .stp) to STL",
-    "description": "Convert STEP and STP CAD files to STL for 3D printing, free and in your browser. Choose mesh quality, check dimensions, download. Files are never uploaded. No daily limits.",
-    "lead": "Got a STEP file from a CAD program or a supplier and need an STL for your slicer? Drop it here. The solid is turned into a triangle mesh on your computer, and you can choose finer or coarser triangles.",
+    "description": "Convert STEP and STP files (.step / .stp) to STL for 3D printing, free and in your browser. Choose mesh quality, check dimensions, download. No upload, no daily limits.",
+    "lead": "Got a STEP or STP file from a CAD program or a supplier and need an STL for your slicer? Drop the .step or .stp file here. The solid is turned into a triangle mesh on your computer, and you can choose finer or coarser triangles.",
     "kind": "convert",
     "accept": [
       "step",
@@ -114,6 +114,10 @@
     ],
     "faq": [
       [
+        "How do I convert STP to STL?",
+        "Drop the .stp file into the box above, pick a mesh quality, then click Download STL. STP to STL works exactly like STEP to STL, because .stp is just the other file extension for STEP."
+      ],
+      [
         "Is STEP to STL lossless?",
         "No. STEP stores exact curved surfaces; STL approximates them with flat triangles. Choose Fine quality for smoother curves, at the cost of a bigger file."
       ],
@@ -124,6 +128,10 @@
       [
         "Can it open IGES files too?",
         "Yes, .iges and .igs files work the same way."
+      ],
+      [
+        "Is a .stp file the same as a .step file?",
+        "Yes. STP and STEP are two file extensions for the same format (ISO 10303, \"STEP\"). Windows-era programs often save .stp, others save .step; this tool treats them the same."
       ]
     ]
   },
@@ -132,8 +140,8 @@
     "kw": "stl to step",
     "title": "STL to STEP Converter — Free & Unlimited, No Upload (STL to STP)",
     "h1": "Convert STL to STEP (.step / .stp)",
-    "description": "Convert STL meshes to STEP files that open in Fusion, SolidWorks, FreeCAD and Onshape. Free, runs in your browser, no upload. No daily limits.",
-    "lead": "Need to bring an STL into a CAD program that only imports STEP? Drop it here. You get a STEP file made of the mesh's triangles (a faceted solid) that CAD programs can open, measure and use as a reference.",
+    "description": "Convert STL meshes to STEP or STP files that open in Fusion, SolidWorks, FreeCAD and Onshape. Free, runs in your browser, no upload, no daily limits.",
+    "lead": "Need to bring an STL into a CAD program that only imports STEP or STP? Drop it here. You get a STEP file made of the mesh's triangles (a faceted solid) that CAD programs can open, measure and use as a reference.",
     "kind": "convert",
     "accept": [
       "stl",
@@ -163,15 +171,19 @@
       [
         "My STEP is huge — why?",
         "STEP is a text format and stores every triangle. Reduce the mesh in your modelling software first if it has more than a few hundred thousand triangles."
+      ],
+      [
+        "Can I get a .stp file instead of .step?",
+        "Yes. The download is a standard STEP file; rename the extension from .step to .stp if your program or supplier asks for STP. The content is identical."
       ]
     ]
   },
   {
     "slug": "step-file-viewer",
     "kw": "step file viewer",
-    "title": "STEP File Viewer Online — Open STP & IGES Files Free, No Upload",
-    "h1": "Free online STEP file viewer",
-    "description": "Open .step, .stp and .iges files in your browser without CAD software. Rotate, zoom and check the size of the part. No sign-up, files are never uploaded.",
+    "title": "STEP & STP File Viewer Online — Open .stp, .step, IGES Free, No Upload",
+    "h1": "Free online STEP / STP file viewer",
+    "description": "Open .stp and .step files (and IGES) in your browser without CAD software. Rotate, zoom and check the size of the part. No sign-up, files are never uploaded.",
     "lead": "No CAD program on this computer? Drop a STEP or STP file to see it in 3D, check its overall size, and list its parts. Nothing is uploaded.",
     "kind": "view",
     "accept": [
@@ -195,6 +207,14 @@
     ],
     "faq": [
       [
+        "What is a STP file?",
+        "A .stp file is a STEP file: a 3D CAD model saved in the ISO 10303 exchange format, so it can move between programs like SolidWorks, Fusion, Creo and FreeCAD. It stores exact solid shapes, not triangles, which is why it needs a CAD program or a viewer like this one to open."
+      ],
+      [
+        "How do I open a STP file without CAD software?",
+        "Drop the .stp file into the box above. It opens in your browser in a few seconds; you can rotate it, read its size, and download it as STL or GLB if you need a mesh."
+      ],
+      [
         "Do I need to install anything?",
         "No. The viewer runs in Chrome, Edge, Firefox and Safari on desktop."
       ],
@@ -205,6 +225,10 @@
       [
         "Can I measure the part?",
         "The overall size (bounding box) is shown in millimetres. Point-to-point measuring is planned."
+      ],
+      [
+        "Is a .stp file the same as a .step file?",
+        "Yes. STP and STEP are two file extensions for the same format (ISO 10303, \"STEP\"). Windows-era programs often save .stp, others save .step; this tool treats them the same."
       ]
     ]
   },
