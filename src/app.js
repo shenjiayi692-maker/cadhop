@@ -142,12 +142,17 @@ function stats(obj) {
 function exportScale() {
   const selected = $('scale').value;
   if (selected !== 'auto') return Number(selected);
-  return ['glb', 'gltf'].includes(src.ext) && $('format').value === 'stl' ? 1000 : 1;
+  const format = $('format').value;
+  const sourceInMetres = ['glb', 'gltf'].includes(src.ext);
+  if (sourceInMetres && ['stl', '3mf', 'step'].includes(format)) return 1000;
+  // Interpret STL coordinates as millimetres, following the slicer convention.
+  if (format === 'glb' && (CAD.includes(src.ext) || ['3mf', 'stl'].includes(src.ext))) return 0.001;
+  return 1;
 }
 
 function info() {
   const { tris, parts, s } = stats(model.clone()); const k = exportScale();
-  const f = (n) => (n * k).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const f = (n) => (n * k).toLocaleString('en-US', { maximumSignificantDigits: 6 });
   const format = $('format').value;
   const unit = format === 'stl' ? 'mm (slicer interpretation)' : format === 'glb' ? 'm' : ['step', '3mf'].includes(format) ? 'mm' : 'units';
   $('info').innerHTML = `Estimated export size: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString('en-US')}</b> triangles · <b>${parts}</b> part${parts === 1 ? '' : 's'}`;

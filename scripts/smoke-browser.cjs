@@ -48,9 +48,28 @@ const cases = [
   const r2 = await run('stl-to-3mf', stl, ['3mf']);
   const r3 = await run('3mf-to-stl', r2.outs['3mf'], ['stl', 'glb']);
   const r4 = await run('stl-to-step', r3.outs.stl, ['step']);
-  const r5 = await run('glb-to-stl', r3.outs.glb, ['stl'], '1000');
+  const r5 = await run('glb-to-stl', r3.outs.glb, ['stl']);
+  // Inspect vertices after STL → 3MF → GLB → STL to catch unit drift.
+  function dimensions(file) {
+    const bytes = fs.readFileSync(file);
+    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+    for (let face = 84; face < bytes.length; face += 50) {
+      for (let vertex = 0; vertex < 3; vertex++) {
+        for (let axis = 0; axis < 3; axis++) {
+          const value = bytes.readFloatLE(face + 12 + vertex * 12 + axis * 4);
+          min[axis] = Math.min(min[axis], value);
+          max[axis] = Math.max(max[axis], value);
+        }
+      }
+    }
+    return max.map((v, axis) => v - min[axis]);
+  }
+  const before = dimensions(stl), after = dimensions(r5.outs.stl);
+  console.log('Round-trip dimensions (mm):', before, after);
+  if (!after.every((v, i) => Math.abs(v - before[i]) < 0.0001)) fail('round-trip size');
   res.push(r2, r3, r4, r5);
   fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify(res, null, 1));
   console.log('failures:', failures);
+  process.exitCode = failures ? 1 : 0;
   await browser.close(); server.close();
 })();
