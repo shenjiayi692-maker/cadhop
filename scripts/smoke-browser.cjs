@@ -5,7 +5,9 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const dist = path.resolve(__dirname, '../dist'), out = path.resolve(__dirname, '../samples/_out');
 const T = path.resolve(__dirname, '../node_modules/occt-import-js/test/testfiles');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.svg': 'image/svg+xml' };
+const events = []; // beacons to /api/e (the Pages Function is emulated here)
 const server = http.createServer((req, res) => {
+  if (req.method === 'POST' && req.url === '/api/e') { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => { try { events.push(JSON.parse(b)); } catch (_) {} res.writeHead(204); res.end(); }); return; }
   let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(dist, p); if (!f.startsWith(dist) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
@@ -69,6 +71,11 @@ const cases = [
   if (!after.every((v, i) => Math.abs(v - before[i]) < 0.0001)) fail('round-trip size');
   res.push(r2, r3, r4, r5);
   fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify(res, null, 1));
+  // usage counts: every page view, open and export sends one beacon
+  const kinds = events.reduce((m, e) => ((m[e.e] = (m[e.e] || 0) + 1), m), {});
+  console.log('Events:', kinds, 'e.g.', events.find((e) => e.e === 'export_ok'));
+  for (const k of ['view', 'open', 'open_ok', 'export_ok']) if (!kinds[k]) fail('no ' + k + ' event');
+  if (events.some((e) => e.t !== 'cadhop' || /\.(step|stp|stl|3mf|obj|glb|igs)$/i.test(e.d))) fail('event carries a file name or wrong tool');
   console.log('failures:', failures);
   process.exitCode = failures ? 1 : 0;
   await browser.close(); server.close();

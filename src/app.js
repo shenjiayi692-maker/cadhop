@@ -24,7 +24,19 @@ let view = null;
 
 const status = (msg, cls = '') => { const s = $('status'); s.textContent = msg; s.className = 'status ' + cls; };
 const tick = () => new Promise((r) => setTimeout(r, 30));
-const track = (name, p = {}) => { try { window.gtag && window.gtag('event', name, p); } catch (e) {} };
+// Anonymous usage count (functions/api/e.js → shared D1 "site-events"): event name, a short category and the page path.
+// No file names, file contents, cookies or IP addresses are sent or stored.
+const track = (e, d = '') => { try { navigator.sendBeacon('/api/e', JSON.stringify({ t: 'cadhop', e, d, p: location.pathname })); } catch (_) {} };
+// Source of the visit: utm_source if present, else the referring site, else direct.
+(() => {
+  let d = 'direct';
+  try {
+    const utm = new URLSearchParams(location.search).get('utm_source');
+    const ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+    if (utm) d = 'utm:' + utm; else if (ref) d = ref === location.hostname.replace(/^www\./, '') ? 'internal' : ref;
+  } catch (_) {}
+  track('view', d);
+})();
 
 // ---------- file input ----------
 const drop = $('drop');
@@ -36,8 +48,8 @@ $('reset').addEventListener('click', () => { $('file').value = ''; $('file').cli
 
 async function open(file) {
   const ext = file.name.split('.').pop().toLowerCase();
-  if (!ALL.includes(ext)) return status(`.${ext} files are not supported. Try STEP, STP, IGES, STL, 3MF, OBJ or GLB.`, 'err');
-  track('file_open', { ext });
+  if (!ALL.includes(ext)) { track('open_fail', 'unsupported:' + ext); return status(`.${ext} files are not supported. Try STEP, STP, IGES, STL, 3MF, OBJ or GLB.`, 'err'); }
+  track('open', ext);
   status(`Reading ${file.name} (${(file.size / 1048576).toFixed(1)} MB)…`);
   src = { name: file.name.replace(/\.[^.]+$/, ''), ext, buf: await file.arrayBuffer() };
   $('scale').value = 'auto';
@@ -51,11 +63,11 @@ async function load() {
     show(model);
     const ok = ACCEPT.includes(src.ext) ? '' : ' (this page is for ' + ACCEPT.slice(0, 2).join('/').toUpperCase() + ' files, but this one works too)';
     status(`Loaded ${src.name}.${src.ext}${ok}.`, 'ok');
-    track('file_loaded', { ext: src.ext });
+    track('open_ok', src.ext);
   } catch (e) {
     console.error(e); model = null;
-    status('Could not read this file: ' + (e.message || e) + '. If it opens in other programs, please tell us via the feedback link.', 'err');
-    track('file_error', { ext: src.ext });
+    status('Could not read this file: ' + (e.message || e) + '. If it opens in other programs, please email hello@cadhop.com.', 'err');
+    track('open_fail', src.ext);
   }
 }
 
@@ -206,7 +218,7 @@ $('download').addEventListener('click', async () => {
       save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
     }
     status(`Done — ${src.name}.${fmt} is in your downloads.`, 'ok');
-    track('file_download', { from: src.ext, to: fmt });
-  } catch (e) { console.error(e); status('Export failed: ' + (e.message || e), 'err'); }
+    track('export_ok', src.ext + ':' + fmt);
+  } catch (e) { console.error(e); status('Export failed: ' + (e.message || e), 'err'); track('export_fail', src.ext + ':' + fmt); }
   btn.disabled = false;
 });

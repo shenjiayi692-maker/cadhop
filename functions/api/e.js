@@ -1,0 +1,27 @@
+// Anonymous usage counter (Cloudflare Pages Function + D1, binding "DB" → shared database "site-events").
+// Same table as the other sites: counts(day, site, page, event, detail, n). Stores only daily totals.
+// No IP address, file name, file content or cookie is stored; nothing identifies a visitor.
+// Events: view (detail = traffic source), open, open_ok, open_fail, export_ok, export_fail (detail = "from:to").
+const EVENTS = ['view', 'open', 'open_ok', 'open_fail', 'export_ok', 'export_fail'];
+const clean = (s, max) => String(s || '').toLowerCase().replace(/[^a-z0-9_.:/-]+/g, '').slice(0, max);
+
+export async function onRequestPost({ request, env }) {
+  const host = new URL(request.url).hostname.replace(/^www\./, '');
+  // only count requests made by our own pages
+  const origin = request.headers.get('origin') || request.headers.get('referer') || '';
+  let fromHost = '';
+  try { fromHost = new URL(origin).hostname.replace(/^www\./, ''); } catch (_) { /* ignore */ }
+  if (fromHost !== host || !env.DB) return new Response(null, { status: 204 });
+  let body;
+  try { body = JSON.parse(await request.text()); } catch (_) { return new Response(null, { status: 204 }); }
+  const event = clean(body.e, 32);
+  if (clean(body.t, 40) !== 'cadhop' || !EVENTS.includes(event)) return new Response(null, { status: 204 });
+  const page = clean(body.p, 80) || '/';
+  const detail = clean(body.d, 40);
+  const day = new Date().toISOString().slice(0, 10);
+  await env.DB.prepare(
+    'INSERT INTO counts (day, site, page, event, detail, n) VALUES (?, ?, ?, ?, ?, 1) ' +
+    'ON CONFLICT (day, site, page, event, detail) DO UPDATE SET n = n + 1'
+  ).bind(day, host, page, event, detail).run();
+  return new Response(null, { status: 204 });
+}
