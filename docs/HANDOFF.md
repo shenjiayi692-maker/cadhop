@@ -48,6 +48,12 @@
 - 🐞 修复（缓存）：Cloudflare 默认给脚本/样式 4 小时浏览器缓存，部署后老访客会拿到"新页面 + 旧脚本"（实际发生：png-to-stl 报"不支持 .png"）。两层修复：① 构建时自有脚本和样式加 `?v=内容哈希`；② cadhop.com → Caching → Browser Cache TTL 改为 "Respect Existing Headers"（页面与脚本 `max-age=0, must-revalidate`，/vendor 仍一年 immutable）。线上已核对响应头。
   - 同样的 4 小时缓存问题可能也存在于 geounpack / openolder / findshuttercount（未检查，本线不碰）。
 
+### 2026-11-29 自动检查与数据监控
+- ✅ 每日线上检查（GitHub Actions `.github/workflows/live-check.yml` + `scripts/live-check.cjs`，提交 a108b7f）：每天北京时间 09:37 用无头 Chrome 访问 https://cadhop.com，电脑与手机尺寸各一遍：15 页 200、未知页 404、sitemap、www 301（保留路径和 utm）、脚本带版本号且不长缓存、未放文件时不显示下载/质量/浮雕控件、PNG/JPG→STL（封闭实体+尺寸）、改宽度、STEP→STL（CAx-IF 装配体 18 件 200×150×84）、GLB→OBJ（zip 含 obj/mtl/png）、无横向溢出。检查时屏蔽 /api/e，不污染统计。失败时 GitHub 发邮件给 Jiayi。手动运行：GitHub → cadhop → Actions → Live check → Run workflow。
+  - 首次手动运行（run 46222730121，2026-11-29 11:59）：19 项全部 PASS。
+  - 云端 Claude 会话的网络白名单不含 cadhop.com（访问被拒 403），所以线上检查放在 GitHub Actions；如需让 Claude 定时任务也能直接访问网站，Jiayi 可在 claude.ai → Settings → Capabilities 加 cadhop.com。
+- ✅ 每日数据检查（Claude 定时任务「CadHop 数据检查（每天，周一附周报）」trig_01F1ZdVbCvz5doBdrhr1E6WG，北京时间每天 11:41，云端运行、不需开电脑、推送通知）：查 Cloudflare 部署状态、GitHub 每日检查结果、D1 里 cadhop.com 的新增失败（同一页同一格式新增 ≥3、失败占比 >30%、新失败类型、某个不支持的格式被尝试 ≥3 次=可能的新页需求）；正常只推一句，周一附 7 天汇总。仿照已有的「网站异常报警（每 6 小时）」任务，共用 alert_seen 表（只读写 site='cadhop.com' 的行）。11-28 的上线测试数据已在任务里排除。
+
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
 2. 上线后提交 sitemap 到 Search Console；按《出海网站实操手册》发布检查走一遍。
@@ -151,5 +157,5 @@
 ## 下一步
 1. 11-30 前后复查 Search Console：sitemap 状态变 Success、发现 10 个 URL；网址检查 /step-to-stl/ 是否已抓取。
 2. 推广（手册路线一第 5 步）：找 Reddit r/3Dprinting、r/cad 等"STEP 怎么转 STL"的真实提问，按场景演示；链接带 utm_source。
-3. 一周后第一次看数：成功次数 ÷ 开始次数（open_ok/open、export_ok/open_ok），失败集中在哪种格式就先修。
+3. 看数已自动化：每天的数据检查任务有异常会推送；周一推送周报（成功率 open_ok/open、export_ok/open_ok，失败集中在哪种格式就先修）。
 4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
