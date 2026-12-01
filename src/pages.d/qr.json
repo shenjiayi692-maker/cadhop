@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "3d-qr-code-generator",
+    "kw": "3d qr code generator",
+    "title": "3D QR Code Generator — Free QR Code STL for 3D Printing",
+    "h1": "3D QR Code Generator",
+    "description": "Free 3D QR code generator: type a URL or text and download a printable QR code as STL, 3MF, OBJ or GLB. Two-colour ready, keychain option, no upload.",
+    "lead": "Type a link or any text and get a 3D-printable QR code plate. Set the size, thickness and module height, preview it in 3D, then download STL, 3MF, OBJ or GLB. Everything runs in your browser.",
+    "kind": "generate",
+    "gen": "qr",
+    "accept": ["stl"],
+    "out": "stl",
+    "outputs": ["stl", "3mf", "obj", "glb"],
+    "steps": [
+      "Type the URL or text the QR code should open.",
+      "Set the size, plate thickness and module height, and add rounded corners or a keychain hole if you like.",
+      "Pick STL, 3MF, OBJ or GLB and click Download, then slice and print it."
+    ],
+    "faq": [
+      [
+        "How do I print a 3D QR code in two colours so it scans?",
+        "A QR code needs strong contrast: dark modules on a light plate (for example black on white). With one extruder, add a filament change (colour change) in your slicer at the first layer above the plate — the page shows that height, which equals the plate thickness. With a multi-material printer, open the 3MF: the plate and the modules are separate parts, so you can give each its own filament. A single-colour print relies on shadows and usually scans poorly."
+      ],
+      [
+        "How small can a printed QR code be?",
+        "Keep each module (one QR square) at least about 1.5 mm wide for a 0.4 mm nozzle; the page shows the module size. Short URLs make fewer, bigger modules, so a 40 mm code is fine for a short link, while long text needs 60 mm or more. If the page warns that modules are small, make the code larger or shorten the text, for example with a short link."
+      ],
+      [
+        "Which error correction level should I choose?",
+        "M (15 %) is a good default. Higher levels (Q 25 %, H 30 %) let the code scan even with print defects, scratches or a logo glued on top, but they add modules, so each one gets smaller at the same size. For small prints with a short link, L or M keeps the modules large."
+      ],
+      [
+        "What is the quiet zone?",
+        "The quiet zone is the empty light border around the code that phones use to find it. The standard asks for 4 modules; 2 modules usually scans fine when the plate itself is light and sits on a plain background. Use 4 if the code will be mounted on a dark or busy surface."
+      ],
+      [
+        "Why does my printed QR code not scan?",
+        "Usually low contrast (one colour or two similar colours), modules that are too small for the nozzle so they merge, or glossy filament reflecting light. Print bigger, use black on white or another strong pair, try matte filament, and test with a phone camera in even light. Raised modules of 0.6–1 mm are enough."
+      ],
+      [
+        "Is the model a clean, printable solid?",
+        "Yes. The plate and the raised modules are each one closed solid with neighbouring modules merged, in millimetres and sitting flat on the bed. Your text is turned into a QR code in the browser and never uploaded."
+      ]
+    ]
+  }
+]
