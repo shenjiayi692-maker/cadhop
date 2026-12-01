@@ -49,10 +49,21 @@
 | 优先级 | 去哪里 | 怎么做 | 说明 |
 |---|---|---|---|
 | 1 | **AlternativeTo**（alternativeto.net） | 登录 → Suggest new application。提交后，在 Online 3D Viewer、3D Viewer Online、STP Viewer、CAD-Viewer.com 这几个页面点 "Suggest alternative"，把 CadHop 加进去 | 找"某某工具的替代品"的人会看到。它的同类列表里已经有好几个在线 3D 查看器，说明会收录这类工具 |
-| 2 | **GitHub 资源清单** | 给 ad-si/awesome-fabrication 的 Viewer 或 Converter 部分、ad-si/awesome-3d-printing 的 Online Tools 部分各提一个修改请求，只加一行 | 有 500 多个 star 的老清单，但最近两年更新少，可能很久没人合并。**要用你的 GitHub 账号提交**，你同意的话我来起草这一行和说明 |
-| 3 | **10015.tools、toools.design** | 填表提交 | 综合在线工具目录，免费提交 |
+| 2 | **GitHub 资源清单**（暂不行，见下方进度） | 给 ad-si/awesome-fabrication 的 Viewer 或 Converter 部分、ad-si/awesome-3d-printing 的 Online Tools 部分各提一个修改请求，只加一行 | 有 500 多个 star 的老清单，但最近两年更新少，可能很久没人合并。**要用你的 GitHub 账号提交**，你同意的话我来起草这一行和说明 |
+| 3 | **10015.io** | 填表提交 | 综合在线工具目录，免费提交（toools.design 不对口，已划掉） |
 | 4 | **SourceForge / Slashdot 软件目录** | 作为软件开发者免费建一个产品页 | 这两家的"Online 3D Viewer 的替代品"页面里有同类工具 |
 | 5 | **Product Hunt** | 发布一次 | 当天能来一波访问，之后会回落。等首页文字和截图都满意了再发 |
+
+### 提交进度（2026-12-01）
+
+| 目录 | 状态 |
+|---|---|
+| AlternativeTo | ✅ 已提交（用 Jiayi 已登录的 shen-jiayi 账号）。资料全部填好：介绍、英语和德语、免费、网页版、6 个标签、图标、截图、给审核员的说明；并添加了 5 个对标工具（Online 3D Viewer、3D Viewer Online、CAD-Viewer.com、STP Viewer、A360 Viewer）。在免费队列里排队，网站说明队列有几千个、不保证什么时候审（geounpack 等已等 17 天）。付费加速（$19/$39）没有买。 |
+| SourceForge（同一个产品页也会出现在 Slashdot） | ⏳ 表已填好，**等 Jiayi 勾同意框并点 Submit**。必须勾的同意框里包括"同意接收 SourceForge 的邮件"，所以由她决定。填的是：Jiayi Shen、hello@cadhop.com、公司 CadHop、Founder、成立 2026、分类 3D Viewers、免费、网页版、图标、750 字英文介绍。没填电话和地址（选填）。 |
+| 10015.io（不是 10015.tools） | ⏳ 只能用 Google、GitHub 等第三方账号登录，**需要 Jiayi 自己点登录授权**；登录后输入 https://cadhop.com，网站会自动读取并填表，再选分类提交。注意：免费收录不带能传递权重的外链，那个要付 $29.99。 |
+| toools.design | ✗ 不提交：这是给网页和 UI 设计师的工具目录，CadHop 不对口（原清单列错了）。 |
+| GitHub awesome-fabrication / awesome-3d-printing | ✗ 暂不提交：两个清单都要求项目至少 4 个月大，而且有别人写过的文章或讨论帖。最早 2027 年 4 月再看。 |
+| Product Hunt | 暂不做：等首页文字和截图更完善再发。 |
 
 **不建议做**：花钱买"一次提交 50 个目录"的服务，或者提交到 AI 工具目录。CadHop 不是 AI 工具，会被拒，也带不来对口的人。
 
