@@ -1,0 +1,4 @@
+{
+  "files": [{ "from": "qrcode-generator/dist/qrcode.mjs", "to": "qrcode-generator-2.0.4.mjs" }],
+  "licenses": [{ "name": "qrcode-generator 2.0.4 (MIT) — QR code encoder used by the 3D QR Code Generator", "file": "../src/gen/qr.LICENSE.txt" }]
+}
