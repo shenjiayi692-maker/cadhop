@@ -336,12 +336,14 @@ if (ADDON) loadMod(ADDON).then((m) => { addon = m.init({ el: $('addonWrap'), THR
   .catch((e) => { console.error(e); });
 if (GEN) (async () => {
   $('reset').hidden = true;
-  let gen = null, first = true, edited = false, timer = 0;
+  let gen = null, first = true, edited = false, timer = 0, lastSize = 0;
   const run = async () => {
     try {
       const obj = await gen.build();
       model = obj; src = { name: (gen.fileName && gen.fileName()) || GEN, ext: 'gen', buf: null };
-      show(model, !first); first = false;
+      // keep the camera while editing, but re-frame when the model got much bigger or smaller (e.g. longer text)
+      const sz = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()).length();
+      show(model, !first && sz < lastSize * 1.25 && sz > lastSize * 0.75); first = false; lastSize = sz;
       status('', '');
       if (edited) { track('open_ok', 'gen:' + GEN); edited = false; }
     } catch (e) { console.warn(e); model = null; $('controls').hidden = true; $('info').hidden = true; status(errText(e), 'err'); if (edited) { track('open_fail', 'gen:' + GEN); edited = false; } }
