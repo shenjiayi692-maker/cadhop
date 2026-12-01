@@ -70,7 +70,7 @@
 - ✅ 5 个德语页（`src/pages.json`，`lang:"de"` + `pair` 对应英文页）：/de/、/de/stl-viewer/、/de/3mf-to-stl/、/de/stl-to-step/、/de/step-to-stl/。文案用 Sie 体，按德语搜索词写（stl datei öffnen、3mf in stl umwandeln、stl in step / stp in stl umwandeln），FAQ 只写代码真实能做的事（例：STL 编辑明说做不了）。**还没有德语母语者审过**，有条件时请人看一遍。
 - ✅ 德语页与英文页互设 hreflang（en/de/x-default）；页头有 Deutsch / English 切换；德语页的导航和"其他工具"只链德语页；JSON-LD 带 inLanguage；sitemap 20 个网址（英文 14 + 隐私页 + 德语 5）。
 - ✅ 测试：英文页构建前后对比只多了 hreflang、og:locale、inLanguage，无回归；test-writers / test-relief / smoke-browser / 图片 / OBJ 测试 failures 0；每日线上检查加了德语步骤（德语界面与提示、hreflang 双向、STEP 转换、语言切换、手机不横向溢出），本地 19/19 通过。
-- 提醒（只记录，未处理）：面向德国的网站按德国法律通常需要 Impressum（运营者名称和联系地址）。目前没有德语 Impressum 页；是否加、写什么，等 Jiayi 决定。
+- Impressum：12-01 已加（见下一步第 5 条），暂缺地址。
 - "STL 编辑"（stl datei bearbeiten）仍是远期新功能，不在本次范围。
 
 ## 下一步
@@ -178,4 +178,4 @@
 2. 推广（手册路线一第 5 步）：找 Reddit r/3Dprinting、r/cad 等"STEP 怎么转 STL"的真实提问，按场景演示；链接带 utm_source。
 3. 看数已自动化：每天的数据检查任务有异常会推送；周一推送周报（成功率 open_ok/open、export_ok/open_ok，失败集中在哪种格式就先修）。
 4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
-5. 德语页：✅ 12-01 已在 Search Console 对 5 个德语页逐一请求编入索引（当时都是"Google 尚不知道此网址"，已进优先抓取队列）。两周后（约 12-15）看德语页有无编入索引和展示。待 Jiayi 决定是否加 Impressum。
+5. 德语页：✅ 12-01 已在 Search Console 对 5 个德语页逐一请求编入索引（当时都是"Google 尚不知道此网址"，已进优先抓取队列）。两周后（约 12-15）看德语页有无编入索引和展示。Impressum：✅ 12-01 已加 /impressum/（德英双语，noindex，不进 sitemap；所有页页脚有链接），只写了运营者 Jiayi Shen 和 hello@cadhop.com。**按 Jiayi 决定暂不写地址**——德国法律要求可寄信地址，目前不完整，以后有可公开的地址（公司地址或代收地址服务）再补到 scripts/build.mjs 的 Impressum 段。

@@ -122,7 +122,7 @@ async function check(browser, label, viewport) {
   // plain HTTP checks
   const head = async (u, opt = {}) => fetch(BASE + u, { redirect: 'manual', ...opt });
   try {
-    const pages = ['/de/', '/de/stl-viewer/', '/de/3mf-to-stl/', '/de/stl-to-step/', '/de/step-to-stl/', '/', '/3mf-to-stl/', '/step-to-stl/', '/stl-to-step/', '/step-file-viewer/', '/stl-viewer/', '/obj-to-stl/', '/glb-to-stl/', '/glb-to-obj/', '/stl-to-obj/', '/image-to-stl/', '/png-to-stl/', '/jpg-to-stl/', '/stl-to-3mf/', '/privacy/'];
+    const pages = ['/de/', '/de/stl-viewer/', '/de/3mf-to-stl/', '/de/stl-to-step/', '/de/step-to-stl/', '/', '/3mf-to-stl/', '/step-to-stl/', '/stl-to-step/', '/step-file-viewer/', '/stl-viewer/', '/obj-to-stl/', '/glb-to-stl/', '/glb-to-obj/', '/stl-to-obj/', '/image-to-stl/', '/png-to-stl/', '/jpg-to-stl/', '/stl-to-3mf/', '/privacy/', '/impressum/'];
     const bads = []; for (const u of pages) { const r = await head(u); if (r.status !== 200) bads.push(u + ' ' + r.status); }
     if (bads.length) bad('all pages return 200', bads.join(', ')); else ok('all pages return 200', pages.length + ' pages');
     const nf = await head('/nope-' + Date.now() + '/'); nf.status === 404 ? ok('unknown page returns 404') : bad('unknown page returns 404', 'got ' + nf.status);
