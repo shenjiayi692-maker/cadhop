@@ -175,7 +175,7 @@
 
 ## 下一步
 1. 11-30 前后复查 Search Console：sitemap 状态变 Success、发现 10 个 URL；网址检查 /step-to-stl/ 是否已抓取。
-2. 推广（手册路线一第 5 步）：找 Reddit r/3Dprinting、r/cad 等"STEP 怎么转 STL"的真实提问，按场景演示；链接带 utm_source。
+2. 推广（手册路线一第 5 步）：材料已写好，见 `docs/PROMO.md`（12-01）：Reddit 回复模板 4 条＋每周搜帖链接（Claude 的工具搜不到也打不开 Reddit，且 Jiayi 的 Reddit 号暂时登不上，等恢复后由她发）；工具目录清单（AlternativeTo、GitHub awesome 清单、10015.tools、toools.design、SourceForge/Slashdot、Product Hunt）＋通用英文介绍；论坛只找到 1 个较新的帖子，其余是旧帖，不建议回复。另外发现"浏览器内转换、不上传"已有多家竞品在说（3daistudio、wavespeed、stepstl、meshanalyzer），文案不再强调"唯一"。
 3. 看数已自动化：每天的数据检查任务有异常会推送；周一推送周报（成功率 open_ok/open、export_ok/open_ok，失败集中在哪种格式就先修）。
 4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
 5. 德语页：✅ 12-01 已在 Search Console 对 5 个德语页逐一请求编入索引（当时都是"Google 尚不知道此网址"，已进优先抓取队列）。两周后（约 12-15）看德语页有无编入索引和展示。Impressum：✅ 12-01 已加 /impressum/（德英双语，noindex，不进 sitemap；所有页页脚有链接），只写了运营者 Jiayi Shen 和 hello@cadhop.com。**按 Jiayi 决定暂不写地址**——德国法律要求可寄信地址，目前不完整，以后有可公开的地址（公司地址或代收地址服务）再补到 scripts/build.mjs 的 Impressum 段。
