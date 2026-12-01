@@ -344,7 +344,7 @@ if (GEN) (async () => {
       show(model, !first); first = false;
       status('', '');
       if (edited) { track('open_ok', 'gen:' + GEN); edited = false; }
-    } catch (e) { console.error(e); status(errText(e), 'err'); if (edited) { track('open_fail', 'gen:' + GEN); edited = false; } }
+    } catch (e) { console.warn(e); model = null; $('controls').hidden = true; $('info').hidden = true; status(errText(e), 'err'); if (edited) { track('open_fail', 'gen:' + GEN); edited = false; } }
   };
   let counted = false;
   const onChange = () => { if (!counted) { counted = true; edited = true; track('open', 'gen:' + GEN); } clearTimeout(timer); timer = setTimeout(run, 200); };
