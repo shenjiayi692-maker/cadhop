@@ -76,6 +76,12 @@
 ### 2026-12-01 第三批工具（来自选词线，竞品 printpal.io 月访问 2.62 万）
 - 采纳并开工（Jiayi：全都做，并行）：3D 打印成本计算器（3d print cost calculator，2.4K/KD19/$2.66）、3D 二维码、3D 文字生成器 + 名字立牌生成器、lithophane maker（3.6K/KD40/$3.63，复用现有图片转浮雕代码，加弧形和边框）。
 - 不放进 CadHop：minecraft sphere / pixel art generator。查了搜索结果，搜的人要的是游戏里的分层建造图纸（每层摆哪些方块、方块数、存档文件），不是 3D 打印模型；用户群和 CadHop 不同。建议选词线按"一个词一个域名"另行评估。
+- ✅ 12-01 全部上线（b5d582c），线上每日检查 0 失败，新页面都加进了每日检查：
+  - /3d-print-cost-calculator/：拖进模型自动算体积和耗材克数（按外壳 + 填充率估算），或手填克数；算材料、电费、损耗、失败率、人工、利润，设置存在浏览器里。默认利润 0%。
+  - /3d-qr-code-generator/：底板 + 码块两个封闭部件（3MF 可分两种耗材），可选圆角、挂孔；128 种组合扫码回读全部成功。新依赖 qrcode-generator 2.0.4（MIT）。
+  - /3d-text-generator/、/3d-name-plate-generator/：5 种免费字体（Roboto、Archivo Black、Roboto Slab、Fredoka、Pacifico；OFL/Apache），文字和底板分两个部件；立牌有桌面楔形（65° 斜面，免支撑）和扁平挂牌。新依赖 opentype.js 1.3.4 和 5 个 @fontsource 字体包。2,306 项测试 0 失败。
+  - /lithophane-maker/：平面 / 弧形 / 圆筒三种形状，带边框；默认 0.8–3.0 mm、宽 100 mm、站立打印。现有 /image-to-stl/ 等页面不受影响（测试确认旧输出逐字节相同）。
+  - 已知取舍：成本计算器里装配体重叠部分的体积会重复计算；立体字"只要字"时普通字体会是分开的字母（FAQ 已写明，可选横杠连接）。
 - 做法：先加了通用框架（commit 4dd056b，说明见 docs/TOOLS.md）：生成器页面（无上传框）、文件页附加面板、每页默认值、每日检查插件。四个工具各自只改自己的文件，在 /home/claude/wt-cost、wt-qr、wt-text、wt-litho 四个工作副本里由四个 agent 并行开发，完成后由协调者合并、整体测试、上线。
 
 ## 下一步
@@ -184,3 +190,4 @@
 3. 看数已自动化：每天的数据检查任务有异常会推送；周一推送周报（成功率 open_ok/open、export_ok/open_ok，失败集中在哪种格式就先修）。
 4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
 5. 德语页：✅ 12-01 已在 Search Console 对 5 个德语页逐一请求编入索引（当时都是"Google 尚不知道此网址"，已进优先抓取队列）。两周后（约 12-15）看德语页有无编入索引和展示。Impressum：✅ 12-01 已加 /impressum/（德英双语，noindex，不进 sitemap；所有页页脚有链接），只写了运营者 Jiayi Shen 和 hello@cadhop.com。**按 Jiayi 决定暂不写地址**——德国法律要求可寄信地址，目前不完整，以后有可公开的地址（公司地址或代收地址服务）再补到 scripts/build.mjs 的 Impressum 段。
+6. 第三批：在 Search Console 请求收录 6 个新页面；两周后看哪个工具有人用（view → open → export_ok），决定下一步。
