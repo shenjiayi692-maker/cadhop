@@ -9,8 +9,14 @@
     "serve": "npm run build && python3 -m http.server 8090 --directory dist"
   },
   "dependencies": {
+    "@fontsource/archivo-black": "5.3.0",
+    "@fontsource/fredoka": "5.3.0",
+    "@fontsource/pacifico": "5.3.0",
+    "@fontsource/roboto": "5.3.0",
+    "@fontsource/roboto-slab": "5.3.0",
     "fflate": "0.8.2",
     "occt-import-js": "0.0.23",
+    "opentype.js": "1.3.4",
     "three": "0.187.0"
   }
 }

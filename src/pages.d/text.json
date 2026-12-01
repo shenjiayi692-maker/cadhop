@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "3d-text-generator",
+    "kw": "3d text generator",
+    "kind": "generate",
+    "gen": "text",
+    "accept": [
+      "stl"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "title": "3D Text Generator — Free 3D Text to STL for 3D Printing",
+    "h1": "3D Text Generator (STL)",
+    "description": "Type a word, pick a font and get printable 3D letters as STL, 3MF, OBJ or GLB. Letters on a base plate or on their own. Free, in your browser, no sign-up.",
+    "lead": "Need a word, a logo-style name or a sign as a 3D model? Type it, choose a font, letter height and depth, and download a ready-to-print STL. Every letter is a closed solid, the model is in millimetres and nothing is uploaded.",
+    "steps": [
+      "Type your text and pick a font.",
+      "Set the letter height and depth, and choose letters on a plate, joined by a bar, or letters only.",
+      "Check the preview and click Download STL (or pick 3MF, OBJ or GLB)."
+    ],
+    "faq": [
+      [
+        "How thin can the letters be and still print?",
+        "Keep every stroke at least about 0.8 mm wide, which is two lines of a 0.4 mm nozzle; thinner parts print weakly or are left out by the slicer. At the default 20 mm letter height every font is fine. For small text under about 10 mm, use the Heavy (Archivo Black) or Rounded (Fredoka) font."
+      ],
+      [
+        "Can I print the letters in a different colour?",
+        "Yes. With one extruder, add a filament change (pause) in your slicer at the first layer above the plate thickness, e.g. at 2.0 mm for the default plate, and swap filament there. With a multi-colour printer, download 3MF: the plate and the letters are two separate objects, so you can give each its own filament."
+      ],
+      [
+        "Do I need supports?",
+        "No. The model lies flat: the plate sits on the bed and the letters rise straight up from it, so there are no overhangs. With \"Letters only\", each letter is a separate flat piece; choose \"Letters joined by a bar\" or a script font to get one connected piece."
+      ],
+      [
+        "How is the letter height measured?",
+        "It is the height of a capital letter such as H. Lowercase letters with descenders (g, j, p, y) and accents reach a little further, and the plate grows to fit them plus the margin."
+      ],
+      [
+        "Can I sell what I print with these fonts?",
+        "Yes. All fonts are free fonts under the SIL Open Font License or the Apache License 2.0, which allow commercial use, including selling printed objects and models made with them. The licence texts are on the licenses page."
+      ],
+      [
+        "Is my text uploaded?",
+        "No. The letters are built from the font files by code running in your browser. Only an anonymous count that the tool was used is sent, never your text."
+      ]
+    ]
+  },
+  {
+    "slug": "3d-name-plate-generator",
+    "kw": "name plate generator",
+    "kind": "generate",
+    "gen": "nameplate",
+    "accept": [
+      "stl"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "title": "3D Name Plate Generator — Free STL Desk Plates & Name Tags",
+    "h1": "3D Name Plate Generator (STL)",
+    "description": "Make a 3D printable name plate: a standing desk plate or a flat name tag or keychain with a hole. Raised text, plate sized to fit. Free STL/3MF download.",
+    "lead": "Type a name, add an optional second line such as a job title, and choose a standing desk name plate or a flat name tag with an optional key ring hole. The plate fits the text automatically; download it as STL or 3MF and print it without supports.",
+    "steps": [
+      "Type the name and, if you like, a second line.",
+      "Choose Desk name plate or Flat name tag / keychain, then set the font, text height and how far the text is raised.",
+      "Check the preview and click Download STL (or 3MF to keep the text as its own part)."
+    ],
+    "faq": [
+      [
+        "Does the desk name plate need supports?",
+        "No. It prints standing on its flat base, the way it is shown. The front face leans back and the raised letters come out of it at 45 degrees, which most printers handle without supports."
+      ],
+      [
+        "How do I print the name in a different colour?",
+        "Flat name tag: add a filament change (pause) in your slicer at the first layer above the plate thickness, e.g. 3.0 mm with the default settings, and swap filament there. Desk plate: the front is sloped, so a layer change cannot separate the letters; use a multi-colour printer and the 3MF download, where the plate and the text are two separate objects you can give different filaments."
+      ],
+      [
+        "How small can the text be?",
+        "Keep every stroke at least about 0.8 mm wide (two lines of a 0.4 mm nozzle). In practice that means a text height of about 8 mm or more with the Heavy (Archivo Black) or Rounded (Fredoka) font, and 10 mm or more with the others. Raising the text by 1 to 1.5 mm gives clear, readable letters."
+      ],
+      [
+        "What size hole do I need for a key ring?",
+        "The default 5 mm hole fits a standard split ring or a lanyard clip. The tag grows on the left and keeps at least 2.5 mm of material between the hole and the edge."
+      ],
+      [
+        "Can I sell name plates made with these fonts?",
+        "Yes. All fonts are free fonts under the SIL Open Font License or the Apache License 2.0, which allow commercial use, including selling printed name plates. The licence texts are on the licenses page."
+      ],
+      [
+        "Is the name uploaded anywhere?",
+        "No. The model is built in your browser from the font files. Only an anonymous count that the tool was used is sent, never the text you type."
+      ]
+    ]
+  }
+]
