@@ -190,4 +190,4 @@
 3. 看数已自动化：每天的数据检查任务有异常会推送；周一推送周报（成功率 open_ok/open、export_ok/open_ok，失败集中在哪种格式就先修）。
 4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
 5. 德语页：✅ 12-01 已在 Search Console 对 5 个德语页逐一请求编入索引（当时都是"Google 尚不知道此网址"，已进优先抓取队列）。两周后（约 12-15）看德语页有无编入索引和展示。Impressum：✅ 12-01 已加 /impressum/（德英双语，noindex，不进 sitemap；所有页页脚有链接），只写了运营者 Jiayi Shen 和 hello@cadhop.com。**按 Jiayi 决定暂不写地址**——德国法律要求可寄信地址，目前不完整，以后有可公开的地址（公司地址或代收地址服务）再补到 scripts/build.mjs 的 Impressum 段。
-6. 第三批：在 Search Console 请求收录 6 个新页面；两周后看哪个工具有人用（view → open → export_ok），决定下一步。
+6. 第三批：12-01 已在 Search Console 为 /3d-print-cost-calculator/ 请求收录；其余 5 个（/3d-qr-code-generator/、/3d-text-generator/、/3d-name-plate-generator/、/lithophane-maker/）当天额度用完，12-02 起再提交（网站地图已含这些页面，不提交 Google 也会慢慢收录）；两周后看哪个工具有人用（view → open → export_ok），决定下一步。
