@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "3d-print-cost-calculator",
+    "kw": "3d print cost calculator",
+    "title": "3D Print Cost Calculator — Free, Straight From Your STL File",
+    "h1": "3D print cost calculator",
+    "description": "Free 3D print cost calculator: drop an STL, 3MF, OBJ or STEP file to estimate filament grams, or type the weight. Filament, power, failures, price to charge.",
+    "lead": "Drop your model to estimate how much filament it needs, or just type the grams from your slicer. See the cost of filament, electricity and failed prints, and what to charge. Nothing is uploaded.",
+    "uploadHint": "optional · or type the grams below · files stay on your computer",
+    "kind": "convert",
+    "addon": "cost",
+    "accept": ["stl", "3mf", "obj", "step", "stp", "glb", "gltf"],
+    "out": "stl",
+    "outputs": ["stl", "3mf"],
+    "steps": [
+      "Drop your STL, 3MF, OBJ or STEP file into the box, or skip it and type the filament weight from your slicer.",
+      "Pick the material and enter your filament price per kg, the print time, and your electricity price.",
+      "Read the cost breakdown and the price to charge. Your settings are remembered on this device."
+    ],
+    "faq": [
+      [
+        "How is the filament weight estimated from the file?",
+        "The calculator measures the closed volume and the surface area of the mesh. Walls, top and bottom are counted as solid (surface area × wall thickness, 1.2 mm by default), the inside at your infill percentage (15% by default). That plastic volume × the material's density gives the grams."
+      ],
+      [
+        "How accurate is the estimate?",
+        "It is a rough estimate, usually in the right range for ordinary parts. It does not include supports, brim, skirt, purge or the infill pattern, and thin or very small parts come out less exact. Your slicer's filament weight is the exact number: type it into \"Filament used\" and the costs update."
+      ],
+      [
+        "What units does it assume?",
+        "STL, 3MF, OBJ and STEP files are read as millimetres, GLB and glTF as metres, the same as slicers and 3D software. If the volume looks far too small or too big, change \"Model units\" (for example to inches)."
+      ],
+      [
+        "Why does it say my mesh is not closed?",
+        "The volume can only be measured for a watertight mesh. If the file has holes or flipped faces, the calculator still shows a number, but it may be wrong. Repair the mesh or use the weight from your slicer."
+      ],
+      [
+        "What goes into the cost and the price to charge?",
+        "Cost = filament (grams × price per kg) + electricity (print hours × printer watts × price per kWh) + machine wear per hour, plus an allowance for failed prints (10% by default). The price to charge adds your work time at your hourly rate and your markup percentage."
+      ],
+      [
+        "Is my file uploaded?",
+        "No. The file is read and measured by code running in your browser. Nothing about it is sent anywhere."
+      ]
+    ]
+  }
+]
