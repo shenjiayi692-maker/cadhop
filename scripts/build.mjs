@@ -10,7 +10,16 @@ const SITE = (process.env.SITE_URL || 'https://cadhop.com').replace(/\/$/, '');
 const BRAND = process.env.BRAND || 'CadHop';
 const src = path.join(root, 'src'), dist = path.resolve(process.env.OUT || path.join(root, 'dist')), nm = path.join(root, 'node_modules');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const pages = JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8'));
+// pages: src/pages.json plus one file per tool family in src/pages.d/*.json (each an array of page entries)
+const pagesD = path.join(src, 'pages.d');
+const pages = [JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8')),
+  ...(fs.existsSync(pagesD) ? fs.readdirSync(pagesD).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(pagesD, f), 'utf8'))) : [])].flat();
+// tool modules: src/gen/<name>.js (generator pages: "gen": name; panels on file pages: "addon": name)
+const genDir = path.join(src, 'gen');
+const genFiles = fs.existsSync(genDir) ? fs.readdirSync(genDir).filter((f) => f.endsWith('.js')).sort() : [];
+// a module's third-party files: src/gen/<name>.vendor.json = { "files": [{ "from": "<path in node_modules>", "to": "<path under dist/vendor/>" }], "licenses": [{ "name": "...", "file": "<path in node_modules>" }] }
+const genVendor = fs.existsSync(genDir) ? fs.readdirSync(genDir).filter((f) => f.endsWith('.vendor.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(genDir, f), 'utf8'))) : [];
+for (const p of pages) for (const k of ['gen', 'addon']) if (p[k] && !genFiles.includes(p[k] + '.js')) throw new Error(`${p.slug}: src/gen/${p[k]}.js missing`);
 const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
 
 try { fs.rmSync(dist, { recursive: true, force: true }); } catch { /* no delete permission: overwrite in place */ }
@@ -25,6 +34,8 @@ cp(path.join(nm, 'three/examples/jsm/libs/fflate.module.js'), 'vendor/fflate.mod
 for (const f of ['occt-import-js.js', 'occt-import-js.wasm']) cp(path.join(nm, 'occt-import-js/dist', f), 'vendor/' + f);
 for (const f of ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'i18n.js', 'styles.css']) cp(path.join(src, f), f);
 for (const f of fs.readdirSync(path.join(root, 'public'))) cp(path.join(root, 'public', f), f);
+for (const f of genFiles) cp(path.join(genDir, f), 'gen/' + f);
+for (const v of genVendor) for (const f of v.files || []) cp(path.join(nm, f.from), 'vendor/' + f.to);
 
 const url = (p) => `${SITE}/${p.slug ? p.slug + '/' : ''}`;
 const langOf = (p) => p.lang || 'en';
@@ -62,6 +73,7 @@ for (const p of pages) {
     h1: esc(p.h1), h1lower: esc(p.h1.charAt(0).toLowerCase() + p.h1.slice(1)), lead: esc(p.lead),
     accept: p.accept.join(','), acceptAttr: p.accept.map((x) => '.' + x).join(','), acceptLabel: accLabel,
     out: p.out, outputs: p.outputs.join(','), kind: p.kind, quality: p.quality ? 'true' : 'false',
+    gen: esc(p.gen || ''), addon: esc(p.addon || ''), defaults: esc(JSON.stringify(p.defaults || {})), dropHidden: p.gen ? 'hidden' : '',
     uploadHint: esc(p.uploadHint || L.uploadHint),
     steps: p.steps.map((s) => `<li>${esc(s)}</li>`).join(''),
     faq: p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
@@ -73,7 +85,8 @@ for (const p of pages) {
 
 // licenses page
 const lic = ['three/LICENSE', 'occt-import-js/LICENSE.md', 'occt-import-js/dist/license.occt.txt', 'fflate/LICENSE']
-  .map((f) => path.join(nm, f)).filter(fs.existsSync).map((f) => `<h2>${esc(path.relative(nm, f))}</h2><pre>${esc(fs.readFileSync(f, 'utf8'))}</pre>`).join('');
+  .map((f) => path.join(nm, f)).filter(fs.existsSync).map((f) => `<h2>${esc(path.relative(nm, f))}</h2><pre>${esc(fs.readFileSync(f, 'utf8'))}</pre>`).join('')
+  + genVendor.flatMap((v) => v.licenses || []).map((l) => `<h2>${esc(l.name)}</h2><pre>${esc(fs.readFileSync(path.join(nm, l.file), 'utf8'))}</pre>`).join('');
 fs.mkdirSync(path.join(dist, 'licenses'), { recursive: true });
 fs.writeFileSync(path.join(dist, 'licenses/index.html'), `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open-source licenses | ${esc(BRAND)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><main><h1>Open-source licenses</h1><p>This site runs three.js (MIT), occt-import-js (LGPL-2.1, built on Open CASCADE Technology, LGPL-2.1 with exception) and fflate (MIT), loaded unmodified as separate files.</p>${lic}<p><a href="/">Back</a></p></main>`);
 
@@ -94,13 +107,14 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="
 // a new page with an old cached script (Cloudflare adds a browser cache time to them).
 {
   const crypto = await import('node:crypto');
-  const own = ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'i18n.js', 'styles.css'];
+  const own = ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'i18n.js', 'styles.css', ...genFiles.map((f) => 'gen/' + f)];
   const v = crypto.createHash('sha1').update(own.map((f) => fs.readFileSync(path.join(src, f))).join('\0')).digest('hex').slice(0, 10);
   const appPath = path.join(dist, 'app.js');
   let app = fs.readFileSync(appPath, 'utf8');
   for (const f of ['relief.js', 'exporters.js', 'i18n.js']) app = app.replace(`from '/${f}'`, `from '/${f}?v=${v}'`);
   app = app.replace("new Worker('/cad-worker.js')", `new Worker('/cad-worker.js?v=${v}')`);
-  if (!app.includes(`?v=${v}`) || app.split(`?v=${v}`).length !== 5) throw new Error('cache-busting: app.js imports not found');
+  app = app.replace("const VQ = '';", `const VQ = '?v=${v}';`); // tool modules in /gen/ are imported with this suffix
+  if (!app.includes(`?v=${v}`) || app.split(`?v=${v}`).length !== 6) throw new Error('cache-busting: app.js imports not found');
   fs.writeFileSync(appPath, app);
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'vendor' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   for (const f of walk(dist)) {

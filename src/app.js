@@ -21,7 +21,12 @@ const IMG = ['png', 'jpg', 'jpeg', 'webp', 'bmp'];
 const LABEL = { stl: 'STL', '3mf': '3MF', obj: 'OBJ', glb: 'GLB', step: 'STEP' };
 const QUALITY = { coarse: [0.003, 0.8], normal: [0.001, 0.5], fine: [0.0001, 0.15] };
 
-let src = null; // { name, ext, buf }
+const VQ = ''; // replaced at build time with ?v=<hash> (cache busting for /gen/ modules)
+const GEN = tool.dataset.gen || '', ADDON = tool.dataset.addon || '';
+// per-page start values for controls, e.g. { "rBase": 0.8 } (pages.json "defaults")
+try { const d = JSON.parse(tool.dataset.defaults || '{}'); for (const k in d) { const el = document.getElementById(k); if (el) el.value = d[k]; } } catch (_) {}
+
+let src = null; // { name, ext, buf }   ext 'gen' = model made by a generator module
 let model = null; // THREE.Object3D in file units
 let view = null;
 
@@ -184,6 +189,7 @@ function show(obj, keepCamera = false) {
   view.holder.rotation.x = ['glb', 'gltf', 'obj'].includes(src.ext) ? 0 : -Math.PI / 2;
   view.holder.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(view.holder), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
+  if (addon) { try { addon.update(obj, src); } catch (e) { console.error(e); } }
   if (keepCamera) { fillFormats(); info(); return; }
   view.controls.target.copy(c); view.camera.position.copy(c).add(new THREE.Vector3(r * 1.8, r * 1.4, r * 2.3)); view.camera.near = r / 1000; view.camera.far = r * 100; view.camera.updateProjectionMatrix();
   fillFormats();
@@ -204,7 +210,7 @@ function exportScale() {
   const sourceInMetres = ['glb', 'gltf'].includes(src.ext);
   if (sourceInMetres && ['stl', '3mf', 'step'].includes(format)) return 1000;
   // Interpret STL coordinates as millimetres, following the slicer convention.
-  if (format === 'glb' && (CAD.includes(src.ext) || IMG.includes(src.ext) || ['3mf', 'stl'].includes(src.ext))) return 0.001;
+  if (format === 'glb' && (CAD.includes(src.ext) || IMG.includes(src.ext) || ['3mf', 'stl', 'gen'].includes(src.ext))) return 0.001;
   return 1;
 }
 
@@ -317,3 +323,31 @@ $('download').addEventListener('click', async () => {
   } catch (e) { console.error(e); status(F(T.exportFailed, { msg: errText(e) }), 'err'); track('export_fail', src.ext + ':' + fmt); }
   btn.disabled = false;
 });
+
+// ---------- tool modules (src/gen/<name>.js) ----------
+// Generator page ("gen"): the module draws its own form and builds a model in millimetres, Z up.
+//   export function init({ el, THREE, T, onChange }) -> { build: async () => THREE.Object3D, fileName?: () => string }
+//   Call onChange() whenever an input changes; the app rebuilds, shows and exports the model like an opened file.
+// Panel on a file page ("addon"): shown below the controls, told about every model shown.
+//   export function init({ el, THREE, T, track }) -> { update(model, src) }   (model in file units, src.ext = file type)
+let addon = null;
+const loadMod = (n) => import(`/gen/${n}.js${VQ}`);
+if (ADDON) loadMod(ADDON).then((m) => { addon = m.init({ el: $('addonWrap'), THREE, T, track }); $('addonWrap').hidden = false; if (model) addon.update(model, src); })
+  .catch((e) => { console.error(e); });
+if (GEN) (async () => {
+  $('reset').hidden = true;
+  let gen = null, first = true, edited = false, timer = 0;
+  const run = async () => {
+    try {
+      const obj = await gen.build();
+      model = obj; src = { name: (gen.fileName && gen.fileName()) || GEN, ext: 'gen', buf: null };
+      show(model, !first); first = false;
+      status('', '');
+      if (edited) { track('open_ok', 'gen:' + GEN); edited = false; }
+    } catch (e) { console.error(e); status(errText(e), 'err'); if (edited) { track('open_fail', 'gen:' + GEN); edited = false; } }
+  };
+  let counted = false;
+  const onChange = () => { if (!counted) { counted = true; edited = true; track('open', 'gen:' + GEN); } clearTimeout(timer); timer = setTimeout(run, 200); };
+  try { const m = await loadMod(GEN); gen = m.init({ el: $('genWrap'), THREE, T, onChange }); $('genWrap').hidden = false; await run(); }
+  catch (e) { console.error(e); status(errText(e), 'err'); }
+})();

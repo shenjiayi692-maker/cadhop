@@ -29,12 +29,13 @@
 <main>
   <h1>{{h1}}</h1>
   <p class="lead">{{lead}}</p>
-  <section id="tool" class="tool" data-accept="{{accept}}" data-out="{{out}}" data-outputs="{{outputs}}" data-kind="{{kind}}" data-quality="{{quality}}">
-    <label id="drop" class="drop">
+  <section id="tool" class="tool" data-accept="{{accept}}" data-out="{{out}}" data-outputs="{{outputs}}" data-kind="{{kind}}" data-quality="{{quality}}" data-gen="{{gen}}" data-addon="{{addon}}" data-defaults="{{defaults}}">
+    <label id="drop" class="drop" {{dropHidden}}>
       <input id="file" type="file" accept="{{acceptAttr}}" hidden>
       <strong>{{u_dropTitle}}</strong>
       <span>{{uploadHint}}</span>
     </label>
+    <div id="genWrap" class="gen" hidden></div>
     <div id="status" class="status" role="status" aria-live="polite"></div>
     <div id="viewer" class="viewer" hidden></div>
     <div id="info" class="info" hidden></div>
@@ -60,6 +61,7 @@
       <button id="download" type="button">{{u_download}}</button>
       <button id="reset" type="button" class="ghost">{{u_openAnother}}</button>
     </div>
+    <div id="addonWrap" class="addon" hidden></div>
   </section>
   <section class="howto"><h2>{{u_howto}}</h2><ol>{{steps}}</ol></section>
   <section class="faq"><h2>{{u_questions}}</h2>{{faq}}</section>

@@ -114,6 +114,12 @@ async function check(browser, label, viewport) {
     ok(L('German page (/de/)'), 'German UI and messages, hreflang both ways, STEP converts, language switch works');
   });
 
+  // checks for newer tools: scripts/checks/<name>.cjs, each `module.exports = async (c) => {...}`
+  // c = { page, BASE, step, ok, bad, L, download, stl, out, info, loaded, shown, overflow, near, fs, path }
+  const cdir = path.join(__dirname, 'checks');
+  for (const f of fs.existsSync(cdir) ? fs.readdirSync(cdir).filter((x) => x.endsWith('.cjs')).sort() : [])
+    await require(path.join(cdir, f))({ page, BASE, step, ok, bad, L, download, stl, out, info, loaded, shown, overflow, near, fs, path });
+
   const ov = await overflow(); if (ov > 2) bad(L('layout'), `page is ${ov}px wider than the screen`); else ok(L('layout'), 'no sideways scrolling');
   await ctx.close();
 }
@@ -122,7 +128,10 @@ async function check(browser, label, viewport) {
   // plain HTTP checks
   const head = async (u, opt = {}) => fetch(BASE + u, { redirect: 'manual', ...opt });
   try {
-    const pages = ['/de/', '/de/stl-viewer/', '/de/3mf-to-stl/', '/de/stl-to-step/', '/de/step-to-stl/', '/', '/3mf-to-stl/', '/step-to-stl/', '/stl-to-step/', '/step-file-viewer/', '/stl-viewer/', '/obj-to-stl/', '/glb-to-stl/', '/glb-to-obj/', '/stl-to-obj/', '/image-to-stl/', '/png-to-stl/', '/jpg-to-stl/', '/stl-to-3mf/', '/privacy/', '/impressum/'];
+    const fixed = ['/de/', '/de/stl-viewer/', '/de/3mf-to-stl/', '/de/stl-to-step/', '/de/step-to-stl/', '/', '/3mf-to-stl/', '/step-to-stl/', '/stl-to-step/', '/step-file-viewer/', '/stl-viewer/', '/obj-to-stl/', '/glb-to-stl/', '/glb-to-obj/', '/stl-to-obj/', '/image-to-stl/', '/png-to-stl/', '/jpg-to-stl/', '/stl-to-3mf/', '/privacy/', '/impressum/'];
+    // plus every page in the sitemap, so new tool pages are checked without editing this list
+    const smPaths = ((await (await head('/sitemap.xml')).text()).match(/<loc>[^<]+/g) || []).map((x) => new URL(x.slice(5)).pathname);
+    const pages = [...new Set([...fixed, ...smPaths])];
     const bads = []; for (const u of pages) { const r = await head(u); if (r.status !== 200) bads.push(u + ' ' + r.status); }
     if (bads.length) bad('all pages return 200', bads.join(', ')); else ok('all pages return 200', pages.length + ' pages');
     const nf = await head('/nope-' + Date.now() + '/'); nf.status === 404 ? ok('unknown page returns 404') : bad('unknown page returns 404', 'got ' + nf.status);
