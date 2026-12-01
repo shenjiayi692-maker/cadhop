@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { UI, fmt } from '../src/i18n.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NOINDEX = process.env.NOINDEX === '1';
@@ -22,30 +23,49 @@ for (const f of ['controls/OrbitControls.js', 'loaders/STLLoader.js', 'loaders/O
   cp(path.join(t, 'examples/jsm', f), 'vendor/three/addons/' + f);
 cp(path.join(nm, 'three/examples/jsm/libs/fflate.module.js'), 'vendor/fflate.module.js');
 for (const f of ['occt-import-js.js', 'occt-import-js.wasm']) cp(path.join(nm, 'occt-import-js/dist', f), 'vendor/' + f);
-for (const f of ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'styles.css']) cp(path.join(src, f), f);
+for (const f of ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'i18n.js', 'styles.css']) cp(path.join(src, f), f);
 for (const f of fs.readdirSync(path.join(root, 'public'))) cp(path.join(root, 'public', f), f);
 
 const url = (p) => `${SITE}/${p.slug ? p.slug + '/' : ''}`;
-const nav = ['3mf-to-stl', 'step-to-stl', 'stl-to-step', 'step-file-viewer', 'stl-viewer']
-  .map((s) => pages.find((p) => p.slug === s)).map((p) => `<a href="/${p.slug}/">${esc(p.kw.replace(/\b\w/g, (c) => c.toUpperCase()).replace(/Stl|Step|3mf|Obj|Glb/g, (m) => m.toUpperCase()))}</a>`).join('');
+const langOf = (p) => p.lang || 'en';
+const href = (p) => `/${p.slug ? p.slug + '/' : ''}`;
+// navigation per language (German labels follow German search wording)
+const NAV = {
+  en: [['3mf-to-stl', '3MF To STL'], ['step-to-stl', 'STEP To STL'], ['stl-to-step', 'STL To STEP'], ['step-file-viewer', 'STEP File Viewer'], ['stl-viewer', 'STL Viewer']],
+  de: [['de/3mf-to-stl', '3MF in STL'], ['de/step-to-stl', 'STEP in STL'], ['de/stl-to-step', 'STL in STEP'], ['de/stl-viewer', 'STL-Viewer']],
+};
+const navHtml = (lang) => NAV[lang].map(([slug, label]) => { const p = pages.find((x) => x.slug === slug); if (!p) throw new Error('nav page missing: ' + slug); return `<a href="${href(p)}">${esc(label)}</a>`; }).join('');
+// language versions: English page slug -> { en: page, de: page }. A non-English page names its English page in "pair".
+const versions = new Map();
+for (const p of pages) { const key = langOf(p) === 'en' ? p.slug : p.pair; if (key === undefined) throw new Error(`${p.slug}: non-English page without "pair"`); if (!versions.has(key)) versions.set(key, {}); versions.get(key)[langOf(p)] = p; }
+for (const [key, v] of versions) if (!v.en) throw new Error(`"pair": "${key}" has no English page`);
 
 for (const p of pages) {
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: url(p), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: p.description },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: url(p), inLanguage: langOf(p), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: langOf(p) === 'de' ? 'EUR' : 'USD' }, description: p.description },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: langOf(p), mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   const accLabel = [...new Set(p.accept.map((x) => ({ stp: 'step', igs: 'iges' }[x] || x)))].slice(0, 3).map((x) => x.toUpperCase()).join(' / ');
+  const lang = langOf(p), L = UI[lang];
+  const v = versions.get(lang === 'en' ? p.slug : p.pair);
+  const langs = Object.keys(v);
+  const alternates = langs.length > 1 ? [...langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(v[l])}">`), `<link rel="alternate" hreflang="x-default" href="${url(v.en)}">`].join('\n') : '';
+  const other = langs.find((l) => l !== lang);
+  const u = Object.fromEntries(Object.entries(L).map(([k, val]) => [`u_${k}`, k === 'footer' ? val : esc(val)]));
   const vars = {
-    title: esc(p.title), description: esc(p.description), canonical: url(p), brand: esc(BRAND), nav, ogImage: SITE + '/og.png',
+    ...u, lang, alternates, ogLocale: L.locale.replace('-', '_'), home: lang === 'en' ? '/' : `/${lang}/`,
+    u_dropTitle: esc(fmt(L.dropTitle, { types: accLabel })), u_ogAlt: esc(fmt(L.ogAlt, { brand: BRAND })),
+    langSwitch: other ? `<a class="lang" href="${href(v[other])}" hreflang="${other}" lang="${other}">${esc(UI[lang].otherLang)}</a>` : '',
+    title: esc(p.title), description: esc(p.description), canonical: url(p), brand: esc(BRAND), nav: navHtml(lang), ogImage: SITE + '/og.png',
     robots: NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : '',
     jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
     h1: esc(p.h1), h1lower: esc(p.h1.charAt(0).toLowerCase() + p.h1.slice(1)), lead: esc(p.lead),
     accept: p.accept.join(','), acceptAttr: p.accept.map((x) => '.' + x).join(','), acceptLabel: accLabel,
     out: p.out, outputs: p.outputs.join(','), kind: p.kind, quality: p.quality ? 'true' : 'false',
-    uploadHint: esc(p.uploadHint || 'or click to choose · free, no limits · files stay on your computer'),
+    uploadHint: esc(p.uploadHint || L.uploadHint),
     steps: p.steps.map((s) => `<li>${esc(s)}</li>`).join(''),
     faq: p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
-    related: pages.filter((x) => x !== p).map((x) => `<li><a href="/${x.slug}${x.slug ? '/' : ''}">${esc(x.h1)}</a></li>`).join(''),
+    related: pages.filter((x) => x !== p && langOf(x) === lang).map((x) => `<li><a href="${href(x)}">${esc(x.h1)}</a></li>`).join(''),
   };
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in vars ? vars[k] : ''));
   const dir = path.join(dist, p.slug); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), html);
@@ -62,7 +82,7 @@ fs.mkdirSync(path.join(dist, 'privacy'), { recursive: true });
 fs.writeFileSync(path.join(dist, 'privacy/index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy | ${esc(BRAND)}</title><meta name="description" content="How ${esc(BRAND)} handles your files and data: files are converted in your browser and never uploaded."><link rel="canonical" href="${SITE}/privacy/"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/">${esc(BRAND)}</a></header><main><h1>Privacy</h1><p><strong>Your files never leave your device.</strong> STEP, STL, 3MF, OBJ and GLB files are opened and converted by code running in your browser. Nothing about a file's content or name is sent to us or to anyone else.</p><h2>Anonymous usage counts</h2><p>To learn which conversions work and where visitors come from, each page sends anonymous counts: that the page was viewed and the referring site (for example "google.com" or "direct"), that a file was opened, whether it loaded, and which formats an export went from and to (for example "step:stl"). Only daily totals are stored. File names, file contents, IP addresses and cookies are not recorded.</p><h2>Hosting</h2><p>The site is hosted on Cloudflare. As with any website, Cloudflare processes technical request data such as IP addresses to deliver pages.</p><h2>Contact</h2><p>A file that does not convert correctly, or anything else: <a href="mailto:hello@cadhop.com?subject=%5B${encodeURIComponent(BRAND)}%20feedback%5D">hello@cadhop.com</a>. If you attach a file, it is used only to fix the tool and deleted afterwards.</p></main><footer><p><a href="/">Back to the converter</a></p></footer></html>`);
 
 // 404 page: its presence makes Cloudflare Pages return real 404s instead of serving the home page for unknown paths
-fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | ${esc(BRAND)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/">${esc(BRAND)}</a></header><main><h1>Page not found</h1><p>This page doesn't exist. Try one of the free converters:</p><ul>${pages.map((p) => `<li><a href="/${p.slug}${p.slug ? '/' : ''}">${esc(p.h1)}</a></li>`).join('')}</ul></main></html>`);
+fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | ${esc(BRAND)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/">${esc(BRAND)}</a></header><main><h1>Page not found</h1><p>This page doesn't exist. Try one of the free converters:</p><ul>${pages.filter((p) => langOf(p) === 'en').map((p) => `<li><a href="${href(p)}">${esc(p.h1)}</a></li>`).join('')}</ul></main></html>`);
 
 fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${url(p)}</loc></url>`).join('')}<url><loc>${SITE}/privacy/</loc></url></urlset>\n`);
@@ -70,13 +90,13 @@ fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="
 // a new page with an old cached script (Cloudflare adds a browser cache time to them).
 {
   const crypto = await import('node:crypto');
-  const own = ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'styles.css'];
+  const own = ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'i18n.js', 'styles.css'];
   const v = crypto.createHash('sha1').update(own.map((f) => fs.readFileSync(path.join(src, f))).join('\0')).digest('hex').slice(0, 10);
   const appPath = path.join(dist, 'app.js');
   let app = fs.readFileSync(appPath, 'utf8');
-  for (const f of ['relief.js', 'exporters.js']) app = app.replace(`from '/${f}'`, `from '/${f}?v=${v}'`);
+  for (const f of ['relief.js', 'exporters.js', 'i18n.js']) app = app.replace(`from '/${f}'`, `from '/${f}?v=${v}'`);
   app = app.replace("new Worker('/cad-worker.js')", `new Worker('/cad-worker.js?v=${v}')`);
-  if (!app.includes(`?v=${v}`) || app.split(`?v=${v}`).length !== 4) throw new Error('cache-busting: app.js imports not found');
+  if (!app.includes(`?v=${v}`) || app.split(`?v=${v}`).length !== 5) throw new Error('cache-busting: app.js imports not found');
   fs.writeFileSync(appPath, app);
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'vendor' ? [] : walk(path.join(d, e.name))) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
   for (const f of walk(dist)) {

@@ -100,6 +100,20 @@ async function check(browser, label, viewport) {
     ok(L('GLB to OBJ (textures)'), 'zip with .obj, .mtl and texture PNG');
   });
 
+  await step('German page (/de/)', async () => {
+    const r = await page.goto(BASE + '/de/step-to-stl/'); if (r.status() !== 200) throw new Error('status ' + r.status());
+    const lang = await page.getAttribute('html', 'lang'); if (lang !== 'de') throw new Error('html lang ' + lang);
+    const alt = await page.$$eval('link[rel=alternate][hreflang]', (l) => l.map((x) => x.hreflang + '=' + new URL(x.href).pathname).sort().join(' '));
+    if (alt !== 'de=/de/step-to-stl/ en=/step-to-stl/ x-default=/step-to-stl/') throw new Error('hreflang: ' + alt);
+    await page.setInputFiles('#file', T); await loaded();
+    const i = await info(); if (!/Voraussichtliche Exportgröße/.test(i) || !/200 × 150 × 84/.test(i) || !/18 Teile/.test(i)) throw new Error('info: ' + i);
+    if (!/geladen/.test(await page.textContent('#status'))) throw new Error('status not German: ' + (await page.textContent('#status')));
+    if ((await page.textContent('#download')) !== 'STL herunterladen') throw new Error('button: ' + (await page.textContent('#download')));
+    await page.click('a.lang'); await page.waitForURL('**/step-to-stl/'); if ((await page.getAttribute('html', 'lang')) !== 'en') throw new Error('switch to English failed');
+    await page.goto(BASE + '/de/'); const ov2 = await overflow(); if (ov2 > 2) throw new Error(`German home is ${ov2}px wider than the screen`);
+    ok(L('German page (/de/)'), 'German UI and messages, hreflang both ways, STEP converts, language switch works');
+  });
+
   const ov = await overflow(); if (ov > 2) bad(L('layout'), `page is ${ov}px wider than the screen`); else ok(L('layout'), 'no sideways scrolling');
   await ctx.close();
 }
@@ -108,11 +122,11 @@ async function check(browser, label, viewport) {
   // plain HTTP checks
   const head = async (u, opt = {}) => fetch(BASE + u, { redirect: 'manual', ...opt });
   try {
-    const pages = ['/', '/3mf-to-stl/', '/step-to-stl/', '/stl-to-step/', '/step-file-viewer/', '/stl-viewer/', '/obj-to-stl/', '/glb-to-stl/', '/glb-to-obj/', '/stl-to-obj/', '/image-to-stl/', '/png-to-stl/', '/jpg-to-stl/', '/stl-to-3mf/', '/privacy/'];
+    const pages = ['/de/', '/de/stl-viewer/', '/de/3mf-to-stl/', '/de/stl-to-step/', '/de/step-to-stl/', '/', '/3mf-to-stl/', '/step-to-stl/', '/stl-to-step/', '/step-file-viewer/', '/stl-viewer/', '/obj-to-stl/', '/glb-to-stl/', '/glb-to-obj/', '/stl-to-obj/', '/image-to-stl/', '/png-to-stl/', '/jpg-to-stl/', '/stl-to-3mf/', '/privacy/'];
     const bads = []; for (const u of pages) { const r = await head(u); if (r.status !== 200) bads.push(u + ' ' + r.status); }
     if (bads.length) bad('all pages return 200', bads.join(', ')); else ok('all pages return 200', pages.length + ' pages');
     const nf = await head('/nope-' + Date.now() + '/'); nf.status === 404 ? ok('unknown page returns 404') : bad('unknown page returns 404', 'got ' + nf.status);
-    const sm = await (await head('/sitemap.xml')).text(); const n = (sm.match(/<loc>/g) || []).length; n >= 15 ? ok('sitemap', n + ' URLs') : bad('sitemap', n + ' URLs');
+    const sm = await (await head('/sitemap.xml')).text(); const n = (sm.match(/<loc>/g) || []).length; n >= 20 ? ok('sitemap', n + ' URLs') : bad('sitemap', n + ' URLs');
     if (BASE === 'https://cadhop.com') {
       const w = await fetch('https://www.cadhop.com/step-to-stl/?utm_source=check', { redirect: 'manual' });
       (w.status === 301 && w.headers.get('location') === 'https://cadhop.com/step-to-stl/?utm_source=check') ? ok('www redirects to cadhop.com', '301, path and utm kept') : bad('www redirects to cadhop.com', w.status + ' ' + w.headers.get('location'));

@@ -54,7 +54,7 @@
   - 云端 Claude 会话的网络白名单不含 cadhop.com（访问被拒 403），所以线上检查放在 GitHub Actions；如需让 Claude 定时任务也能直接访问网站，Jiayi 可在 claude.ai → Settings → Capabilities 加 cadhop.com。
 - ✅ 每日数据检查（Claude 定时任务「CadHop 数据检查（每天，周一附周报）」trig_01F1ZdVbCvz5doBdrhr1E6WG，北京时间每天 11:41，云端运行、不需开电脑、推送通知）：查 Cloudflare 部署状态、GitHub 每日检查结果、D1 里 cadhop.com 的新增失败（同一页同一格式新增 ≥3、失败占比 >30%、新失败类型、某个不支持的格式被尝试 ≥3 次=可能的新页需求）；正常只推一句，周一附 7 天汇总。仿照已有的「网站异常报警（每 6 小时）」任务，共用 alert_seen 表（只读写 site='cadhop.com' 的行）。11-28 的上线测试数据已在任务里排除。
 
-### 2026-11-30 多语言：采纳德语 /de/ 作为第二语种（来自选词线，暂不开工）
+### 2026-11-30 多语言：采纳德语 /de/ 作为第二语种（来自选词线；原定暂不开工，12-01 Jiayi 决定提前做，见下）
 - 依据（Semrush 德国库）：stl viewer 1.9K/KD13、online stl viewer 590/KD8、3mf to stl 1.3K/KD18、stl to step 720/KD16，KD 普遍低于美国。日语量小，后放。按哥飞建议用子目录 /de/，不用子域名。
 - **开工条件（英文首版"稳定"的定义，全部满足才做）**：
   1. Search Console 里英文 15 页中 ≥10 页已编入索引，且开始有展示；
@@ -64,6 +64,14 @@
   预计最早 12 月中旬，以数据检查周报为准。
 - 做法（开工时）：首批只做德语需求最大的 4–5 页——/de/（首页）、/de/stl-viewer/、/de/3mf-to-stl/、/de/stl-to-step/、/de/step-to-stl/；德语页与英文页互设 hreflang（参考 findshuttercount 的 /ja/ 做法：pages.json 里 lang + pair）；页面文案由母语习惯写法（stl datei öffnen / stl in step umwandeln 等），不机翻；工具界面（按钮、状态提示）同步翻译。
 - 新需求记录："STL 编辑"（stl datei bearbeiten 1.3K/KD19，美国没有对应需求）是新功能而非翻译，范围大（需要网格编辑器），列为远期，先不做。
+
+### 2026-12-01 德语版上线（Jiayi 决定现在做，上面的开工条件作废）
+- ✅ 界面可切换语言：新文件 `src/i18n.js`（en/de 两套界面文字：按钮、选项、状态提示、错误提示、页脚）；`template.html` 不再写死英文；`app.js` 按 `<html lang>` 取文字，数字按当地格式（德语 1.234,5）。
+- ✅ 5 个德语页（`src/pages.json`，`lang:"de"` + `pair` 对应英文页）：/de/、/de/stl-viewer/、/de/3mf-to-stl/、/de/stl-to-step/、/de/step-to-stl/。文案用 Sie 体，按德语搜索词写（stl datei öffnen、3mf in stl umwandeln、stl in step / stp in stl umwandeln），FAQ 只写代码真实能做的事（例：STL 编辑明说做不了）。**还没有德语母语者审过**，有条件时请人看一遍。
+- ✅ 德语页与英文页互设 hreflang（en/de/x-default）；页头有 Deutsch / English 切换；德语页的导航和"其他工具"只链德语页；JSON-LD 带 inLanguage；sitemap 20 个网址（英文 14 + 隐私页 + 德语 5）。
+- ✅ 测试：英文页构建前后对比只多了 hreflang、og:locale、inLanguage，无回归；test-writers / test-relief / smoke-browser / 图片 / OBJ 测试 failures 0；每日线上检查加了德语步骤（德语界面与提示、hreflang 双向、STEP 转换、语言切换、手机不横向溢出），本地 19/19 通过。
+- 提醒（只记录，未处理）：面向德国的网站按德国法律通常需要 Impressum（运营者名称和联系地址）。目前没有德语 Impressum 页；是否加、写什么，等 Jiayi 决定。
+- "STL 编辑"（stl datei bearbeiten）仍是远期新功能，不在本次范围。
 
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
@@ -170,3 +178,4 @@
 2. 推广（手册路线一第 5 步）：找 Reddit r/3Dprinting、r/cad 等"STEP 怎么转 STL"的真实提问，按场景演示；链接带 utm_source。
 3. 看数已自动化：每天的数据检查任务有异常会推送；周一推送周报（成功率 open_ok/open、export_ok/open_ok，失败集中在哪种格式就先修）。
 4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
+5. 德语页：在 Search Console 网址检查里对 /de/ 和 /de/step-to-stl/ 请求编入索引；两周后看德语页有无展示。决定是否加 Impressum。

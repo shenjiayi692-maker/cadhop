@@ -9,6 +9,7 @@ import { OBJExporter } from 'three/addons/exporters/OBJExporter.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { zipSync, strToU8 } from '/vendor/fflate.module.js';
 import { buildRelief, heights } from '/relief.js';
+import { UI, fmt as F, ERR } from '/i18n.js';
 import { weld, write3mf, writeStep } from '/exporters.js';
 
 const $ = (id) => document.getElementById(id);
@@ -24,6 +25,10 @@ let src = null; // { name, ext, buf }
 let model = null; // THREE.Object3D in file units
 let view = null;
 
+// interface language of this page (<html lang>); English is the fallback
+const LANG = UI[document.documentElement.lang] ? document.documentElement.lang : 'en';
+const T = UI[LANG];
+const errText = (e) => { const m = String((e && e.message) || e); for (const k in ERR) if (ERR[k].test(m)) return T[k]; return m; };
 const status = (msg, cls = '') => { const s = $('status'); s.textContent = msg; s.className = 'status ' + cls; };
 const tick = () => new Promise((r) => setTimeout(r, 30));
 // Anonymous usage count (functions/api/e.js → shared D1 "site-events"): event name, a short category and the page path.
@@ -50,9 +55,9 @@ $('reset').addEventListener('click', () => { $('file').value = ''; $('file').cli
 
 async function open(file) {
   const ext = file.name.split('.').pop().toLowerCase();
-  if (!ALL.includes(ext)) { track('open_fail', 'unsupported:' + ext); return status(`.${ext} files are not supported. Try STEP, STP, IGES, STL, 3MF, OBJ, GLB, or a PNG/JPG picture.`, 'err'); }
+  if (!ALL.includes(ext)) { track('open_fail', 'unsupported:' + ext); return status(F(T.unsupported, { ext }), 'err'); }
   track('open', ext);
-  status(`Reading ${file.name} (${(file.size / 1048576).toFixed(1)} MB)…`);
+  status(F(T.reading, { name: file.name, mb: (file.size / 1048576).toLocaleString(T.locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) }));
   src = { name: file.name.replace(/\.[^.]+$/, ''), ext, buf: await file.arrayBuffer() };
   $('scale').value = 'auto';
   await load();
@@ -63,12 +68,12 @@ async function load() {
     await tick();
     model = await parse(src);
     show(model);
-    const ok = ACCEPT.includes(src.ext) ? '' : ' (this page is for ' + ACCEPT.slice(0, 2).join('/').toUpperCase() + ' files, but this one works too)';
-    status(`Loaded ${src.name}.${src.ext}${ok}.`, 'ok');
+    const file = `${src.name}.${src.ext}`;
+    status(ACCEPT.includes(src.ext) ? F(T.loaded, { file }) : F(T.loadedOther, { file, types: ACCEPT.slice(0, 2).join('/').toUpperCase() }), 'ok');
     track('open_ok', src.ext);
   } catch (e) {
     console.error(e); model = null;
-    status('Could not read this file: ' + (e.message || e) + '. If it opens in other programs, please email hello@cadhop.com.', 'err');
+    status(F(T.cannotRead, { msg: errText(e) }), 'err');
     track('open_fail', src.ext);
   }
 }
@@ -101,10 +106,8 @@ async function parse({ ext, buf }) {
   if (CAD.includes(ext)) {
     const [lin, ang] = QUALITY[$('quality').value] || QUALITY.normal;
     const params = { linearUnit: 'millimeter', linearDeflectionType: 'bounding_box_ratio', linearDeflection: lin, angularDeflection: ang };
-    status('Reading the CAD file…');
-    const meshes = await meshCad(ext, buf, params, (st) => status(st === 'engine'
-      ? 'Loading the CAD engine (about 7 MB, only the first time)…'
-      : 'Turning the solid into a mesh… (large files can take a while; the page stays usable)'));
+    status(T.readingCad);
+    const meshes = await meshCad(ext, buf, params, (st) => status(st === 'engine' ? T.engine : T.meshing));
     const g = new THREE.Group();
     for (const m of meshes) {
       const geo = new THREE.BufferGeometry();
@@ -207,19 +210,19 @@ function exportScale() {
 
 function info() {
   const { tris, parts, s } = stats(model.clone()); const k = exportScale();
-  const f = (n) => (n * k).toLocaleString('en-US', { maximumSignificantDigits: 6 });
+  const f = (n) => (n * k).toLocaleString(T.locale, { maximumSignificantDigits: 6 });
   const format = $('format').value;
-  const unit = format === 'stl' ? 'mm (slicer interpretation)' : format === 'glb' ? 'm' : ['step', '3mf'].includes(format) ? 'mm' : 'units';
-  $('info').innerHTML = `Estimated export size: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString('en-US')}</b> triangles · <b>${parts}</b> part${parts === 1 ? '' : 's'}`;
+  const unit = format === 'stl' ? T.unitStl : format === 'glb' ? T.unitM : ['step', '3mf'].includes(format) ? T.unitMm : T.unitNone;
+  $('info').innerHTML = `${T.size}: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString(T.locale)}</b> ${T.triangles} · <b>${parts}</b> ${parts === 1 ? T.part : T.parts}`;
 }
 
 function fillFormats() {
   const sel = $('format'); const list = tool.dataset.outputs.split(','); const cur = sel.value;
   sel.innerHTML = list.map((x) => `<option value="${x}">${LABEL[x]}</option>`).join('');
   sel.value = list.includes(cur) ? cur : tool.dataset.out;
-  $('download').textContent = 'Download ' + LABEL[sel.value];
+  $('download').textContent = F(T.downloadFmt, { fmt: LABEL[sel.value] });
 }
-$('format').addEventListener('change', () => { $('download').textContent = 'Download ' + LABEL[$('format').value]; if (model) info(); });
+$('format').addEventListener('change', () => { $('download').textContent = F(T.downloadFmt, { fmt: LABEL[$('format').value] }); if (model) info(); });
 $('scale').addEventListener('change', () => model && info());
 if (tool.dataset.quality === 'true') $('qualityWrap').hidden = false;
 $('quality').addEventListener('change', () => src && CAD.includes(src.ext) && load());
@@ -296,7 +299,7 @@ function save(data, ext, mime, name = `${src.name}.${ext}`) {
 $('download').addEventListener('click', async () => {
   if (!model) return;
   const fmt = $('format').value; const btn = $('download'); btn.disabled = true;
-  status(`Writing ${LABEL[fmt]}…`); await tick();
+  status(F(T.writing, { fmt: LABEL[fmt] })); await tick();
   try {
     const root = scaled();
     if (fmt === 'stl') save(new STLExporter().parse(root, { binary: true }), 'stl', 'model/stl');
@@ -309,8 +312,8 @@ $('download').addEventListener('click', async () => {
       if (all.indices.length / 3 > 300000) throw new Error('more than 300,000 triangles — simplify the mesh first');
       save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
     }
-    status(`Done — ${lastSaved} is in your downloads.`, 'ok');
+    status(F(T.done, { file: lastSaved }), 'ok');
     track('export_ok', src.ext + ':' + fmt);
-  } catch (e) { console.error(e); status('Export failed: ' + (e.message || e), 'err'); track('export_fail', src.ext + ':' + fmt); }
+  } catch (e) { console.error(e); status(F(T.exportFailed, { msg: errText(e) }), 'err'); track('export_fail', src.ext + ':' + fmt); }
   btn.disabled = false;
 });

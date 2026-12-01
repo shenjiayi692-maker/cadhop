@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <link rel="canonical" href="{{canonical}}">
+{{alternates}}
 {{robots}}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{brand}}">
@@ -15,7 +16,8 @@
 <meta property="og:image" content="{{ogImage}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{brand}}: free STEP, STL, 3MF, OBJ and GLB converter that runs in your browser">
+<meta property="og:image:alt" content="{{u_ogAlt}}">
+<meta property="og:locale" content="{{ogLocale}}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
@@ -23,47 +25,47 @@
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body>
-<header class="top"><a class="brand" href="/">{{brand}}</a><nav>{{nav}}</nav></header>
+<header class="top"><a class="brand" href="{{home}}">{{brand}}</a><nav>{{nav}}{{langSwitch}}</nav></header>
 <main>
   <h1>{{h1}}</h1>
   <p class="lead">{{lead}}</p>
   <section id="tool" class="tool" data-accept="{{accept}}" data-out="{{out}}" data-outputs="{{outputs}}" data-kind="{{kind}}" data-quality="{{quality}}">
     <label id="drop" class="drop">
       <input id="file" type="file" accept="{{acceptAttr}}" hidden>
-      <strong>Drop your {{acceptLabel}} file here</strong>
+      <strong>{{u_dropTitle}}</strong>
       <span>{{uploadHint}}</span>
     </label>
     <div id="status" class="status" role="status" aria-live="polite"></div>
     <div id="viewer" class="viewer" hidden></div>
     <div id="info" class="info" hidden></div>
     <div id="reliefWrap" class="controls relief" hidden>
-      <label>Width (mm) <input id="rWidth" type="number" min="10" max="500" step="1" value="100"></label>
-      <label>Base (mm) <input id="rBase" type="number" min="0.2" max="20" step="0.1" value="1"></label>
-      <label>Relief height (mm) <input id="rRelief" type="number" min="0.2" max="50" step="0.1" value="2"></label>
-      <label>Raised part
-        <select id="rMode"><option value="dark" selected>Dark areas</option><option value="light">Light areas</option></select>
+      <label>{{u_width}} <input id="rWidth" type="number" min="10" max="500" step="1" value="100"></label>
+      <label>{{u_base}} <input id="rBase" type="number" min="0.2" max="20" step="0.1" value="1"></label>
+      <label>{{u_relief}} <input id="rRelief" type="number" min="0.2" max="50" step="0.1" value="2"></label>
+      <label>{{u_raised}}
+        <select id="rMode"><option value="dark" selected>{{u_dark}}</option><option value="light">{{u_light}}</option></select>
       </label>
-      <label>Detail
-        <select id="rDetail"><option value="150">Low (fast)</option><option value="300" selected>Normal</option><option value="500">High (big file)</option></select>
+      <label>{{u_detail}}
+        <select id="rDetail"><option value="150">{{u_detailLow}}</option><option value="300" selected>{{u_detailNormal}}</option><option value="500">{{u_detailHigh}}</option></select>
       </label>
     </div>
     <div id="controls" class="controls" hidden>
-      <label id="qualityWrap" hidden>Mesh quality
-        <select id="quality"><option value="coarse">Coarse (small file)</option><option value="normal" selected>Normal</option><option value="fine">Fine (smooth curves)</option></select>
+      <label id="qualityWrap" hidden>{{u_quality}}
+        <select id="quality"><option value="coarse">{{u_coarse}}</option><option value="normal" selected>{{u_normal}}</option><option value="fine">{{u_fine}}</option></select>
       </label>
-      <label>Scale
-        <select id="scale"><option value="auto" selected>Automatic</option><option value="1">Keep size</option><option value="25.4">inches → mm (×25.4)</option><option value="1000">metres → mm (×1000)</option><option value="10">cm → mm (×10)</option><option value="0.0393700787">mm → inches</option></select>
+      <label>{{u_scale}}
+        <select id="scale"><option value="auto" selected>{{u_scaleAuto}}</option><option value="1">{{u_scaleKeep}}</option><option value="25.4">{{u_inToMm}}</option><option value="1000">{{u_mToMm}}</option><option value="10">{{u_cmToMm}}</option><option value="0.0393700787">{{u_mmToIn}}</option></select>
       </label>
-      <label>Format <select id="format"></select></label>
-      <button id="download" type="button">Download</button>
-      <button id="reset" type="button" class="ghost">Open another file</button>
+      <label>{{u_format}} <select id="format"></select></label>
+      <button id="download" type="button">{{u_download}}</button>
+      <button id="reset" type="button" class="ghost">{{u_openAnother}}</button>
     </div>
   </section>
-  <section class="howto"><h2>How to use it</h2><ol>{{steps}}</ol></section>
-  <section class="faq"><h2>Questions</h2>{{faq}}</section>
-  <section class="related"><h2>Other free tools</h2><ul>{{related}}</ul></section>
+  <section class="howto"><h2>{{u_howto}}</h2><ol>{{steps}}</ol></section>
+  <section class="faq"><h2>{{u_questions}}</h2>{{faq}}</section>
+  <section class="related"><h2>{{u_otherTools}}</h2><ul>{{related}}</ul></section>
 </main>
-<footer><p>All conversion happens in your browser. Built with <a href="https://threejs.org">three.js</a> and <a href="https://github.com/kovacsv/occt-import-js">occt-import-js</a> (Open CASCADE). <a href="/privacy/">Privacy</a> · <a href="/licenses/">Licenses</a> · Problem with a file? <a href="mailto:hello@cadhop.com?subject=%5BCadHop%20feedback%5D">hello@cadhop.com</a></p></footer>
+<footer><p>{{u_footer}}</p></footer>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
