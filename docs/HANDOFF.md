@@ -178,4 +178,4 @@
 2. 推广（手册路线一第 5 步）：找 Reddit r/3Dprinting、r/cad 等"STEP 怎么转 STL"的真实提问，按场景演示；链接带 utm_source。
 3. 看数已自动化：每天的数据检查任务有异常会推送；周一推送周报（成功率 open_ok/open、export_ok/open_ok，失败集中在哪种格式就先修）。
 4. 第二批页面（见上方清单），先 image-to-stl / png-to-stl。
-5. 德语页：在 Search Console 网址检查里对 /de/ 和 /de/step-to-stl/ 请求编入索引；两周后看德语页有无展示。决定是否加 Impressum。
+5. 德语页：✅ 12-01 已在 Search Console 对 5 个德语页逐一请求编入索引（当时都是"Google 尚不知道此网址"，已进优先抓取队列）。两周后（约 12-15）看德语页有无编入索引和展示。待 Jiayi 决定是否加 Impressum。
