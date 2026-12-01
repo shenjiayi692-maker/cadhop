@@ -8,14 +8,21 @@ module.exports = async (c) => {
     await page.waitForSelector('#cGrams', { state: 'visible', timeout: 30000 });
     if (!(await shown('addonWrap'))) throw new Error('cost panel not shown');
     await page.selectOption('#cMat', 'pla');
-    const set = { cPpk: '20', cWatts: '120', cKwh: '0.15', cWear: '0', cFail: '10', cLrate: '0', cLmin: '0', cMarkup: '0', cHours: '2', cMins: '0', cGrams: '100' };
+    const set = { cPpk: '20', cWatts: '120', cKwh: '0.15', cWear: '0', cFail: '10', cLrate: '0', cLmin: '0', cHours: '2', cMins: '0', cGrams: '100' };
+    if (await page.isChecked('#cProfitOn')) await page.uncheck('#cProfitOn');
     for (const id in set) await page.fill('#' + id, set[id]);
     // 100 g × 20/kg = 2.00; 2 h × 120 W × 0.15 = 0.036; +10% → 2.2396
     const got = { material: await v('cMaterial'), elec: await v('cElec'), total: await v('cTotal'), price: await v('cPrice') };
     if (!near(got.material, 2, 1e-6) || !near(got.elec, 0.036, 1e-6) || !near(got.total, 2.2396, 1e-6) || !near(got.price, 2.2396, 1e-6)) throw new Error(JSON.stringify(got));
-    await page.fill('#cMarkup', '50');
-    const p = await v('cPrice'); if (!near(p, 3.3594, 1e-6)) throw new Error('price with 50% markup ' + p);
-    ok(L('3D print cost: typed grams'), `100 g, 2 h → cost ${(await page.textContent('#cTotal')).trim()}, +50% → ${(await page.textContent('#cPrice')).trim()}`);
+    if (!(await page.isHidden('#cProfitBox'))) throw new Error('profit settings shown while "Add a profit" is off');
+    if (!near(await v('cPrice'), got.total, 1e-9)) throw new Error('price without profit should equal the cost');
+    await page.check('#cProfitOn'); await page.selectOption('#cPtype', 'pct'); await page.fill('#cMarkup', '50');
+    const p = await v('cPrice'); if (!near(p, 3.3594, 1e-6)) throw new Error('price with 50% profit ' + p);
+    await page.selectOption('#cPtype', 'fixed'); await page.fill('#cPfixed', '5');
+    const pf = await v('cPrice'); if (!near(pf, 2.2396 + 5, 1e-4)) throw new Error('price with fixed profit 5: ' + pf);
+    const pfText = (await page.textContent('#cPrice')).trim();
+    await page.uncheck('#cProfitOn');
+    ok(L('3D print cost: typed grams'), `100 g, 2 h → cost ${(await page.textContent('#cTotal')).trim()}; profit off = cost, +50% → $3.36, +$5 fixed → ${pfText}`);
   });
 
   await step('3D print cost: STL cube estimate', async () => {

@@ -36,7 +36,7 @@
       ],
       [
         "What goes into the cost and the price to charge?",
-        "Cost = filament (grams × price per kg) + electricity (print hours × printer watts × price per kWh) + machine wear per hour, plus an allowance for failed prints (10% by default). The price to charge adds your work time at your hourly rate and your markup percentage."
+        "Cost = filament (grams × price per kg) + electricity (print hours × printer watts × price per kWh) + machine wear per hour, plus an allowance for failed prints (10% by default). The price to charge adds your work time at your hourly rate. Tick \"Add a profit\" to add a profit on top, either as a percentage of the cost or as a fixed amount per print; leave it off and the price equals your cost."
       ],
       [
         "Is my file uploaded?",

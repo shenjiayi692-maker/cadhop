@@ -87,7 +87,7 @@ export function estimateGrams({ volumeCm3, areaCm2, density, infill = 15, shellM
 export function guessHours(grams) { return Math.max(0, grams || 0) / GUESS_GRAMS_PER_HOUR; }
 
 // Cost breakdown. All money in the user's currency; hours as decimal hours.
-export function costs({ grams = 0, pricePerKg = 0, hours = 0, watts = 0, kwhPrice = 0, wearPerHour = 0, failPct = 0, labourRate = 0, labourHours = 0, markupPct = 0 }) {
+export function costs({ grams = 0, pricePerKg = 0, hours = 0, watts = 0, kwhPrice = 0, wearPerHour = 0, failPct = 0, labourRate = 0, labourHours = 0, markupPct = 0, profitFixed = 0 }) {
   const pos = (x) => (Number.isFinite(x) && x > 0 ? x : 0);
   const material = pos(grams) / 1000 * pos(pricePerKg);
   const electricity = pos(hours) * pos(watts) / 1000 * pos(kwhPrice);
@@ -95,14 +95,16 @@ export function costs({ grams = 0, pricePerKg = 0, hours = 0, watts = 0, kwhPric
   const failure = (material + electricity + wear) * pos(failPct) / 100;
   const cost = material + electricity + wear + failure;
   const labour = pos(labourRate) * pos(labourHours);
-  const price = (cost + labour) * (1 + pos(markupPct) / 100);
-  return { material, electricity, wear, failure, cost, labour, price };
+  // profit: a percentage of (cost + your work), or a fixed amount per print
+  const profit = (cost + labour) * pos(markupPct) / 100 + pos(profitFixed);
+  const price = cost + labour + profit;
+  return { material, electricity, wear, failure, cost, labour, profit, price };
 }
 
 // ---------- panel ----------
 const KEY = 'cadhop-cost-v1';
-const DEFAULTS = { mat: 'pla', density: 1.24, ppk: 20, cur: '$', infill: 15, shell: 1.2, unit: 'auto', watts: 120, kwh: 0.15, wear: 0, fail: 10, lrate: 0, lmin: 0, markup: 0 };
-const SAVED = ['mat', 'density', 'ppk', 'cur', 'infill', 'shell', 'unit', 'watts', 'kwh', 'wear', 'fail', 'lrate', 'lmin', 'markup'];
+const DEFAULTS = { mat: 'pla', density: 1.24, ppk: 20, cur: '$', infill: 15, shell: 1.2, unit: 'auto', watts: 120, kwh: 0.15, wear: 0, fail: 10, lrate: 0, lmin: 0, profitOn: false, ptype: 'pct', markup: 30, pfixed: 5 };
+const SAVED = ['mat', 'density', 'ppk', 'cur', 'infill', 'shell', 'unit', 'watts', 'kwh', 'wear', 'fail', 'lrate', 'lmin', 'profitOn', 'ptype', 'markup', 'pfixed'];
 
 const CSS = `
 .cost{border:1px solid var(--line);border-radius:12px;padding:1rem;background:#fff}
@@ -120,6 +122,7 @@ const CSS = `
 .cost table{border-collapse:collapse;width:100%;max-width:28rem;margin-top:.3rem}
 .cost td{padding:.3rem 0;border-bottom:1px solid var(--line)}.cost td:last-child{text-align:right}
 .cost tr.total td{font-weight:700;border-bottom:2px solid var(--ink)}
+.cost .check{flex-direction:row;align-items:center;gap:.5rem;font-size:.95rem;color:var(--ink);margin:.2rem 0 .5rem}.cost .check input{width:auto}
 .cost .price{margin:.8rem 0 0;font-size:1.15rem}.cost .price b{font-size:1.5rem;color:var(--ok)}
 `;
 
@@ -157,7 +160,12 @@ export function init({ el, track }) {
   <div class="grid">
     ${num('cLrate', 'Your work, per hour', 'step="1"')}
     ${num('cLmin', 'Your work time (min)', 'step="5"')}
-    ${num('cMarkup', 'Markup / profit (%)', 'step="5"')}
+  </div>
+  <label class="check"><input id="cProfitOn" type="checkbox"> Add a profit to the price</label>
+  <div id="cProfitBox" class="grid" hidden>
+    <label>Profit as<select id="cPtype"><option value="pct">% of cost</option><option value="fixed">fixed amount</option></select></label>
+    <span id="cPctWrap">${num('cMarkup', 'Profit (%)', 'step="5"')}</span>
+    <span id="cFixWrap" hidden>${num('cPfixed', 'Profit per print', 'step="0.5"')}</span>
   </div>
   <h3>Cost breakdown</h3>
   <table id="cTable"><tbody>
@@ -167,12 +175,21 @@ export function init({ el, track }) {
     <tr><td>Failed-print allowance</td><td id="cFailOut"></td></tr>
     <tr class="total"><td>Cost to print</td><td id="cTotal"></td></tr>
     <tr><td>Your work</td><td id="cLabour"></td></tr>
+    <tr id="cProfitRow" hidden><td>Profit</td><td id="cProfit"></td></tr>
   </tbody></table>
-  <p class="price">Price to charge: <b id="cPrice"></b></p>
+  <p class="price"><span id="cPriceLabel">Price to charge</span>: <b id="cPrice"></b></p>
 </div>`;
   const $ = (id) => el.querySelector('#' + id);
-  const map = { mat: 'cMat', density: 'cDensity', ppk: 'cPpk', cur: 'cCur', infill: 'cInfill', shell: 'cShell', unit: 'cUnit', watts: 'cWatts', kwh: 'cKwh', wear: 'cWear', fail: 'cFail', lrate: 'cLrate', lmin: 'cLmin', markup: 'cMarkup' };
+  const map = { mat: 'cMat', density: 'cDensity', ppk: 'cPpk', cur: 'cCur', infill: 'cInfill', shell: 'cShell', unit: 'cUnit', watts: 'cWatts', kwh: 'cKwh', wear: 'cWear', fail: 'cFail', lrate: 'cLrate', lmin: 'cLmin', ptype: 'cPtype', markup: 'cMarkup', pfixed: 'cPfixed' };
   for (const k in map) $(map[k]).value = st[k];
+  $('cProfitOn').checked = !!st.profitOn;
+  const profitUi = () => {
+    $('cProfitBox').hidden = !st.profitOn;
+    $('cPctWrap').hidden = st.ptype === 'fixed'; $('cFixWrap').hidden = st.ptype !== 'fixed';
+    $('cProfitRow').hidden = !st.profitOn;
+    $('cPriceLabel').textContent = st.profitOn ? 'Price to charge' : 'Price to charge (no profit added)';
+  };
+  profitUi();
   if (!$('cMat').value) $('cMat').value = 'custom';
 
   let geo = null; // { volume mm³, area mm², ext, open, triangles } of the current model in file units
@@ -207,8 +224,9 @@ export function init({ el, track }) {
       hours = guessHours(grams);
       $('cTimeNote').textContent = `No print time entered, so a rough guess is used: about ${fmtN(hours)} h (${GUESS_GRAMS_PER_HOUR} g of filament per hour). Enter the time your slicer shows for a real number.`;
     } else $('cTimeNote').textContent = '';
-    const r = costs({ grams, pricePerKg: val('cPpk'), hours, watts: val('cWatts'), kwhPrice: val('cKwh'), wearPerHour: val('cWear'), failPct: val('cFail'), labourRate: val('cLrate'), labourHours: val('cLmin') / 60, markupPct: val('cMarkup') });
-    const out = { cMaterial: r.material, cElec: r.electricity, cWearOut: r.wear, cFailOut: r.failure, cTotal: r.cost, cLabour: r.labour, cPrice: r.price };
+    const r = costs({ grams, pricePerKg: val('cPpk'), hours, watts: val('cWatts'), kwhPrice: val('cKwh'), wearPerHour: val('cWear'), failPct: val('cFail'), labourRate: val('cLrate'), labourHours: val('cLmin') / 60,
+      markupPct: st.profitOn && st.ptype !== 'fixed' ? val('cMarkup') : 0, profitFixed: st.profitOn && st.ptype === 'fixed' ? val('cPfixed') : 0 });
+    const out = { cMaterial: r.material, cElec: r.electricity, cWearOut: r.wear, cFailOut: r.failure, cTotal: r.cost, cLabour: r.labour, cProfit: r.profit, cPrice: r.price };
     for (const id in out) { $(id).textContent = money(out[id]); $(id).dataset.v = out[id]; }
   }
 
@@ -222,7 +240,8 @@ export function init({ el, track }) {
     if (t.id === 'cDensity') { const m = MATERIALS.find((x) => x[2] === val('cDensity')); $('cMat').value = m ? m[0] : 'custom'; }
     if (t.id === 'cGrams') gramsManual = $('cGrams').value !== '';
     for (const k in map) st[k] = $(map[k]).tagName === 'SELECT' ? $(map[k]).value : val(map[k]);
-    save(); calc();
+    st.profitOn = $('cProfitOn').checked;
+    profitUi(); save(); calc();
   });
 
   calc();
