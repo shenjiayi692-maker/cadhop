@@ -59,8 +59,8 @@
 | 目录 | 状态 |
 |---|---|
 | AlternativeTo | ✅ 已提交（用 Jiayi 已登录的 shen-jiayi 账号）。资料全部填好：介绍、英语和德语、免费、网页版、6 个标签、图标、截图、给审核员的说明；并添加了 5 个对标工具（Online 3D Viewer、3D Viewer Online、CAD-Viewer.com、STP Viewer、A360 Viewer）。在免费队列里排队，网站说明队列有几千个、不保证什么时候审（geounpack 等已等 17 天）。付费加速（$19/$39）没有买。 |
-| SourceForge（同一个产品页也会出现在 Slashdot） | ⏳ 表已填好，**等 Jiayi 勾同意框并点 Submit**。必须勾的同意框里包括"同意接收 SourceForge 的邮件"，所以由她决定。填的是：Jiayi Shen、hello@cadhop.com、公司 CadHop、Founder、成立 2026、分类 3D Viewers、免费、网页版、图标、750 字英文介绍。没填电话和地址（选填）。 |
-| 10015.io（不是 10015.tools） | ⏳ 只能用 Google、GitHub 等第三方账号登录，**需要 Jiayi 自己点登录授权**；登录后输入 https://cadhop.com，网站会自动读取并填表，再选分类提交。注意：免费收录不带能传递权重的外链，那个要付 $29.99。 |
+| SourceForge（同一个产品页也会出现在 Slashdot） | ✅/? 12-01 表已填完、同意框已勾、已点提交；随后出现图片人机验证，由 Jiayi 完成。是否提交成功以 hello@cadhop.com（转发到 Gmail）收到的 SourceForge 邮件为准。介绍、名字、邮箱、分类 3D Viewers、免费、网页版、图标都已填。 |
+| 10015.io（不是 10015.tools） | ✅ 12-01 已提交（Jiayi 登录后由 Claude 填完）：分类 Design + Productivity，标签 3D 及 3D Printing、File Converter、CAD、STL，免费；删掉了网站自动抓错的 GitHub 链接（指向别人的 occt-import-js 项目）。免费队列排第 7,866 位，网站说可能要几个月。付费加速（$9.99 / $29.99 带外链）没买。 |
 | toools.design | ✗ 不提交：这是给网页和 UI 设计师的工具目录，CadHop 不对口（原清单列错了）。 |
 | GitHub awesome-fabrication / awesome-3d-printing | ✗ 暂不提交：两个清单都要求项目至少 4 个月大，而且有别人写过的文章或讨论帖。最早 2027 年 4 月再看。 |
 | Product Hunt | 暂不做：等首页文字和截图更完善再发。 |
