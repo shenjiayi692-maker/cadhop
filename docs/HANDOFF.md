@@ -73,6 +73,11 @@
 - Impressum：12-01 已加（见下一步第 5 条），暂缺地址。
 - "STL 编辑"（stl datei bearbeiten）仍是远期新功能，不在本次范围。
 
+### 2026-12-01 第三批工具（来自选词线，竞品 printpal.io 月访问 2.62 万）
+- 采纳并开工（Jiayi：全都做，并行）：3D 打印成本计算器（3d print cost calculator，2.4K/KD19/$2.66）、3D 二维码、3D 文字生成器 + 名字立牌生成器、lithophane maker（3.6K/KD40/$3.63，复用现有图片转浮雕代码，加弧形和边框）。
+- 不放进 CadHop：minecraft sphere / pixel art generator。查了搜索结果，搜的人要的是游戏里的分层建造图纸（每层摆哪些方块、方块数、存档文件），不是 3D 打印模型；用户群和 CadHop 不同。建议选词线按"一个词一个域名"另行评估。
+- 做法：先加了通用框架（commit 4dd056b，说明见 docs/TOOLS.md）：生成器页面（无上传框）、文件页附加面板、每页默认值、每日检查插件。四个工具各自只改自己的文件，在 /home/claude/wt-cost、wt-qr、wt-text、wt-litho 四个工作副本里由四个 agent 并行开发，完成后由协调者合并、整体测试、上线。
+
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
 2. 上线后提交 sitemap 到 Search Console；按《出海网站实操手册》发布检查走一遍。
