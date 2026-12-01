@@ -3,7 +3,7 @@
 // dark modules (z = base … base + height), joined into one surface so slicers see no touching boxes.
 // Pure geometry functions are exported for scripts/test-qr.mjs; the QR encoder (qrcode-generator, MIT)
 // is loaded from /vendor/ only in the browser.
-const QR_URL = '/vendor/qrcode-generator-2.0.4.mjs';
+const QR_URL = '/vendor/qrcode-generator-2.0.4.js';
 const MAX_BYTES = { L: 2953, M: 2331, Q: 1663, H: 1273 }; // version 40, byte mode
 const EPS = 0.01; // mm: a module touching another only at a corner is pulled back this far, so no edge is shared by four faces
 
