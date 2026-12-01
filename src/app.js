@@ -148,7 +148,15 @@ async function relief(s) {
   ctx.drawImage(bm, 0, 0, cols, rows);
   const h = heights(ctx.getImageData(0, 0, cols, rows).data, $('rMode').value === 'dark');
   const num = (id, lo, hi, d) => { const v = Number($(id).value); return v >= lo && v <= hi ? v : d; };
-  const r = buildRelief(h, cols, rows, { widthMM: num('rWidth', 10, 500, 100), baseMM: num('rBase', 0.2, 20, 1), reliefMM: num('rRelief', 0.2, 50, 2) });
+  const opt = { widthMM: num('rWidth', 10, 500, 100), baseMM: num('rBase', 0.2, 20, 1), reliefMM: num('rRelief', 0.2, 50, 2) };
+  // lithophane page: shape and frame; every shape is exported standing upright (picture top = +Z, relief facing -Y)
+  if (SHAPES) Object.assign(opt, { shape: $('rShape').value, frameMM: num('rFrame', 0, 20, 0), angleDeg: num('rAngle', 30, 300, 120), upright: true });
+  const r = buildRelief(h, cols, rows, opt);
+  if (SHAPES) {
+    const mm = (x) => x.toLocaleString(T.locale, { maximumFractionDigits: 1 });
+    $('rRadius').hidden = !r.radius;
+    if (r.radius) $('rRadius').textContent = opt.shape === 'cylinder' ? F(T.diameterNote, { d: mm(2 * r.radius) }) : F(T.radiusNote, { r: mm(r.radius) });
+  }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(r.positions, 3));
   geo.setIndex(new THREE.BufferAttribute(r.indices, 1));
@@ -158,8 +166,13 @@ async function relief(s) {
   return mesh;
 }
 let reliefTimer = 0;
-for (const id of ['rWidth', 'rBase', 'rRelief', 'rMode', 'rDetail']) {
-  $(id).addEventListener(id.startsWith('rW') || id.startsWith('rB') || id.startsWith('rR') ? 'input' : 'change', () => {
+// Shape / angle / frame controls (lithophane page): shown only when the page's "defaults" set rShape.
+const SHAPES = (() => { try { return 'rShape' in JSON.parse(tool.dataset.defaults || '{}'); } catch (_) { return false; } })();
+const shapeControls = () => { $('rAngleWrap').hidden = !SHAPES || $('rShape').value !== 'curved'; };
+if (SHAPES) { $('rShapeWrap').hidden = false; $('rFrameWrap').hidden = false; shapeControls(); }
+for (const id of ['rWidth', 'rBase', 'rRelief', 'rMode', 'rDetail', 'rShape', 'rAngle', 'rFrame']) {
+  $(id).addEventListener(['rMode', 'rDetail', 'rShape'].includes(id) ? 'change' : 'input', () => {
+    if (id === 'rShape') shapeControls();
     if (!src || !IMG.includes(src.ext)) return;
     clearTimeout(reliefTimer); reliefTimer = setTimeout(async () => { model = await parse(src); show(model, true); }, 250);
   });

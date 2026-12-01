@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "lithophane-maker",
+    "kw": "lithophane maker",
+    "title": "Lithophane Maker — Free, Flat & Curved Photo to STL, No Upload",
+    "h1": "Lithophane Maker",
+    "description": "Turn a photo into a printable lithophane STL: flat, curved or cylinder lamp shade, with a frame. Preview in 3D, download. Free, in your browser, no upload.",
+    "lead": "Drop a photo and get a lithophane ready to print: a thin panel whose thickness follows the picture, so the photo appears when light shines through it. Choose flat, curved or a full cylinder, add a frame, and download an STL that already stands upright for printing.",
+    "kind": "convert",
+    "accept": ["jpg", "jpeg", "png", "webp", "bmp"],
+    "out": "stl",
+    "outputs": ["stl", "3mf", "obj", "glb"],
+    "defaults": { "rShape": "flat", "rAngle": 120, "rWidth": 100, "rFrame": 3, "rBase": 0.8, "rRelief": 2.2, "rMode": "dark", "rDetail": "500" },
+    "uploadHint": "or click to choose a photo (JPG, PNG, WebP) · free, no limits · your photo stays on your computer",
+    "steps": [
+      "Drop a photo into the box. Crop it to the subject first; portraits and scenes with clear light and shade work best.",
+      "Choose Flat, Curved (set the curve in degrees) or Cylinder, the width and the frame. The defaults (0.8 mm thinnest, 3.0 mm thickest, 100 mm wide, 3 mm frame) suit most prints.",
+      "Download the STL and print it as it comes out, standing upright: white PLA, 100% infill, 0.12 mm layers. Put a light behind it to see the photo."
+    ],
+    "faq": [
+      ["What is a lithophane?", "A panel whose thickness follows the brightness of a photo. With a light behind it, thick parts block more light and look dark, thin parts glow, so the photo appears. In normal light it looks like a plain white relief."],
+      ["Which settings should I use?", "Start with the defaults: Base 0.8 mm (the thinnest, brightest parts), Relief height 2.2 mm (so the darkest parts are 3.0 mm thick), 100 mm wide, a 3 mm frame and High detail. Thinner than about 0.6 mm can print with holes; thicker than about 3.5 mm makes the dark areas too dark."],
+      ["How do I print a lithophane?", "Keep it standing upright as exported, so the detail is formed by the nozzle's path rather than by layer steps. Use white or natural PLA, 100% infill, a 0.4 mm nozzle with a 0.1–0.16 mm layer height, and print slowly. A brim helps a flat panel stay on the bed. No supports are needed."],
+      ["Which side faces me, and where does the light go?", "The side with the relief faces you, and the light goes behind the panel: inside the curve for a curved lithophane, inside the tube for a cylinder (an LED tea light or LED strip, not a candle flame). Seen from the relief side the photo reads the right way round."],
+      ["How big is the curve or the cylinder?", "For Curved, the width is measured along the inside of the arc, so the inner radius is the width divided by the angle in radians; it is shown next to the settings. For Cylinder, the width is the inside circumference, and the inside diameter is shown. The frame runs along the top and bottom, so a cylinder stands on a solid ring."],
+      ["Is my photo uploaded?", "No. The photo is read and turned into a 3D model by code running in your browser; it is never sent anywhere."]
+    ]
+  }
+]
