@@ -172,3 +172,5 @@
 | 12-01 | AlternativeTo | https://alternativeto.net/（在 shen-jiayi 账号的提交记录里） | 产品收录 | 免费队列审核中 |
 | 12-01 | SourceForge / Slashdot | （以 hello@cadhop.com 收到的邮件为准） | 产品页 | 等确认邮件 |
 | 12-01 | 10015.io | https://10015.io/ | 产品收录 | 队列第 7,866 位 |
+| 12-02 | Uneed | https://www.uneed.best/tool/cadhop （管理页 https://www.uneed.best/edit/waiting-line/84485） | 产品页已建：标签 3D / Productivity / Privacy，介绍已核对 | 缺图标（promo/cadhop-logo-512.png，需 Jiayi 拖进去）；补完后选免费发布排期 |
+| — | SaaSHub | https://www.saashub.com/services/submit | 网站写明不接受 AI 代提交，要本人提交 | 待 Jiayi 自己提交（文案见第二部分「通用介绍」） |
