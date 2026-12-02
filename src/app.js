@@ -228,7 +228,8 @@ function exportScale() {
 }
 
 function info() {
-  const { tris, parts, s } = stats(model.clone()); const k = exportScale();
+  let copy; try { copy = exportCopy(); } catch (_) { copy = model.clone(); }
+  const { tris, parts, s } = stats(copy); const k = exportScale();
   const f = (n) => (n * k).toLocaleString(T.locale, { maximumSignificantDigits: 6 });
   const format = $('format').value;
   const unit = format === 'stl' ? T.unitStl : format === 'glb' ? T.unitM : ['step', '3mf'].includes(format) ? T.unitMm : T.unitNone;
@@ -247,9 +248,11 @@ if (tool.dataset.quality === 'true') $('qualityWrap').hidden = false;
 $('quality').addEventListener('change', () => src && CAD.includes(src.ext) && load());
 
 // ---------- export ----------
+// copy of the model as it will be exported; a panel may change it (parts.js leaves hidden parts out)
+function exportCopy() { const c = model.clone(); if (addon && addon.prepareExport) addon.prepareExport(c); return c; }
 function scaled() {
   const g = new THREE.Group(); const k = exportScale(); g.scale.setScalar(k);
-  g.add(model.clone()); g.updateMatrixWorld(true); return g;
+  g.add(exportCopy()); g.updateMatrixWorld(true); return g;
 }
 function worldParts(root) {
   const parts = []; const v = new THREE.Vector3();
@@ -342,10 +345,11 @@ $('download').addEventListener('click', async () => {
 //   export function init({ el, THREE, T, onChange }) -> { build: async () => THREE.Object3D, fileName?: () => string }
 //   Call onChange() whenever an input changes; the app rebuilds, shows and exports the model like an opened file.
 // Panel on a file page ("addon"): shown below the controls, told about every model shown.
-//   export function init({ el, THREE, T, track }) -> { update(model, src) }   (model in file units, src.ext = file type)
+//   export function init({ el, THREE, T, track, refresh }) -> { update(model, src), prepareExport?(copy) }   (model in file units, src.ext = file type)
+//   prepareExport(copy) may change the copy that is exported and measured (it throws to stop a download); call refresh() after such a change.
 let addon = null;
 const loadMod = (n) => import(`/gen/${n}.js${VQ}`);
-if (ADDON) loadMod(ADDON).then((m) => { addon = m.init({ el: $('addonWrap'), THREE, T, track }); $('addonWrap').hidden = false; if (model) addon.update(model, src); })
+if (ADDON) loadMod(ADDON).then((m) => { addon = m.init({ el: $('addonWrap'), THREE, T, track, refresh: () => model && info() }); $('addonWrap').hidden = false; if (model) addon.update(model, src); })
   .catch((e) => { console.error(e); });
 if (GEN) (async () => {
   $('reset').hidden = true;
