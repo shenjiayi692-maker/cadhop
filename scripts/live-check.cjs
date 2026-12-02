@@ -53,8 +53,8 @@ async function check(browser, label, viewport) {
     ok(L('nothing shown before a file is opened'), 'no download button / quality / relief controls on /stl-viewer/');
   });
 
-  await step('PNG to STL', async () => {
-    await page.goto(BASE + '/png-to-stl/');
+  await step('Image to STL (relief)', async () => {
+    await page.goto(BASE + '/image-to-stl/');
     // a dark logo on a transparent background, drawn in the page
     const png = await page.evaluate(async () => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; const x = c.getContext('2d'); x.fillStyle = '#222'; x.beginPath(); x.arc(100, 100, 70, 0, 7); x.fill(); x.fillRect(200, 60, 80, 80); const b = await new Promise((r) => c.toBlob(r, 'image/png')); return Array.from(new Uint8Array(await b.arrayBuffer())); });
     const f = path.join(out, 'logo.png'); fs.writeFileSync(f, Buffer.from(png));
@@ -67,7 +67,7 @@ async function check(browser, label, viewport) {
     await page.fill('#rWidth', '50'); await page.waitForFunction(() => /50 × /.test(document.querySelector('#info').textContent), null, { timeout: 30000 });
     s = stl(await download('stl'));
     if (s.open || !near(s.size[0], 50)) throw new Error('STL after width 50: ' + JSON.stringify(s));
-    ok(L('PNG to STL'), `closed solid, 100 × ${s.size[1] * 2} × 3 mm; width change to 50 mm works`);
+    ok(L('Image to STL (relief)'), `closed solid, 100 × ${s.size[1] * 2} × 3 mm; width change to 50 mm works`);
   });
 
   await step('JPG to STL (lithophane)', async () => {
