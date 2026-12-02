@@ -173,5 +173,5 @@
 | 12-01 | SourceForge / Slashdot | （以 hello@cadhop.com 收到的邮件为准） | 产品页 | 等确认邮件 |
 | 12-01 | 10015.io | https://10015.io/ | 产品收录 | 队列第 7,866 位 |
 | 12-02 | Uneed | https://www.uneed.best/edit/waiting-line/84485 | 产品页已建（标签、介绍、图标都已补齐） | ✗ 跳过：CadHop 不符合免费排队条件，只能付费（$19.99/$39.99），按计划不付费 |
-| — | SaaSHub | https://www.saashub.com/services/submit | 网站写明不接受 AI 代提交，要本人提交 | 待 Jiayi 自己提交（文案见第二部分「通用介绍」） |
+| 12-02 | SaaSHub | https://www.saashub.com/cadhop （管理页 /manage/cadhop） | Jiayi 本人提交；Claude 补了名字（原自动填成 CADconverter）、介绍、免费、平台 Web、3 条功能；竞品 7 个、分类 3 个 | 排队审核（一周到几个月）；还缺图标和截图；上传后点 Verify（用 hello@cadhop.com 验证可提前） |
 | 12-02 | Fazier | https://fazier.com/launch | 免费档要求：① Jiayi 在别人产品下留 3 条有内容的评论；② 网站放 Fazier 徽章（Jiayi 已同意放）；③ 网站 DR > 0 | 暂缓：CadHop 目前 DR 基本为 0，等 AlternativeTo/SourceForge 收录生效、DR 起来后再做；徽章暂不放 |
