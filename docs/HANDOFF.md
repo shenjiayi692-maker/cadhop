@@ -67,7 +67,7 @@
 
 ### 2026-12-01 德语版上线（Jiayi 决定现在做，上面的开工条件作废）
 - ✅ 界面可切换语言：新文件 `src/i18n.js`（en/de 两套界面文字：按钮、选项、状态提示、错误提示、页脚）；`template.html` 不再写死英文；`app.js` 按 `<html lang>` 取文字，数字按当地格式（德语 1.234,5）。
-- ✅ 5 个德语页（`src/pages.json`，`lang:"de"` + `pair` 对应英文页）：/de/、/de/stl-viewer/、/de/3mf-to-stl/、/de/stl-to-step/、/de/step-to-stl/。文案用 Sie 体，按德语搜索词写（stl datei öffnen、3mf in stl umwandeln、stl in step / stp in stl umwandeln），FAQ 只写代码真实能做的事（例：STL 编辑明说做不了）。**还没有德语母语者审过**，有条件时请人看一遍。
+- ✅ 5 个德语页（`src/pages.json`，`lang:"de"` + `pair` 对应英文页）：/de/、/de/stl-viewer/、/de/3mf-to-stl/、/de/stl-to-step/、/de/step-to-stl/。文案用 Sie 体，按德语搜索词写（stl datei öffnen、3mf in stl umwandeln、stl in step / stp in stl umwandeln），FAQ 只写代码真实能做的事（例：STL 编辑明说做不了）。~~还没有德语母语者审过~~ → 12-02 母语审稿已全部采纳（见下）。
 - ✅ 德语页与英文页互设 hreflang（en/de/x-default）；页头有 Deutsch / English 切换；德语页的导航和"其他工具"只链德语页；JSON-LD 带 inLanguage；sitemap 20 个网址（英文 14 + 隐私页 + 德语 5）。
 - ✅ 测试：英文页构建前后对比只多了 hreflang、og:locale、inLanguage，无回归；test-writers / test-relief / smoke-browser / 图片 / OBJ 测试 failures 0；每日线上检查加了德语步骤（德语界面与提示、hreflang 双向、STEP 转换、语言切换、手机不横向溢出），本地 19/19 通过。
 - Impressum：12-01 已加（见下一步第 5 条），暂缺地址。
@@ -84,6 +84,12 @@
   - 12-01 晚：成本计算器加"Add a profit to the price"勾选框（Jiayi 要求），勾上后选按成本百分比（默认 30%）或每件固定金额；不勾时价格 = 成本，标明"no profit added"。
   - 已知取舍：成本计算器里装配体重叠部分的体积会重复计算；立体字"只要字"时普通字体会是分开的字母（FAQ 已写明，可选横杠连接）。
 - 做法：先加了通用框架（commit 4dd056b，说明见 docs/TOOLS.md）：生成器页面（无上传框）、文件页附加面板、每页默认值、每日检查插件。四个工具各自只改自己的文件，在 /home/claude/wt-cost、wt-qr、wt-text、wt-litho 四个工作副本里由四个 agent 并行开发，完成后由协调者合并、整体测试、上线。
+
+### 2026-12-02 德语母语审稿已采纳
+- ✅ 5 个德语页的 title/description/h1/lead/steps/FAQ 按审稿重写（更自然的 Sie 体；不做过头承诺，如 Bambu 3MF、文件大小上限、.stp 后缀说明）。
+- ✅ 德语界面文字（src/i18n.js）按审稿改：拖放框、提示、Grundstärke/Detailgrad/Biegewinkel/Rahmenbreite/Zielformat、读取/转换/下载状态、错误信息、页脚、OG 图说明。
+- ✅ 核对代码：STEP 导入统一换算为毫米（app.js linearUnit:'millimeter'），德语和英文 step-to-stl 的单位 FAQ 都改为明确说毫米（英文原说法「按 STEP 文件单位」不准确）。
+- ✅ 每日线上检查的德语步骤随新文字更新；docs/de-review.md 已重新生成；本地检查 0 失败。
 
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。

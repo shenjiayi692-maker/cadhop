@@ -106,7 +106,7 @@ async function check(browser, label, viewport) {
     const alt = await page.$$eval('link[rel=alternate][hreflang]', (l) => l.map((x) => x.hreflang + '=' + new URL(x.href).pathname).sort().join(' '));
     if (alt !== 'de=/de/step-to-stl/ en=/step-to-stl/ x-default=/step-to-stl/') throw new Error('hreflang: ' + alt);
     await page.setInputFiles('#file', T); await loaded();
-    const i = await info(); if (!/Voraussichtliche Exportgröße/.test(i) || !/200 × 150 × 84/.test(i) || !/18 Teile/.test(i)) throw new Error('info: ' + i);
+    const i = await info(); if (!/Voraussichtliche Abmessungen nach dem Export/.test(i) || !/200 × 150 × 84/.test(i) || !/18 Teile/.test(i)) throw new Error('info: ' + i);
     if (!/geladen/.test(await page.textContent('#status'))) throw new Error('status not German: ' + (await page.textContent('#status')));
     if ((await page.textContent('#download')) !== 'STL herunterladen') throw new Error('button: ' + (await page.textContent('#download')));
     await page.click('a.lang'); await page.waitForURL('**/step-to-stl/'); if ((await page.getAttribute('html', 'lang')) !== 'en') throw new Error('switch to English failed');
