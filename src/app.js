@@ -8,7 +8,7 @@ import { STLExporter } from 'three/addons/exporters/STLExporter.js';
 import { OBJExporter } from 'three/addons/exporters/OBJExporter.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { zipSync, strToU8 } from '/vendor/fflate.module.js';
-import { buildRelief, heights } from '/relief.js';
+import { buildRelief, heights, buildExtrude, shapeMask, countParts, thinShare } from '/relief.js';
 import { UI, fmt as F, ERR } from '/i18n.js';
 import { weld, write3mf, writeStep } from '/exporters.js';
 
@@ -140,6 +140,7 @@ async function parse({ ext, buf }) {
 // ---------- picture → relief (image-to-stl pages) ----------
 async function relief(s) {
   if (!s.bitmap) s.bitmap = await createImageBitmap(new Blob([s.buf]));
+  if (STYLE && $('rStyle').value === 'extrude') return outline(s.bitmap);
   const bm = s.bitmap;
   const cols = Math.max(2, Math.min(Number($('rDetail').value) || 300, bm.width));
   const rows = Math.max(2, Math.round(cols * bm.height / bm.width));
@@ -165,16 +166,76 @@ async function relief(s) {
   mesh.name = 'relief';
   return mesh;
 }
+// ---------- picture → outline extrude (png-to-stl): the shape as a solid of even height ----------
+function outline(bm) {
+  const pixels = (cols, rows, sx = 0, sy = 0, sw = bm.width, sh = bm.height) => {
+    const c = document.createElement('canvas'); c.width = cols; c.height = rows;
+    const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bm, sx, sy, sw, sh, 0, 0, cols, rows);
+    return ctx.getImageData(0, 0, cols, rows).data;
+  };
+  const num = (id, lo, hi, d) => { const v = Number($(id).value); return $(id).value !== '' && v >= lo && v <= hi ? v : d; };
+  const invert = $('rInvert').checked, auto = $('rAuto').checked;
+  // 1) small copy: find the shape's bounding box and the automatic threshold
+  const c1 = Math.max(2, Math.min(bm.width, 400)), r1 = Math.max(2, Math.round(c1 * bm.height / bm.width));
+  const m1 = shapeMask(pixels(c1, r1), { threshold: auto ? null : Number($('rThreshold').value), invert });
+  let x0 = c1, x1 = -1, y0 = r1, y1 = -1;
+  for (let y = 0; y < r1; y++) for (let x = 0; x < c1; x++) if (m1.mask[y * c1 + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  if (x1 < 0) throw new Error('no shape found in the picture');
+  const kx = bm.width / c1, ky = bm.height / r1;
+  const sx = Math.max(0, (x0 - 2) * kx), sy = Math.max(0, (y0 - 2) * ky), sw = Math.min(bm.width, (x1 + 3) * kx) - sx, sh = Math.min(bm.height, (y1 + 3) * ky) - sy;
+  // 2) the cropped shape at the chosen detail (small pictures are enlarged, which smooths their edges)
+  const detail = Number($('rDetail').value) || 300;
+  let cols = detail, rows = Math.max(2, Math.round(cols * sh / sw));
+  if (rows > 2 * detail) { rows = 2 * detail; cols = Math.max(2, Math.round(rows * sw / sh)); }
+  const m2 = shapeMask(pixels(cols, rows, sx, sy, sw, sh), { threshold: m1.threshold, invert, alpha: m1.alpha });
+  const opt = { widthMM: num('rWidth', 10, 500, 80), heightMM: num('rHeight', 0.2, 50, 3), plate: $('rPlate').checked, plateMM: num('rPlateT', 0.2, 20, 1), marginMM: num('rMargin', 0, 50, 3) };
+  const r = buildExtrude(m2.mask, cols, rows, opt);
+  // note: how the shape was cut, how many pieces, lines too thin to print (under 0.8 mm)
+  if (auto && m1.threshold !== null) $('rThreshold').value = m1.threshold;
+  const parts = countParts(m2.mask, cols, rows);
+  const notes = [m1.threshold === null ? T.noteAlpha : F(auto ? T.noteThresholdAuto : T.noteThreshold, { t: m1.threshold })];
+  notes.push(opt.plate || parts === 1 ? T.noteOnePart : F(T.noteParts, { n: parts.toLocaleString(T.locale) }) + ' (' + T.notePlateTip + ')');
+  if (thinShare(m2.mask, cols, rows, Math.ceil(0.8 / r.cell - 1e-9)) > 0.03) notes.push(T.noteThin);
+  $('rNote').textContent = notes.join(' · '); $('rNote').hidden = false;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(r.positions, 3));
+  geo.setIndex(new THREE.BufferAttribute(r.indices, 1));
+  const flat = geo.toNonIndexed(); flat.computeVertexNormals(); // flat shading: crisp walls
+  const mesh = new THREE.Mesh(flat, new THREE.MeshStandardMaterial({ color: 0xd9dde3, roughness: 0.7, side: THREE.DoubleSide }));
+  mesh.name = 'outline';
+  return mesh;
+}
 let reliefTimer = 0;
 // Shape / angle / frame controls (lithophane page): shown only when the page's "defaults" set rShape.
 const SHAPES = (() => { try { return 'rShape' in JSON.parse(tool.dataset.defaults || '{}'); } catch (_) { return false; } })();
 const shapeControls = () => { $('rAngleWrap').hidden = !SHAPES || $('rShape').value !== 'curved'; };
 if (SHAPES) { $('rShapeWrap').hidden = false; $('rFrameWrap').hidden = false; shapeControls(); }
-for (const id of ['rWidth', 'rBase', 'rRelief', 'rMode', 'rDetail', 'rShape', 'rAngle', 'rFrame']) {
-  $(id).addEventListener(['rMode', 'rDetail', 'rShape'].includes(id) ? 'change' : 'input', () => {
+// Style select (relief / outline extrude, png-to-stl page): shown only when the page's "defaults" set rStyle.
+const STYLE = (() => { try { const d = JSON.parse(tool.dataset.defaults || '{}'); for (const k of ['rAuto', 'rInvert', 'rPlate']) if (k in d) $(k).checked = !!d[k]; return 'rStyle' in d; } catch (_) { return false; } })();
+const styleControls = () => {
+  if (!STYLE) return;
+  const ex = $('rStyle').value === 'extrude';
+  for (const id of ['rHeightWrap', 'rThreshWrap', 'rAutoWrap', 'rInvertWrap', 'rPlateWrap']) $(id).hidden = !ex;
+  for (const id of ['rBaseWrap', 'rReliefWrap', 'rModeWrap']) $(id).hidden = ex;
+  $('rPlateTWrap').hidden = $('rMarginWrap').hidden = !ex || !$('rPlate').checked;
+  if (!ex) $('rNote').hidden = true;
+};
+if (STYLE) { $('rStyleWrap').hidden = false; styleControls(); }
+const EXTRUDE_IDS = ['rStyle', 'rHeight', 'rThreshold', 'rAuto', 'rInvert', 'rPlate', 'rPlateT', 'rMargin'];
+for (const id of ['rWidth', 'rBase', 'rRelief', 'rMode', 'rDetail', 'rShape', 'rAngle', 'rFrame', ...EXTRUDE_IDS]) {
+  $(id).addEventListener(['rMode', 'rDetail', 'rShape', 'rStyle', 'rAuto', 'rInvert', 'rPlate'].includes(id) ? 'change' : 'input', () => {
     if (id === 'rShape') shapeControls();
+    if (id === 'rStyle' || id === 'rPlate') styleControls();
+    if (id === 'rThreshold') $('rAuto').checked = false; // moving the slider sets the threshold by hand
     if (!src || !IMG.includes(src.ext)) return;
-    clearTimeout(reliefTimer); reliefTimer = setTimeout(async () => { model = await parse(src); show(model, true); }, 250);
+    clearTimeout(reliefTimer); reliefTimer = setTimeout(async () => {
+      if (!EXTRUDE_IDS.includes(id) && !(STYLE && $('rStyle').value === 'extrude')) { model = await parse(src); show(model, true); return; }
+      try {
+        model = await parse(src); show(model, true);
+        if (/err/.test($('status').className)) status(F(T.loaded, { file: `${src.name}.${src.ext}` }), 'ok');
+      } catch (e) { console.warn(e); status(errText(e), 'err'); }
+    }, 250);
   });
 }
 

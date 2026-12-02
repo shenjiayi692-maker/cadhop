@@ -1,6 +1,6 @@
 // Unit test for src/relief.js: closed (every edge shared by exactly two triangles, opposite directions),
 // outward-facing (positive volume = width × depth × base + relief volume), correct size and orientation.
-import { buildRelief, heights } from '../src/relief.js';
+import { buildRelief, heights, buildExtrude, shapeMask, otsu, countParts, thinShare } from '../src/relief.js';
 let failures = 0; const fail = (m) => { failures++; console.log('FAIL', m); };
 const check = (name, h, w, rows, o) => {
   const { positions: p, indices: ix, size } = buildRelief(h, w, rows, o);
@@ -151,5 +151,95 @@ const fieldVol = ({ positions: p, indices: ix }) => {
   { const q = raised(one, { shape: 'cylinder' }); if (!(q.z > 0.9 && q.dy > 0 && Math.abs(q.x - 0.5) < 0.1)) fail('cylinder seam not at the back: ' + JSON.stringify(q));
     const r1 = new Float32Array(W * H); r1[Math.round(W / 4)] = 1; const q2 = raised(r1, { shape: 'cylinder' }); if (!(q2.x < 0.1 && q2.z > 0.9)) fail('cylinder quarter not on the left: ' + JSON.stringify(q2)); }
   console.log('     orientation: top-left pixel is top-left seen from the relief side (-Y) for curved, cylinder and upright flat');
+}
+
+// ---------- outline extrude (buildExtrude / shapeMask) ----------
+{
+  // mask from rows of text, '#' = shape, first string = top of the picture
+  const grid = (...lines) => ({ mask: Uint8Array.from(lines.join('').split('').map((c) => (c === '#' ? 1 : 0))), w: lines[0].length, rows: lines.length });
+  const saddles = ({ mask, w, rows }) => { let n = 0; const M = (x, y) => (x >= 0 && y >= 0 && x < w && y < rows ? mask[y * w + x] : 0);
+    for (let y = 0; y <= rows; y++) for (let x = 0; x <= w; x++) { const a = M(x - 1, y - 1), b = M(x, y - 1), c = M(x - 1, y), d = M(x, y); if (a === d && b === c && a !== b) n++; } return n; };
+  // expected volume: shape area × height + plate. Where two shape pixels touch only at a corner (a saddle), each of the two
+  // gets its corner pulled back diagonally by e, losing a sliver of at most e × (cell + run length) / 2: so the
+  // volume is exact without saddles and within that bound with them.
+  const expectVol = (g, o, r) => {
+    const s = r.cell; let n = 0; for (const v of g.mask) n += v;
+    const v0 = n * s * s * (o.heightMM ?? 3) + (o.plate ? r.size[0] * r.size[1] * (o.plateMM ?? 1) : 0);
+    const e = Math.min(0.01, 0.1 * s), loss = 2 * saddles(g) * e * (s + g.w * s) / 2 * (o.heightMM ?? 3);
+    return { v0, loss };
+  };
+  // up-facing top triangles above point (x, y) at height z
+  const cover = ({ positions: p, indices: ix }, x, y, z) => { let n = 0; for (let t = 0; t < ix.length; t += 3) {
+    const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3]; if (![a, b, c].every((k) => Math.abs(p[k + 2] - z) < 1e-5)) continue;
+    const d = (P, Q) => (p[Q] - p[P]) * (y - p[P + 1]) - (p[Q + 1] - p[P + 1]) * (x - p[P]);
+    const d1 = d(a, b), d2 = d(b, c), d3 = d(c, a); if ((d1 > 0 && d2 > 0 && d3 > 0) || (d1 < 0 && d2 < 0 && d3 < 0)) n++; } return n; };
+  const ext = (name, g, o, quiet = false) => {
+    const r = buildExtrude(g.mask, g.w, g.rows, o); const sv = solid('extrude ' + name, r); const { v0, loss } = expectVol(g, o, r);
+    if (!(sv.vol <= v0 * (1 + 1e-5) && sv.vol >= (v0 - loss) * (1 - 1e-5))) fail(`extrude ${name}: volume ${sv.vol}, expected ${loss ? `between ${v0 - loss} and ` : ''}${v0}`);
+    if (!quiet) report('extrude ' + name, sv, ` (expected volume ${loss ? `${(v0 - loss).toFixed(3)} … ` : ''}${v0.toFixed(3)})`);
+    return { r, sv };
+  };
+  let failsBefore = failures;
+  // ring (hole in the middle): closed, hole open, size from the shape's bounding box
+  const ring = grid('.......', '.#####.', '.#...#.', '.#...#.', '.#...#.', '.#####.', '.......');
+  let { r, sv } = ext('ring 5×5 with hole', ring, { widthMM: 50, heightMM: 3 });
+  if (Math.abs(sv.size[0] - 50) > 1e-4 || Math.abs(sv.size[1] - 50) > 1e-4 || Math.abs(sv.size[2] - 3) > 1e-5) fail('ring size ' + sv.size);
+  if (cover(r, 23.3, 26.1, 3) !== 0) fail('ring: hole is covered at the top'); if (cover(r, 3.3, 26.1, 3) !== 1) fail('ring: wall top not covered exactly once');
+  if (cover(r, 23.3, 26.1, 0) !== 0) fail('ring: hole has a bottom');
+  // the same with a plate: hole floor at plate height, plate margin around the shape
+  ({ r, sv } = ext('ring + plate', ring, { widthMM: 50, heightMM: 3, plate: true, plateMM: 1, marginMM: 10 }));
+  if (Math.abs(sv.size[0] - 70) > 1e-4 || Math.abs(sv.size[2] - 4) > 1e-5) fail('ring + plate size ' + sv.size);
+  if (cover(r, 33.3, 36.1, 1) !== 1 || cover(r, 33.3, 36.1, 4) !== 0) fail('ring + plate: hole floor not at plate height');
+  // two islands: two parts; with a plate one piece
+  const two = grid('##....###', '##....###', '......###');
+  if (countParts(two.mask, two.w, two.rows) !== 2) fail('two islands: parts ' + countParts(two.mask, two.w, two.rows));
+  ({ sv } = ext('two islands', two, { widthMM: 90, heightMM: 2 }));
+  if (Math.abs(sv.size[0] - 90) > 1e-4 || Math.abs(sv.size[1] - 30) > 1e-4) fail('two islands size ' + sv.size);
+  ext('two islands + plate', two, { widthMM: 90, heightMM: 2, plate: true, plateMM: 1.2, marginMM: 3 });
+  // corner-touching pixels (checkerboard, diagonal line, ring touching itself at a corner)
+  const checker = grid('#.#.', '.#.#', '#.#.', '.#.#');
+  if (countParts(checker.mask, 4, 4) !== 8) fail('checkerboard parts');
+  ext('checkerboard (corner-touching)', checker, { widthMM: 20, heightMM: 3 });
+  ext('checkerboard + plate', checker, { widthMM: 20, heightMM: 3, plate: true });
+  ext('diagonal + pinched ring', grid('#....###', '.#...#.#', '..#..##.', '...#....'), { widthMM: 40, heightMM: 3 });
+  ext('pinched ring + plate', grid('###..', '#.#..', '###..', '...##', '...##'), { widthMM: 25, heightMM: 2, plate: true, marginMM: 1 });
+  // random masks of many densities and sizes, with and without plate: always closed, outward, exact volume
+  let n = 0; const t0 = Date.now();
+  for (let k = 0; k < 300; k++) {
+    const w = 2 + Math.floor(Math.random() * 30), rows = 2 + Math.floor(Math.random() * 20), d = Math.random();
+    const mask = new Uint8Array(w * rows).map(() => (Math.random() < d ? 1 : 0)); if (!mask.some((v) => v)) mask[0] = 1;
+    const o = { widthMM: 5 + Math.random() * 100, heightMM: 0.5 + Math.random() * 5, plate: k % 2 === 1, plateMM: 0.6 + Math.random(), marginMM: Math.random() * 6 };
+    ext('random ' + k, { mask, w, rows }, o, true); n++;
+  }
+  if (failures === failsBefore) console.log(`PASS extrude: ${n} random masks (with and without plate) closed, outward, volume = area × height (+ plate) (${Date.now() - t0} ms)`);
+  // tiny cells: the pull-back stays below a tenth of a cell
+  ext('fine cells (0.02 mm)', checker, { widthMM: 0.08, heightMM: 1 }, true);
+  // big picture speed and size
+  { const w = 400, rows = 300, mask = new Uint8Array(w * rows); for (let y = 0; y < rows; y++) for (let x = 0; x < w; x++) { const dx = x - 200, dy = y - 150; mask[y * w + x] = dx * dx + dy * dy < 140 ** 2 && dx * dx + dy * dy > 60 ** 2 ? 1 : 0; }
+    const t1 = Date.now(); ({ r, sv } = ext('ring 400×300 px', { mask, w, rows }, { widthMM: 80, heightMM: 3 }, true));
+    report('extrude ring 400×300 px', sv, `, ${Date.now() - t1} ms`); if (Math.abs(sv.size[0] - 80) > 1e-3 || Math.abs(sv.size[1] - 80) > 0.6) fail('big ring size ' + sv.size); }
+  // orientation: the picture's top-left pixel ends up at high y, low x
+  { const g = grid('#..', '...', '..#'); const q = buildExtrude(g.mask, 3, 3, { widthMM: 30 }); let hy = 0; const p = q.positions;
+    for (let k = 0; k < p.length; k += 3) if (p[k] < 10 && p[k + 2] > 0) hy = Math.max(hy, p[k + 1]); if (Math.abs(hy - 30) > 1e-4) fail('extrude orientation: top-left pixel at y ' + hy); }
+  // empty mask
+  try { buildExtrude(new Uint8Array(4), 2, 2, {}); fail('empty mask accepted'); } catch (e) { if (!/no shape found/.test(e.message)) fail('empty mask error: ' + e.message); }
+
+  // shapeMask: transparency alone decides by default; Otsu threshold; invert; manual threshold
+  const px = (...p) => Uint8ClampedArray.from(p.flat());
+  const T = [0, 0, 0, 0], K = [20, 20, 20, 255], Wt = [250, 250, 250, 255], G = [140, 140, 140, 255];
+  const str = (m) => Array.from(m.mask).join('');
+  let r1 = shapeMask(px(T, Wt, K, T)); if (str(r1) !== '0110' || r1.threshold !== null || !r1.alpha) fail('alpha mode ' + JSON.stringify(r1));
+  r1 = shapeMask(px(T, Wt, K, T), { invert: true }); if (str(r1) !== '1001') fail('alpha mode inverted (stencil) ' + str(r1));
+  r1 = shapeMask(px(T, Wt, K, T), { threshold: 128 }); if (str(r1) !== '0010') fail('manual threshold on transparent picture ' + str(r1));
+  r1 = shapeMask(px(T, Wt, K, T), { threshold: 128, invert: true }); if (str(r1) !== '0100') fail('manual threshold inverted ' + str(r1));
+  r1 = shapeMask(px(K, Wt, K, Wt, G)); if (r1.alpha || !(r1.threshold >= 20 && r1.threshold < 140) || str(r1) !== '10100') fail('otsu on opaque picture ' + JSON.stringify({ t: r1.threshold, m: str(r1) }));
+  r1 = shapeMask(px(K, Wt, K, Wt, G), { invert: true }); if (str(r1) !== '01011') fail('otsu inverted ' + str(r1));
+  r1 = shapeMask(px(K, Wt, K, Wt, G), { threshold: 200 }); if (str(r1) !== '10101') fail('threshold 200 ' + str(r1));
+  r1 = shapeMask(px(K, Wt, K, Wt, G), { threshold: 10 }); if (str(r1) !== '00000') fail('threshold 10 ' + str(r1));
+  r1 = shapeMask(px(T, Wt, K, T), { threshold: 128, alpha: true }); if (str(r1) !== '0010') fail('forced alpha + threshold ' + str(r1));
+  { const h = new Float64Array(256); h[30] = 100; h[200] = 300; const t = otsu(h); if (!(t >= 30 && t < 200)) fail('otsu bimodal ' + t); }
+  // thin lines: a 1-pixel line is thin for k = 3, a 4-pixel bar is not
+  { const g = grid('#.####', '#.####', '#.####', '#.####'); const sh = thinShare(g.mask, 6, 4, 3); if (Math.abs(sh - 4 / 20) > 1e-9) fail('thinShare ' + sh); if (thinShare(g.mask, 6, 4, 1) !== 0) fail('thinShare k=1'); }
+  if (failures === failsBefore) console.log('PASS extrude: ring hole open, islands, plate, corner-touching pixels, orientation, shapeMask (transparency, Otsu, invert, threshold), thin-line share');
 }
 console.log('failures:', failures);

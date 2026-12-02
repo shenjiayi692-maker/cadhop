@@ -40,21 +40,32 @@
     <div id="viewer" class="viewer" hidden></div>
     <div id="info" class="info" hidden></div>
     <div id="reliefWrap" class="controls relief" hidden>
+      <label id="rStyleWrap" hidden>{{u_style}}
+        <select id="rStyle"><option value="relief" selected>{{u_styleRelief}}</option><option value="extrude">{{u_styleExtrude}}</option></select>
+      </label>
       <label id="rShapeWrap" hidden>{{u_shape}}
         <select id="rShape"><option value="flat" selected>{{u_shapeFlat}}</option><option value="curved">{{u_shapeCurved}}</option><option value="cylinder">{{u_shapeCylinder}}</option></select>
       </label>
       <label id="rAngleWrap" hidden>{{u_angle}} <input id="rAngle" type="number" min="30" max="300" step="5" value="120"></label>
       <label>{{u_width}} <input id="rWidth" type="number" min="10" max="500" step="1" value="100"></label>
-      <label>{{u_base}} <input id="rBase" type="number" min="0.2" max="20" step="0.1" value="1"></label>
-      <label>{{u_relief}} <input id="rRelief" type="number" min="0.2" max="50" step="0.1" value="2"></label>
+      <label id="rBaseWrap">{{u_base}} <input id="rBase" type="number" min="0.2" max="20" step="0.1" value="1"></label>
+      <label id="rReliefWrap">{{u_relief}} <input id="rRelief" type="number" min="0.2" max="50" step="0.1" value="2"></label>
+      <label id="rHeightWrap" hidden>{{u_height}} <input id="rHeight" type="number" min="0.2" max="50" step="0.1" value="3"></label>
       <label id="rFrameWrap" hidden>{{u_frame}} <input id="rFrame" type="number" min="0" max="20" step="0.5" value="0"></label>
-      <label>{{u_raised}}
+      <label id="rModeWrap">{{u_raised}}
         <select id="rMode"><option value="dark" selected>{{u_dark}}</option><option value="light">{{u_light}}</option></select>
       </label>
+      <label id="rThreshWrap" hidden>{{u_threshold}} <input id="rThreshold" type="range" min="1" max="254" step="1" value="128" style="width:9rem;padding:0;margin:.65rem 0"></label>
+      <label id="rAutoWrap" hidden style="flex-direction:row;align-items:center;gap:.35rem;padding-bottom:.6rem;color:var(--ink)"><input id="rAuto" type="checkbox" checked style="width:auto">{{u_auto}}</label>
+      <label id="rInvertWrap" hidden style="flex-direction:row;align-items:center;gap:.35rem;padding-bottom:.6rem;color:var(--ink)"><input id="rInvert" type="checkbox" style="width:auto">{{u_invert}}</label>
+      <label id="rPlateWrap" hidden style="flex-direction:row;align-items:center;gap:.35rem;padding-bottom:.6rem;color:var(--ink)"><input id="rPlate" type="checkbox" style="width:auto">{{u_plate}}</label>
+      <label id="rPlateTWrap" hidden>{{u_plateT}} <input id="rPlateT" type="number" min="0.2" max="20" step="0.1" value="1"></label>
+      <label id="rMarginWrap" hidden>{{u_margin}} <input id="rMargin" type="number" min="0" max="50" step="0.5" value="3"></label>
       <label>{{u_detail}}
         <select id="rDetail"><option value="150">{{u_detailLow}}</option><option value="300" selected>{{u_detailNormal}}</option><option value="500">{{u_detailHigh}}</option></select>
       </label>
       <span id="rRadius" hidden style="font-size:.85rem;color:var(--muted);align-self:center"></span>
+      <span id="rNote" hidden style="font-size:.85rem;color:var(--muted);align-self:center;flex-basis:100%"></span>
     </div>
     <div id="controls" class="controls" hidden>
       <label id="qualityWrap" hidden>{{u_quality}}

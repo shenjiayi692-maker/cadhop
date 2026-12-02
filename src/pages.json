@@ -527,10 +527,10 @@
   {
     "slug": "png-to-stl",
     "kw": "png to stl",
-    "title": "PNG to STL Converter — Free & Unlimited, No Upload",
-    "h1": "Convert PNG to STL",
-    "description": "Convert a PNG logo or icon to a 3D-printable STL; transparent areas become the flat base. Set size in mm, preview in 3D. Free, in your browser, no upload.",
-    "lead": "Have a logo or icon as a PNG? Drop it here to get a raised version you can print as a sign, stamp, keychain or badge. Transparent parts of the PNG stay flat at the base height.",
+    "title": "PNG to STL — Logo or Silhouette to Solid 3D Shape, Free",
+    "h1": "Convert PNG to STL: Logo to 3D Shape",
+    "description": "Turn a PNG logo, icon or silhouette into a solid STL with straight walls: set width and height in mm, holes stay open. Free, in your browser, no upload.",
+    "lead": "Drop a logo, icon or silhouette and get a solid 3D shape for a keychain, sign, wall art or cookie cutter. The outline is cut from the PNG's transparent background (or from dark against light), extruded straight up to the height you set and sized in millimetres. Letters keep their holes.",
     "kind": "convert",
     "accept": [
       "png",
@@ -546,27 +546,39 @@
       "obj",
       "glb"
     ],
+    "defaults": {
+      "rStyle": "extrude",
+      "rWidth": 80
+    },
     "steps": [
-      "Drop your .png file into the box.",
-      "Set the width in millimetres and how high the logo should stand above the base.",
-      "Check the 3D preview, then click Download STL."
+      "Drop a PNG with a transparent background, or a dark logo on a white background.",
+      "Set the width and height in millimetres. If the wrong part turns solid, tick Invert or move the Threshold slider; tick Base plate to join separate pieces into one.",
+      "Check the 3D preview, then click Download STL. It prints flat side down without supports."
     ],
     "faq": [
       [
-        "What happens to a transparent background?",
-        "Transparent pixels are treated as background and stay at the base height, so a logo on a transparent PNG comes out as a raised logo on a flat plate."
+        "Which PNG works best?",
+        "A logo or silhouette in one solid colour on a transparent background, at least 500 pixels wide. A black-on-white image works too. Lines must be wide enough to print: about 0.8 mm at the width you choose for a 0.4 mm nozzle, so a thin outline that prints well at 150 mm can vanish at 40 mm. The tool warns when parts are thinner than that."
       ],
       [
-        "My logo comes out sunken instead of raised",
-        "Switch \"Raised part\" between Dark areas and Light areas. A dark logo on white needs Dark areas; a white logo on black needs Light areas."
+        "How is the outline found?",
+        "If the PNG has transparent pixels, everything opaque becomes the shape. Otherwise the picture is split into dark and light at an automatic threshold (Otsu's method) and the dark part becomes the shape. Move the Threshold slider to change the cut, untick Auto to cut a transparent PNG by brightness too, or tick Invert to use the other part."
       ],
       [
-        "How do I get crisp edges?",
-        "Use a PNG at least 500 pixels wide with plain colors, and choose High detail. Anti-aliased edges become a short slope, which prints fine at normal layer heights."
+        "What happens to holes in letters and to separate pieces?",
+        "Holes, like the inside of an O or an A, stay open all the way through. Separate pieces, like the dot of an i or individual letters, come out as separate solids in the same file. Tick Base plate to put a 1 mm plate under everything, with a margin you set, so they print as one piece."
       ],
       [
-        "Can I print the logo in a second color?",
-        "Yes: in your slicer, add a filament change at the layer where the base ends (the base thickness you set)."
+        "Which sizes suit a keychain, a sign or a cookie cutter?",
+        "Keychain: 40–50 mm wide, 3–4 mm high, with Base plate on and a ring or hole drawn in the picture (holes stay open). Sign or wall art: 150 mm or more, 3–5 mm high. Cookie cutter: draw the outline as a line about 1.5 mm thick at your width, not a filled shape, and extrude it 12–15 mm high; a filled logo gives a solid stamp instead."
+      ],
+      [
+        "Can I print it in two colours?",
+        "Only with Base plate on: add a filament change in your slicer at the first layer above the plate thickness, so the plate is one colour and the shape another. Without a plate the shape has one height, so a filament change only changes the colour of the upper part of every piece."
+      ],
+      [
+        "Can I get a raised relief instead, and is my image uploaded?",
+        "Choose Relief under Style to turn brightness into height, as on the image to STL page. Your image is never uploaded: it is read and turned into a 3D model by code running in your browser."
       ]
     ]
   },

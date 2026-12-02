@@ -10,6 +10,13 @@ export const UI = {
     detail: 'Detail', detailLow: 'Low (fast)', detailNormal: 'Normal', detailHigh: 'High (big file)',
     shape: 'Shape', shapeFlat: 'Flat', shapeCurved: 'Curved', shapeCylinder: 'Cylinder (360°)', angle: 'Curve (°)', frame: 'Frame (mm)',
     radiusNote: 'Inner radius {r} mm', diameterNote: 'Inner diameter {d} mm',
+    style: 'Style', styleRelief: 'Relief (height from brightness)', styleExtrude: 'Outline extrude (solid shape)',
+    height: 'Height (mm)', threshold: 'Threshold', auto: 'Auto', invert: 'Invert (use the other part)',
+    plate: 'Base plate', plateT: 'Plate (mm)', margin: 'Plate margin (mm)',
+    noteAlpha: 'Shape cut along the transparent background (untick Auto to cut by brightness instead)',
+    noteThreshold: 'Cut at brightness {t} of 255', noteThresholdAuto: 'Cut at brightness {t} of 255 (auto)',
+    noteParts: '{n} separate parts', noteOnePart: 'one piece', notePlateTip: 'tick Base plate to join them',
+    noteThin: 'some lines are thinner than 0.8 mm at this width: make it wider or use a bolder picture',
     quality: 'Mesh quality', coarse: 'Coarse (small file)', normal: 'Normal', fine: 'Fine (smooth curves)',
     scale: 'Scale', scaleAuto: 'Automatic', scaleKeep: 'Keep size', inToMm: 'inches → mm (×25.4)', mToMm: 'metres → mm (×1000)', cmToMm: 'cm → mm (×10)', mmToIn: 'mm → inches',
     format: 'Format', download: 'Download', downloadFmt: 'Download {fmt}', openAnother: 'Open another file',
@@ -28,6 +35,7 @@ export const UI = {
     writing: 'Writing {fmt}…', done: 'Done — {file} is in your downloads.', exportFailed: 'Export failed: {msg}',
     tooMany: 'more than 300,000 triangles — simplify the mesh first', engineFailed: 'CAD engine failed to load',
     noSolids: 'no solids or surfaces found', tooSmall: 'image too small',
+    noShape: 'no shape found in the picture. Move the threshold or tick Invert',
   },
   de: {
     locale: 'de-DE',
@@ -37,6 +45,13 @@ export const UI = {
     detail: 'Detail', detailLow: 'Niedrig (schnell)', detailNormal: 'Normal', detailHigh: 'Hoch (große Datei)',
     shape: 'Form', shapeFlat: 'Flach', shapeCurved: 'Gebogen', shapeCylinder: 'Zylinder (360°)', angle: 'Biegung (°)', frame: 'Rahmen (mm)',
     radiusNote: 'Innenradius {r} mm', diameterNote: 'Innendurchmesser {d} mm',
+    style: 'Art', styleRelief: 'Relief (Höhe aus Helligkeit)', styleExtrude: 'Umriss extrudieren (volle Form)',
+    height: 'Höhe (mm)', threshold: 'Schwelle', auto: 'Automatisch', invert: 'Umkehren (anderen Teil nehmen)',
+    plate: 'Grundplatte', plateT: 'Platte (mm)', margin: 'Plattenrand (mm)',
+    noteAlpha: 'Form entlang des transparenten Hintergrunds ausgeschnitten (für Schnitt nach Helligkeit „Automatisch“ abwählen)',
+    noteThreshold: 'Schnitt bei Helligkeit {t} von 255', noteThresholdAuto: 'Schnitt bei Helligkeit {t} von 255 (automatisch)',
+    noteParts: '{n} getrennte Teile', noteOnePart: 'ein Stück', notePlateTip: 'mit „Grundplatte“ werden sie verbunden',
+    noteThin: 'manche Linien sind bei dieser Breite dünner als 0,8 mm: breiter machen oder ein kräftigeres Bild nehmen',
     quality: 'Netzqualität', coarse: 'Grob (kleine Datei)', normal: 'Normal', fine: 'Fein (glatte Rundungen)',
     scale: 'Skalierung', scaleAuto: 'Automatisch', scaleKeep: 'Größe beibehalten', inToMm: 'Zoll → mm (×25,4)', mToMm: 'Meter → mm (×1000)', cmToMm: 'cm → mm (×10)', mmToIn: 'mm → Zoll',
     format: 'Format', download: 'Herunterladen', downloadFmt: '{fmt} herunterladen', openAnother: 'Andere Datei öffnen',
@@ -55,10 +70,11 @@ export const UI = {
     writing: '{fmt} wird geschrieben…', done: 'Fertig – {file} liegt in Ihren Downloads.', exportFailed: 'Export fehlgeschlagen: {msg}',
     tooMany: 'mehr als 300.000 Dreiecke – bitte das Netz zuerst vereinfachen', engineFailed: 'CAD-Engine konnte nicht geladen werden',
     noSolids: 'keine Volumenkörper oder Flächen gefunden', tooSmall: 'Bild zu klein',
+    noShape: 'keine Form im Bild gefunden. Schwelle verschieben oder „Umkehren“ ankreuzen',
   },
 };
 
 // fill "{name}" placeholders
 export const fmt = (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 // error messages raised in English inside the tools, shown in the page language
-export const ERR = { tooMany: /more than 300,000 triangles/, engineFailed: /CAD engine failed to load/, noSolids: /no solids or surfaces found/, tooSmall: /image too small/ };
+export const ERR = { tooMany: /more than 300,000 triangles/, engineFailed: /CAD engine failed to load/, noSolids: /no solids or surfaces found/, tooSmall: /image too small/, noShape: /no shape found/ };
