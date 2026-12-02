@@ -139,6 +139,11 @@ async function check(browser, label, viewport) {
     if (BASE === 'https://cadhop.com') {
       const w = await fetch('https://www.cadhop.com/step-to-stl/?utm_source=check', { redirect: 'manual' });
       (w.status === 301 && w.headers.get('location') === 'https://cadhop.com/step-to-stl/?utm_source=check') ? ok('www redirects to cadhop.com', '301, path and utm kept') : bad('www redirects to cadhop.com', w.status + ' ' + w.headers.get('location'));
+      // http must redirect to https, otherwise Google indexes http:// copies (seen in GSC 2026-12-02; fixed with Cloudflare "Always Use HTTPS")
+      for (const u of ['http://cadhop.com/', 'http://cadhop.com/stl-viewer/']) {
+        const h = await fetch(u, { redirect: 'manual' }); const loc = h.headers.get('location') || '';
+        ([301, 308].includes(h.status) && loc === u.replace('http://', 'https://')) ? ok('http redirects to https: ' + u, h.status + ' → ' + loc) : bad('http redirects to https: ' + u, h.status + ' ' + loc);
+      }
       const html = await (await head('/')).text(); const app = (html.match(/src="(\/app\.js\?v=[a-f0-9]+)"/) || [])[1];
       const cc = app && (await head(app)).headers.get('cache-control');
       (app && /max-age=0/.test(cc || '')) ? ok('scripts are versioned and revalidated', app) : bad('scripts are versioned and revalidated', `${app} ${cc}`);

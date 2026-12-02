@@ -280,7 +280,7 @@
     "title": "OBJ to STL Converter — Free & Unlimited, No Upload",
     "h1": "Convert OBJ to STL",
     "description": "Convert Wavefront .obj models to STL for 3D printing. Free, in your browser, no upload or sign-up. No daily limits.",
-    "lead": "Drop an .obj model. All of its parts are merged into one STL ready for your slicer.",
+    "lead": "Drop an .obj model (from Blender, SketchUp, ZBrush or a 3D scanner app). All of its objects are merged into one STL for your slicer, and the size in millimetres is shown before you download, so you can catch unit problems early.",
     "kind": "convert",
     "accept": [
       "obj"
@@ -293,18 +293,34 @@
       "step"
     ],
     "steps": [
-      "Drop your .obj file into the box.",
-      "Check the preview and size.",
-      "Click Download STL."
+      "Drop your .obj file into the box (the .mtl file is not needed).",
+      "Check the preview and the size under it. If a part designed in centimetres or inches shows up 10× or 25× too small, pick the matching option under Scale.",
+      "Click Download STL and open it in your slicer."
     ],
     "faq": [
       [
-        "Are textures kept?",
-        "No, STL only stores geometry. Choose GLB to keep the model for viewing on the web."
+        "Do I even need to convert? My slicer opens OBJ.",
+        "Maybe not: Bambu Studio, OrcaSlicer, PrusaSlicer and Cura can import .obj directly. Convert when a printing service, an older slicer or a CAD program asks for STL, or when you want one clean file without the .mtl."
+      ],
+      [
+        "Are textures and colours kept?",
+        "No. STL stores only the shape. If you need the colours, export GLB or keep the OBJ with its .mtl."
       ],
       [
         "My OBJ has an .mtl file — do I need it?",
-        "Not for STL. The .mtl only holds colors and textures."
+        "Not for STL. The .mtl only holds colours and texture names, and the STL has no place for them."
+      ],
+      [
+        "Why is my model lying on its back in the slicer?",
+        "OBJ files from Blender and most 3D programs use Y as the up direction, while slicers treat Z as up. The converter keeps the original coordinates, so the model can arrive rotated by 90°. Use the slicer's \"lay on face\" or rotate it once, or export from Blender with \"Up: Z\"."
+      ],
+      [
+        "My print is far too small or too big. Why?",
+        "OBJ has no units. Slicers read the numbers as millimetres. A model built in metres (common in Blender) is 1000× too small, one in centimetres 10×. The size line under the preview shows what the slicer will see — pick the right Scale option before downloading."
+      ],
+      [
+        "Will a model with many separate objects print?",
+        "Yes, they are all written into one STL at their original positions. Slicers treat touching or overlapping objects as one solid. Holes or missing faces in the OBJ stay in the STL — repair them in your slicer or in Blender if it complains."
       ]
     ]
   },
@@ -315,7 +331,7 @@
     "title": "GLB to STL Converter — Free & Unlimited, No Upload (glTF to STL)",
     "h1": "Convert GLB / glTF to STL",
     "description": "Convert .glb and .gltf models to STL for 3D printing. Free, runs in your browser, files never uploaded. No daily limits.",
-    "lead": "Drop a .glb model (from Sketchfab, Blender, an AI 3D generator or a game asset) and download a single STL for printing.",
+    "lead": "Drop a .glb model (from Sketchfab, Blender, an AI 3D generator or a game asset) and download a single STL for printing. glTF uses metres, so the converter scales it to millimetres for the slicer and shows the final size first.",
     "kind": "convert",
     "accept": [
       "glb",
@@ -330,7 +346,7 @@
     ],
     "steps": [
       "Drop your .glb file into the box.",
-      "Check the estimated STL size. A cube measuring 0.1 m on each side should show 100 × 100 × 100 mm with Automatic scale. Use Scale to override it if needed.",
+      "Check the size under the preview. With Automatic scale a cube of 0.1 m shows as 100 × 100 × 100 mm. Use Scale if the model was made at a different size.",
       "Click Download STL."
     ],
     "faq": [
@@ -340,7 +356,19 @@
       ],
       [
         "Does it work with .gltf + .bin?",
-        "Use a single .glb file. Separate .gltf with external .bin files is not supported yet."
+        "Use a single .glb file or a .gltf with everything embedded. A .gltf that points to separate .bin or texture files is not supported yet — export it from Blender as one .glb first."
+      ],
+      [
+        "What happens to the colours and textures?",
+        "They are dropped: STL stores only the shape. To keep them for viewing, convert GLB to OBJ instead (textures are saved next to the OBJ)."
+      ],
+      [
+        "Why is the model lying on its back in the slicer?",
+        "glTF uses Y as the up direction; slicers use Z. The converter keeps the original coordinates, so rotate the model once in the slicer (or use \"lay on face\")."
+      ],
+      [
+        "My AI-generated model will not slice. What can I do?",
+        "Models from AI 3D generators and game assets are often made for screens, not printers: thin shells, holes, or millions of triangles. The STL keeps the mesh exactly as it is. If the slicer reports errors, use its repair function (Bambu Studio, PrusaSlicer) or Blender's 3D Print Toolbox, and check the triangle count shown under the preview."
       ]
     ]
   },
@@ -430,6 +458,10 @@
       [
         "Is OBJ smaller than STL?",
         "Usually yes. OBJ shares corner points between triangles, while STL repeats them for every triangle, so the OBJ is often about half the size."
+      ],
+      [
+        "Why is the model lying on its back in Blender or my game engine?",
+        "STL files from CAD and slicers use Z as the up direction; Blender's OBJ import and most game engines assume Y is up. The converter keeps the coordinates, so set \"Up axis: Z\" in Blender's OBJ import dialog, or rotate the model by 90° once."
       ]
     ]
   },
@@ -581,7 +613,7 @@
     "title": "STL to 3MF Converter — Free & Unlimited, No Upload",
     "h1": "Convert STL to 3MF",
     "description": "Convert STL files to 3MF for Bambu Studio, PrusaSlicer and Windows 3D Builder. Smaller files, units included. Free, in your browser. No daily limits.",
-    "lead": "Drop an STL and get a 3MF with millimetre units set, typically much smaller than the STL.",
+    "lead": "Drop an STL (or OBJ, GLB, STEP) and get a 3MF with millimetre units set inside the file, typically much smaller than the STL. Files with several parts, such as STEP assemblies, keep each part as its own object.",
     "kind": "convert",
     "accept": [
       "stl",
@@ -596,18 +628,30 @@
       "3mf"
     ],
     "steps": [
-      "Drop your .stl file into the box.",
-      "Check the preview and size.",
-      "Click Download 3MF."
+      "Drop your file into the box.",
+      "Check the preview and the size under it.",
+      "Click Download 3MF and open it in Bambu Studio, PrusaSlicer, OrcaSlicer or Windows 3D Builder."
     ],
     "faq": [
       [
         "Why use 3MF instead of STL?",
-        "3MF stores units, keeps files compressed and is the native format of modern slicers."
+        "3MF stores the unit, so the size cannot be misread; it is compressed, so files are smaller; and it can hold several named parts. It is the native format of Bambu Studio and PrusaSlicer."
       ],
       [
         "Are print settings added?",
-        "No, the 3MF holds only the model. Your slicer adds its own settings."
+        "No, the 3MF holds only the model. Your slicer adds its own settings, colours and supports."
+      ],
+      [
+        "Will the parts of an assembly stay separate?",
+        "Yes. Each mesh or STEP part becomes its own object in the 3MF, at its original position, so you can give each part a different filament in a multi-colour slicer. A single STL is always one object."
+      ],
+      [
+        "How much smaller will the file be?",
+        "Usually several times smaller than a binary STL, because 3MF shares corner points between triangles and is zip-compressed. Very simple models gain less."
+      ],
+      [
+        "Is the STL size taken as millimetres?",
+        "Yes. STL has no units; like every slicer, the converter reads the numbers as millimetres and writes unit=\"millimeter\" into the 3MF. If your STL was exported in inches, pick inches → mm under Scale first."
       ]
     ]
   },
