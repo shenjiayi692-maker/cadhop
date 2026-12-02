@@ -181,11 +181,12 @@
   {
     "slug": "step-file-viewer",
     "kw": "step file viewer",
-    "title": "STEP & STP File Viewer Online — Open .stp, .step, IGES Free, No Upload",
+    "title": "STEP File Viewer Online — See Parts, Hide & Measure, No Upload",
     "h1": "Free online STEP / STP file viewer",
-    "description": "Open .stp and .step files (and IGES) in your browser without CAD software. Rotate, zoom and check the size of the part. No sign-up, files are never uploaded.",
-    "lead": "No CAD program on this computer? Drop a STEP or STP file to see it in 3D, check its overall size, and list its parts. Nothing is uploaded.",
+    "description": "Open .step and .stp files in your browser. See every part of an assembly with its size, hide or isolate parts, and download only the parts you need. No upload.",
+    "lead": "Drop a STEP or STP file to see it in 3D and get a list of its parts. Check the size of each part, hide or isolate parts to look inside an assembly, and download just the parts you need as STL, 3MF, OBJ or GLB. Nothing is uploaded.",
     "kind": "view",
+    "addon": "parts",
     "accept": [
       "step",
       "stp",
@@ -201,9 +202,9 @@
       "glb"
     ],
     "steps": [
-      "Drop your .step or .stp file into the box.",
-      "Drag to rotate, scroll to zoom, right-drag to pan.",
-      "Read the size under the preview, or download the model as STL or GLB."
+      "Drop your .step or .stp file into the box. Drag to rotate, scroll to zoom, right-drag to pan.",
+      "Use the parts list below the preview: click a part's name to highlight it, untick parts to hide them, or use Isolate to see one part alone.",
+      "Read each part's size in millimetres, then download the visible parts as STL, 3MF, OBJ or GLB if you need a mesh."
     ],
     "faq": [
       [
@@ -212,19 +213,27 @@
       ],
       [
         "How do I open a STP file without CAD software?",
-        "Drop the .stp file into the box above. It opens in your browser in a few seconds; you can rotate it, read its size, and download it as STL or GLB if you need a mesh."
+        "Drop the .stp file into the box above. It opens in your browser in a few seconds; you can rotate it, look through its parts and read their sizes. Nothing to install, and the file is never sent anywhere."
       ],
       [
-        "Do I need to install anything?",
-        "No. The viewer runs in Chrome, Edge, Firefox and Safari on desktop."
+        "Can I see the parts of an assembly?",
+        "Yes. Every body in the file is listed with its name from the CAD program, its colour, its size (width × depth × height) and its triangle count. Parts without a name are listed as Part 1, Part 2 and so on. With more than 15 parts a search box appears."
+      ],
+      [
+        "How do I hide parts or see one part alone?",
+        "Untick a part to hide it, or use Hide all and then tick the parts you want. Click a name to highlight that part (the others turn see-through); click it again to clear. Isolate shows only the highlighted part, or only the parts that match your search."
+      ],
+      [
+        "Can I download only some parts?",
+        "Yes. Hidden parts are left out of the download, and the panel says how many parts will be exported. The size line under the preview then shows the size of the visible parts."
+      ],
+      [
+        "Can I measure the part?",
+        "Each part's bounding-box size is shown in millimetres, and the overall size of the whole model is shown above the list. Point-to-point measuring is not available yet."
       ],
       [
         "Is it safe for confidential parts?",
         "Yes. The file is read on your own computer; it is never sent anywhere."
-      ],
-      [
-        "Can I measure the part?",
-        "The overall size (bounding box) is shown in millimetres. Point-to-point measuring is planned."
       ],
       [
         "Is a .stp file the same as a .step file?",
