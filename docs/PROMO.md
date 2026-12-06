@@ -177,3 +177,33 @@
 | 12-02 | Fazier | https://fazier.com/launch | 免费档要求：① Jiayi 在别人产品下留 3 条有内容的评论；② 网站放 Fazier 徽章（Jiayi 已同意放）；③ 网站 DR > 0 | 暂缓：CadHop 目前 DR 基本为 0，等 AlternativeTo/SourceForge 收录生效、DR 起来后再做；徽章暂不放 |
 | 12-02 | 论坛账号 | https://forum.prusa3d.com/ | Prusa 账号已注册登录（用户名 shen），同一账号可用于 Printables | 可以开始答题 |
 | 12-02 | 论坛账号 | https://forum.bambulab.com/ | 从 Jiayi 当前网络打开显示「Access from your region is currently unavailable」（按地区封锁） | 暂不能注册；换网络后再试。巡检读新帖走云端接口，不受影响 |
+
+---
+
+## 六、竞品外链拆解（2026-12-06）
+
+方法：按哥飞 2025-01 拆 Mapify 外链的做法，挑 6 个在核心词上排名靠前、体量和 CadHop 接近的工具站，用 Ahrefs 免费外链查询加逐页核实。原始报告存放在 Claude 的工作目录（research/backlinks-A/B/C.md），结论整理如下。
+
+| 竞品 | DR | 引用域名 | 外链主要来自 | 能学的 |
+|---|---|---|---|---|
+| imagetostl.com | 未取到（Ahrefs 出现人机验证） | — | 「在线转换器推荐」文章（Tom's Hardware OBJ→STL 教程，dofollow）、小型 3D 打印博客、33d.ch 工具评测 | 联系盘点文章作者 |
+| stl2stp.com | — | 很少 | 2020 年自己发的 GrabCAD 教程（nofollow）和 Thingiverse「假模型」推广 | 基本不学；GrabCAD 要写真教程才行 |
+| 3dvieweronline.com | 55 | 2.1K | 大部分是工业品厂商在产品页嵌入它的 3D 查看器；编辑类来自 All3DP、SelfCAD、FacFox、ilovefreesoftware 等榜单 | 联系榜单作者；「嵌入/分享」功能是产品决策，暂不做 |
+| 3mftostl.online | 0 | 780（全是垃圾群发站） | 正规渠道只有 Product Hunt（0 票）和 dev.to（nofollow）；还去无关论坛发软文，被版主标为 spam | 反面教材 |
+| meshinspector.com | 14 | 1.1K | STL 修复和工具对比文章、trellis2.app 的「最佳免费 OBJ 查看器」列表、3dprinterworld 评测 | 联系 trellis2、3dprinterworld |
+| 3daistudio.com | 58 | 5.1K | AI 工具目录和联盟链接，和转换器页面基本无关 | 学不来；靠整站权重 |
+
+**共同结论**
+1. 转换器和查看器页面几乎都没有专门的外链。小站能拿到的高质量外链，主要来自「最佳免费 STL/STEP 查看器/转换器」盘点文章，所以**联系盘点文章作者**是第一优先。All3DP 的文章还会被泰国、俄罗斯的站改写转载，进一篇等于多拿几个。
+2. Prusa 论坛的 STL→STEP 帖子（2026-07 还有人回复）里，已经有好几个转换站在推荐自己。可以做，但必须表明是自己做的工具，并讲清局限。有一个站新号自荐，被人质疑是钓鱼站。
+3. 我们已经做的 AlternativeTo、SourceForge/Slashdot，正是竞品拿到外链的地方，方向对。
+4. 不要学：在无关论坛发软文；多个账号发重复教程；把推广内容伪装成模型发到 Thingiverse。
+5. 大学图书馆的 3D 打印指南（libguides）都没收录这些竞品，是空白机会。
+
+**联系清单**：已整理成 docs/OUTREACH.md（按优先级排好、附邮件草稿和进度表）。Claude 起草，Jiayi 确认后发出。
+- 英文盘点文章：Tom's Hardware（OBJ→STL 教程）、All3DP（STL 查看器、STEP 查看器、3MF 转 STL 三篇）、SelfCAD 博客、FacFox 知识库、ilovefreesoftware、3dinsider、top3dshop、trellis2.app、3dprinterworld.com
+- 德语等其他语言：33d.ch（瑞士工具评测）、3Druck.com（德语 3D 打印媒体）、teil3.ch、3d.edu.pl（波兰语）、MBx-IF 的 STEP 查看器清单
+- 大学图书馆 3D 打印指南：先找 5 家
+- 以后再做：GrabCAD 写一篇真正讲 CAD 流程的教程；dev.to 写技术文章（nofollow，只为曝光）；Printables 和 Thingiverse 上传真正能打印的模型并注明生成工具；Product Hunt 等有一定使用量后再发
+
+**12-06 已核对：Prusa 论坛 STL→STEP 旧帖不回。** 提问是 2025-01 的，最后回复在 2026-07。楼主要的是能在 Fusion 里继续编辑的模型，CadHop 只能生成由三角面拼成的 STEP（faceted），满足不了。帖子里已经有 cncdrop、converterflow 两个转换站在自荐，我们再加进去就是第三个推销的。论坛还是只回最近 1～2 周的新提问。
