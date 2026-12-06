@@ -1,6 +1,6 @@
 # CadHop 外联发信清单（2026-12-06）
 
-来源：竞品外链拆解（PROMO.md 第六部分）之后，由 Claude 找到联系方式并起草。**12-06：15 封已存进 Gmail 草稿箱（shenjiayi692@gmail.com），停在点 Send 之前那一步，一封都没发。** Trellis2 是联系表单，没法存成草稿。
+来源：竞品外链拆解（PROMO.md 第六部分）之后，由 Claude 找到联系方式并起草。**12-06：15 封从 Jiayi 的 Gmail（shenjiayi692@gmail.com）全部发出。** 回信会回到这个 Gmail，定时巡检已改为也盯这些域名的回信和退信。 Trellis2 是联系表单，没法存成草稿。
 
 ## 怎么发
 - 每封都是针对对方页面写的，引用了页面上的具体内容。直接复制就能发，想改措辞随意。
@@ -13,25 +13,25 @@
 
 | 批次 | 对象 | 发到 | 链接到 | 发信前要做的 | 状态 | 发出日期 | 结果 |
 |---|---|---|---|---|---|---|---|
-| 第 1 周 | All3DP（3 篇盘点合成 1 封） | editors@all3dp.com | /step-file-viewer/ | — | Gmail 草稿 | | |
-| 第 1 周 | 牛津 Bodleian 图书馆 3D 指南 | spiro.vranjes@bodleian.ox.ac.uk | /stl-viewer/ | 12-06 已核对，指南页上仍是这个邮箱 | Gmail 草稿 | | |
-| 第 1 周 | 维多利亚大学图书馆 3D 指南 | dscommons@uvic.ca | /step-to-stl/ | — | Gmail 草稿 | | |
-| 第 1 周 | Ontario Tech 图书馆 3D 指南 | library.3dprinting@ontariotechu.ca | /step-to-stl/ | 12-06 已核对：指南首页写的是 ontariotechu.ca | Gmail 草稿 | | |
-| 第 1 周 | 3Druck.com（德语新闻线索） | redaktion@3druck.com | /de/step-to-stl/ | — | Gmail 草稿 | | |
-| 第 1 周 | 33d.ch（请他们评测） | info@33d.ch | /image-to-stl/ | — | Gmail 草稿 | | |
-| 第 2 周 | 多伦多大学图书馆 3D 指南 | carey.toane@utoronto.ca | /step-to-stl/ | 12-06 已查到（open-shelf.ca 作者简介） | Gmail 草稿 | | |
+| 第 1 周 | All3DP（3 篇盘点合成 1 封） | editors@all3dp.com | /step-file-viewer/ | — | 已发 | 12-06 | 收到自动回复（已收到，转相关团队） |
+| 第 1 周 | 牛津 Bodleian 图书馆 3D 指南 | spiro.vranjes@bodleian.ox.ac.uk | /stl-viewer/ | 12-06 已核对，指南页上仍是这个邮箱 | 已发 | 12-06 | |
+| 第 1 周 | 维多利亚大学图书馆 3D 指南 | dscommons@uvic.ca | /step-to-stl/ | — | 已发 | 12-06 | |
+| 第 1 周 | Ontario Tech 图书馆 3D 指南 | library.3dprinting@ontariotechu.ca | /step-to-stl/ | 12-06 已核对：指南首页写的是 ontariotechu.ca | 已发 | 12-06 | |
+| 第 1 周 | 3Druck.com（德语新闻线索） | redaktion@3druck.com | /de/step-to-stl/ | — | 已发 | 12-06 | |
+| 第 1 周 | 33d.ch（请他们评测） | info@33d.ch | /image-to-stl/ | — | 退信 | 12-06 | 退信：对方邮件服务器配置有问题，没送到。可改用他们网站上的其他联系方式（如 Instagram @33d.ch） |
+| 第 2 周 | 多伦多大学图书馆 3D 指南 | carey.toane@utoronto.ca | /step-to-stl/ | 12-06 已查到（open-shelf.ca 作者简介） | 已发 | 12-06 | |
 | 第 2 周 | Trellis2「Best Free OBJ Viewers」 | 联系表单 https://trellis2.app/contact | /obj-to-stl/ | 不是邮件，需要你自己把草稿贴进表单 | 未存（表单） | | |
-| 第 2 周 | 3D Printer World（请他们评测） | support@3dprinterworld.com | /step-to-stl/ | — | Gmail 草稿 | | |
-| 第 2 周 | Tom's Hardware（OBJ→STL 教程） | editors@tomshardware.com | /obj-to-stl/ | 文章较旧，期望低 | Gmail 草稿 | | |
-| 第 2 周 | MBx-IF STEP 查看器清单 | psev@prostep.com | /step-file-viewer/ | 期望低 | Gmail 草稿 | | |
-| 第 3 周 | 3D Insider | contact@3dinsider.com | /stl-viewer/ | 2021 年旧文，期望低 | Gmail 草稿 | | |
-| 第 3 周 | Teil3（苏黎世打印店） | info@teil3.ch | /de/step-to-stl/ | 期望低 | Gmail 草稿 | | |
-| 第 3 周 | A.T. Still University 图书馆 | dsummers@atsu.edu | /step-to-stl/ | 期望低 | Gmail 草稿 | | |
-| 第 3 周 | ilovefreesoftware | ishan@ilovefreesoftware.com | /step-file-viewer/ | 12-06 已查到（联系页写明可提交软件） | Gmail 草稿 | | |
+| 第 2 周 | 3D Printer World（请他们评测） | support@3dprinterworld.com | /step-to-stl/ | — | 已发 | 12-06 | |
+| 第 2 周 | Tom's Hardware（OBJ→STL 教程） | editors@tomshardware.com | /obj-to-stl/ | 文章较旧，期望低 | 已发 | 12-06 | |
+| 第 2 周 | MBx-IF STEP 查看器清单 | psev@prostep.com | /step-file-viewer/ | 期望低 | 已发 | 12-06 | |
+| 第 3 周 | 3D Insider | contact@3dinsider.com | /stl-viewer/ | 2021 年旧文，期望低 | 已发 | 12-06 | |
+| 第 3 周 | Teil3（苏黎世打印店） | info@teil3.ch | /de/step-to-stl/ | 期望低 | 已发 | 12-06 | |
+| 第 3 周 | A.T. Still University 图书馆 | dsummers@atsu.edu | /step-to-stl/ | 期望低 | 已发 | 12-06 | |
+| 第 3 周 | ilovefreesoftware | ishan@ilovefreesoftware.com | /step-file-viewer/ | 12-06 已查到（联系页写明可提交软件） | 已发 | 12-06 | |
 | 待定 | 3d.edu.pl（波兰语） | 没找到 | /step-file-viewer/ | 12-06 重试：网站打不开（robots.txt 读不到，Chrome 里也打不开） | 未存 | | |
 | 不发 | SelfCAD | support@selfcad.com | — | 对方是同类产品的引流文，基本不会收 | 不发 | | |
 | 不发 | Top 3D Shop | sales@top3dshop.com | — | 零售商博客，2020 年后没更新 | 不发 | | |
-| 第 3 周 | FacFox | info@facfox.com | /stl-viewer/ | 12-06 重试已打开：页面 2026-08-24 更新，列了 7 个在线工具；期望低 | Gmail 草稿 | | |
+| 第 3 周 | FacFox | info@facfox.com | /stl-viewer/ | 12-06 重试已打开：页面 2026-08-24 更新，列了 7 个在线工具；期望低 | 已发 | 12-06 | |
 
 ---
 
