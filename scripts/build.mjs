@@ -22,6 +22,32 @@ const genVendor = fs.existsSync(genDir) ? fs.readdirSync(genDir).filter((f) => f
 for (const p of pages) for (const k of ['gen', 'addon']) if (p[k] && !genFiles.includes(p[k] + '.js')) throw new Error(`${p.slug}: src/gen/${p[k]}.js missing`);
 const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
 
+// optional page fields: "h2": { "howto": "...", "faq": "..." } replaces the standard headings;
+// "sections": [{ "h2": "...", "html": "..." }] adds info blocks between "How to use it" and the FAQ (html is inserted as is)
+const SECTION_TAGS = new Set(['p', 'ul', 'li', 'strong', 'em', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'a']);
+for (const p of pages) {
+  if (p.h2 !== undefined && (typeof p.h2 !== 'object' || Object.keys(p.h2).some((k) => !['howto', 'faq'].includes(k)))) console.warn(`warning: ${p.slug || '/'}: "h2" takes only "howto" and "faq"`);
+  if (p.sections === undefined) continue;
+  if (!Array.isArray(p.sections)) throw new Error(`${p.slug}: "sections" must be an array`);
+  p.sections.forEach((x, i) => {
+    if (!x || !x.h2 || typeof x.html !== 'string') throw new Error(`${p.slug}: sections[${i}] needs "h2" and "html"`);
+    for (const [, tag, attrs] of x.html.matchAll(/<\s*([a-zA-Z][\w-]*)([^>]*)>/g)) {
+      const t = tag.toLowerCase();
+      if (!SECTION_TAGS.has(t)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] uses <${t}> (allowed: ${[...SECTION_TAGS].join(', ')})`);
+      else if (t === 'a' && !/^\s*$/.test(attrs) && !/\shref="\/(?!\/)[^"]*"/.test(attrs)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] link must be internal (href="/..."): <a${attrs}>`);
+    }
+  });
+}
+
+// "No file? Try a sample": files in public/samples/ (made by scripts/make-samples.mjs), chosen by the page's accept list.
+// File pages only (not generators, not picture pages); home pages offer STEP and STL, other pages the first match.
+const SAMPLE = { step: 'bracket.step', stp: 'bracket.step', iges: 'bracket.step', igs: 'bracket.step', brep: 'bracket.step', stl: 'bracket.stl', '3mf': 'two-parts.3mf', obj: 'bracket.obj', glb: 'bracket.glb', gltf: 'bracket.glb' };
+const samplesOf = (p) => {
+  if (p.gen) return [];
+  const list = [...new Set(p.accept.map((x) => SAMPLE[x]).filter(Boolean))].filter((f) => fs.existsSync(path.join(root, 'public/samples', f)));
+  return list.slice(0, p.slug === '' || p.slug === p.lang ? 2 : 1);
+};
+
 try { fs.rmSync(dist, { recursive: true, force: true }); } catch { /* no delete permission: overwrite in place */ }
 const cp = (from, to) => { fs.mkdirSync(path.dirname(path.join(dist, to)), { recursive: true }); fs.copyFileSync(from, path.join(dist, to)); };
 const t = path.join(nm, 'three');
@@ -33,7 +59,7 @@ for (const f of ['controls/OrbitControls.js', 'loaders/STLLoader.js', 'loaders/O
 cp(path.join(nm, 'three/examples/jsm/libs/fflate.module.js'), 'vendor/fflate.module.js');
 for (const f of ['occt-import-js.js', 'occt-import-js.wasm']) cp(path.join(nm, 'occt-import-js/dist', f), 'vendor/' + f);
 for (const f of ['app.js', 'cad-worker.js', 'exporters.js', 'relief.js', 'i18n.js', 'styles.css']) cp(path.join(src, f), f);
-for (const f of fs.readdirSync(path.join(root, 'public'))) cp(path.join(root, 'public', f), f);
+fs.cpSync(path.join(root, 'public'), dist, { recursive: true }); // includes public/samples/
 for (const f of genFiles) cp(path.join(genDir, f), 'gen/' + f);
 for (const v of genVendor) for (const f of v.files || []) cp(path.join(nm, f.from), 'vendor/' + f.to);
 
@@ -76,6 +102,9 @@ for (const p of pages) {
     gen: esc(p.gen || ''), addon: esc(p.addon || ''), defaults: esc(JSON.stringify(p.defaults || {})), dropHidden: p.gen ? 'hidden' : '',
     uploadHint: esc(p.uploadHint || L.uploadHint),
     steps: p.steps.map((s) => `<li>${esc(s)}</li>`).join(''),
+    h2howto: esc((p.h2 && p.h2.howto) || L.howto), h2faq: esc((p.h2 && p.h2.faq) || L.questions),
+    sections: (p.sections || []).map((x) => `<section class="info-section"><h2>${esc(x.h2)}</h2>${x.html.replace(/<table\b/g, '<div class="table-wrap"><table').replace(/<\/table>/g, '</table></div>')}</section>`).join('\n  '),
+    samples: (() => { const s = samplesOf(p); return s.length ? `<p id="samples" class="samples">${esc(L.sampleLead)} ${s.map((f) => `<button type="button" class="ghost" data-sample="/samples/${f}">${esc(f)}</button>`).join(' ')}</p>` : ''; })(),
     faq: p.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join(''),
     related: pages.filter((x) => x !== p && langOf(x) === lang).map((x) => `<li><a href="${href(x)}">${esc(x.h1)}</a></li>`).join(''),
   };

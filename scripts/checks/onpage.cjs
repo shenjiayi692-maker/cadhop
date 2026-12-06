@@ -1,0 +1,48 @@
+// On-page checks (哥飞 SEO tips #12 and #17):
+// - the option panels (scale, mesh quality, format, download) are not in the static HTML of a converter page,
+//   only in a <template>; after a file is opened they are in the page and work.
+// - "No file? Try a sample" loads a sample file like a dropped one; the download button appears.
+module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl, near }) => {
+  const WORDS = ['Mesh quality', 'Keep size', 'inches', 'Coarse'];
+  const bodyText = (html) => html.slice(html.indexOf('<body')).replace(/<template[\s\S]*?<\/template>/g, '');
+
+  await step('option text not in the static page before a file', async () => {
+    const html = await (await fetch(BASE + '/step-to-stl/')).text();
+    const found = WORDS.filter((w) => bodyText(html).includes(w));
+    if (found.length) throw new Error('static HTML body contains: ' + found.join(', '));
+    if (!/<template id="tplControls">[\s\S]*Mesh quality[\s\S]*<\/template>/.test(html)) throw new Error('option panels not in a <template>');
+    await page.goto(BASE + '/step-to-stl/');
+    if (await page.$('#controls')) throw new Error('#controls in the DOM before a file is opened');
+    ok(L('option text not in the static page before a file'), 'no ' + WORDS.join(' / ') + ' in /step-to-stl/ body; panels only in <template>');
+  });
+
+  const sample = async (slug, file, re, fmt = 'stl') => {
+    await page.goto(BASE + slug);
+    const btn = `#samples button[data-sample="/samples/${file}"]`;
+    if (!(await page.isVisible(btn))) throw new Error('no visible sample button ' + file);
+    await page.click(btn); await loaded();
+    const st = await page.textContent('#status'); if (!/Loaded/.test(st)) throw new Error('status: ' + st);
+    if (!(await shown('download'))) throw new Error('download button not shown');
+    const i = await page.textContent('#info'); if (!re.test(i)) throw new Error('info: ' + i);
+    return { i, s: stl(await download(fmt)) };
+  };
+
+  await step('sample on STEP to STL', async () => {
+    const { s } = await sample('/step-to-stl/', 'bracket.step', /40 × 20 × 30/);
+    if (!near(s.size[0], 40, 0.1) || !near(s.size[1], 20, 0.1) || !near(s.size[2], 30, 0.1) || s.open) throw new Error('STL ' + JSON.stringify(s));
+    const inDom = await page.evaluate((w) => w.filter((x) => document.querySelector('#controls').textContent.includes(x)), WORDS);
+    if (inDom.length !== WORDS.length) throw new Error('option words missing from DOM after load: ' + WORDS.filter((w) => !inDom.includes(w)).join(', '));
+    ok(L('sample on STEP to STL'), `bracket.step → closed STL ${s.size.join(' × ')} mm; option panels now in the DOM`);
+  });
+
+  await step('sample on 3MF to STL', async () => {
+    const { s } = await sample('/3mf-to-stl/', 'two-parts.3mf', /\b2 parts/);
+    if (s.tris < 30 || s.open) throw new Error('STL ' + JSON.stringify(s));
+    ok(L('sample on 3MF to STL'), `two-parts.3mf → 2 parts, STL ${s.tris} triangles, closed`);
+  });
+
+  await step('no sample line on picture and generator pages', async () => {
+    for (const slug of ['/image-to-stl/', '/3d-text-generator/']) { await page.goto(BASE + slug); if (await page.$('#samples')) throw new Error('sample line on ' + slug); }
+    ok(L('no sample line on picture and generator pages'));
+  });
+};

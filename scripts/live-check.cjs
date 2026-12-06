@@ -34,7 +34,7 @@ async function check(browser, label, viewport) {
   page.on('console', (m) => { if (m.type() === 'error' && !/api\/e|ERR_FAILED/.test(m.text())) errs.push(m.text()); });
   const L = (s) => `[${label}] ${s}`;
   const shown = (id) => page.evaluate((i) => { const e = document.getElementById(i); return !!e && getComputedStyle(e).display !== 'none'; }, id);
-  const loaded = () => page.waitForFunction(() => !document.querySelector('#controls').hidden || /err/.test(document.querySelector('#status').className), null, { timeout: 90000 });
+  const loaded = () => page.waitForFunction(() => { const c = document.querySelector('#controls'); return (c && !c.hidden) || /err/.test(document.querySelector('#status').className); }, null, { timeout: 90000 });
   const info = () => page.textContent('#info');
   const download = async (fmt) => { await page.selectOption('#format', fmt); const [d] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.click('#download')]); const p = path.join(out, `${label}-${d.suggestedFilename()}`); await d.saveAs(p); return p; };
   const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -6,7 +6,7 @@ module.exports = async (c) => {
   const { page, BASE, step, ok, L, download, stl, info, near } = c;
   await step('3D QR code generator', async () => {
     await page.goto(BASE + '/3d-qr-code-generator/');
-    await page.waitForFunction(() => !document.querySelector('#controls').hidden && /60 × 60 × 3/.test(document.querySelector('#info').textContent), null, { timeout: 30000 });
+    await page.waitForFunction(() => !(document.querySelector('#controls') || { hidden: true }).hidden && /60 × 60 × 3/.test(document.querySelector('#info').textContent), null, { timeout: 30000 });
     await page.fill('#qrText', 'https://example.com/live-check');
     await page.waitForFunction(() => /Version 3 · 29 × 29/.test(document.querySelector('#qrNote').textContent), null, { timeout: 30000 });
     if (!/\b2 parts\b/.test(await info())) throw new Error('info: ' + (await info()));

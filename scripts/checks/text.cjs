@@ -29,7 +29,7 @@ function threeMf(c, file) {
 
 module.exports = async (c) => {
   const { page, BASE, step, ok, L, download, stl, info, near } = c;
-  const ready = () => page.waitForFunction(() => !document.querySelector('#controls').hidden && /×/.test(document.querySelector('#info').textContent), null, { timeout: 60000 });
+  const ready = () => page.waitForFunction(() => !(document.querySelector('#controls') || { hidden: true }).hidden && /×/.test(document.querySelector('#info').textContent), null, { timeout: 60000 });
   const changed = (before) => page.waitForFunction((b) => document.querySelector('#info').textContent !== b, before, { timeout: 30000 });
 
   await step('3D text generator', async () => {

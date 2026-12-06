@@ -23,8 +23,8 @@ const QUALITY = { coarse: [0.003, 0.8], normal: [0.001, 0.5], fine: [0.0001, 0.1
 
 const VQ = ''; // replaced at build time with ?v=<hash> (cache busting for /gen/ modules)
 const GEN = tool.dataset.gen || '', ADDON = tool.dataset.addon || '';
-// per-page start values for controls, e.g. { "rBase": 0.8 } (pages.json "defaults")
-try { const d = JSON.parse(tool.dataset.defaults || '{}'); for (const k in d) { const el = document.getElementById(k); if (el) el.value = d[k]; } } catch (_) {}
+// per-page start values for controls, e.g. { "rBase": 0.8 } (pages.json "defaults"); applied when the controls are created
+const DEFAULTS = (() => { try { return JSON.parse(tool.dataset.defaults || '{}'); } catch (_) { return {}; } })();
 
 let src = null; // { name, ext, buf }   ext 'gen' = model made by a generator module
 let model = null; // THREE.Object3D in file units
@@ -56,9 +56,30 @@ const drop = $('drop');
 ['dragleave', 'drop'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', (ev) => ev.dataTransfer.files[0] && open(ev.dataTransfer.files[0]));
 $('file').addEventListener('change', (ev) => ev.target.files[0] && open(ev.target.files[0]));
-$('reset').addEventListener('click', () => { $('file').value = ''; $('file').click(); });
+
+// "No file? Try a sample": fetch a small file from /samples/ and open it like a dropped file
+for (const b of document.querySelectorAll('#samples [data-sample]')) b.addEventListener('click', async () => {
+  b.disabled = true;
+  try {
+    const r = await fetch(b.dataset.sample); if (!r.ok) throw new Error('HTTP ' + r.status);
+    await open(new File([await r.blob()], b.dataset.sample.split('/').pop()));
+  } catch (e) { console.error(e); status(F(T.cannotRead, { msg: errText(e) }), 'err'); }
+  b.disabled = false;
+});
+
+// ---------- option panels ----------
+// The relief and export options live in <template id="tplControls"> (src/template.html) so their text is not part of the
+// page body before a file is open. ensureControls() puts them in place once: on the first file, or at startup on generator pages.
+let controlsReady = false;
+function ensureControls() {
+  if (controlsReady) return; controlsReady = true;
+  const t = $('tplControls'); if (t) t.replaceWith(t.content.cloneNode(true));
+  for (const k in DEFAULTS) { const el = document.getElementById(k); if (el) el.value = DEFAULTS[k]; }
+  wireControls();
+}
 
 async function open(file) {
+  ensureControls();
   const ext = file.name.split('.').pop().toLowerCase();
   if (!ALL.includes(ext)) { track('open_fail', 'unsupported:' + ext); return status(F(T.unsupported, { ext }), 'err'); }
   track('open', ext);
@@ -208,11 +229,10 @@ function outline(bm) {
 }
 let reliefTimer = 0;
 // Shape / angle / frame controls (lithophane page): shown only when the page's "defaults" set rShape.
-const SHAPES = (() => { try { return 'rShape' in JSON.parse(tool.dataset.defaults || '{}'); } catch (_) { return false; } })();
+const SHAPES = 'rShape' in DEFAULTS;
 const shapeControls = () => { $('rAngleWrap').hidden = !SHAPES || $('rShape').value !== 'curved'; };
-if (SHAPES) { $('rShapeWrap').hidden = false; $('rFrameWrap').hidden = false; shapeControls(); }
 // Style select (relief / outline extrude, png-to-stl page): shown only when the page's "defaults" set rStyle.
-const STYLE = (() => { try { const d = JSON.parse(tool.dataset.defaults || '{}'); for (const k of ['rAuto', 'rInvert', 'rPlate']) if (k in d) $(k).checked = !!d[k]; return 'rStyle' in d; } catch (_) { return false; } })();
+const STYLE = 'rStyle' in DEFAULTS;
 const styleControls = () => {
   if (!STYLE) return;
   const ex = $('rStyle').value === 'extrude';
@@ -221,26 +241,58 @@ const styleControls = () => {
   $('rPlateTWrap').hidden = $('rMarginWrap').hidden = !ex || !$('rPlate').checked;
   if (!ex) $('rNote').hidden = true;
 };
-if (STYLE) { $('rStyleWrap').hidden = false; styleControls(); }
 const EXTRUDE_IDS = ['rStyle', 'rHeight', 'rThreshold', 'rAuto', 'rInvert', 'rPlate', 'rPlateT', 'rMargin'];
-for (const id of ['rWidth', 'rBase', 'rRelief', 'rMode', 'rDetail', 'rShape', 'rAngle', 'rFrame', ...EXTRUDE_IDS]) {
-  $(id).addEventListener(['rMode', 'rDetail', 'rShape', 'rStyle', 'rAuto', 'rInvert', 'rPlate'].includes(id) ? 'change' : 'input', () => {
-    if (id === 'rShape') shapeControls();
-    if (id === 'rStyle' || id === 'rPlate') styleControls();
-    if (id === 'rThreshold') $('rAuto').checked = false; // moving the slider sets the threshold by hand
-    if (!src || !IMG.includes(src.ext)) return;
-    clearTimeout(reliefTimer); reliefTimer = setTimeout(async () => {
-      if (!EXTRUDE_IDS.includes(id) && !(STYLE && $('rStyle').value === 'extrude')) { model = await parse(src); show(model, true); return; }
-      try {
-        model = await parse(src); show(model, true);
-        if (/err/.test($('status').className)) status(F(T.loaded, { file: `${src.name}.${src.ext}` }), 'ok');
-      } catch (e) { console.warn(e); status(errText(e), 'err'); }
-    }, 250);
+// listeners and per-page set-up of the option panels; runs once, right after they are created
+function wireControls() {
+  $('reset').addEventListener('click', () => { $('file').value = ''; $('file').click(); });
+  for (const k of ['rAuto', 'rInvert', 'rPlate']) if (k in DEFAULTS) $(k).checked = !!DEFAULTS[k];
+  if (SHAPES) { $('rShapeWrap').hidden = false; $('rFrameWrap').hidden = false; shapeControls(); }
+  if (STYLE) { $('rStyleWrap').hidden = false; styleControls(); }
+  for (const id of ['rWidth', 'rBase', 'rRelief', 'rMode', 'rDetail', 'rShape', 'rAngle', 'rFrame', ...EXTRUDE_IDS]) {
+    $(id).addEventListener(['rMode', 'rDetail', 'rShape', 'rStyle', 'rAuto', 'rInvert', 'rPlate'].includes(id) ? 'change' : 'input', () => {
+      if (id === 'rShape') shapeControls();
+      if (id === 'rStyle' || id === 'rPlate') styleControls();
+      if (id === 'rThreshold') $('rAuto').checked = false; // moving the slider sets the threshold by hand
+      if (!src || !IMG.includes(src.ext)) return;
+      clearTimeout(reliefTimer); reliefTimer = setTimeout(async () => {
+        if (!EXTRUDE_IDS.includes(id) && !(STYLE && $('rStyle').value === 'extrude')) { model = await parse(src); show(model, true); return; }
+        try {
+          model = await parse(src); show(model, true);
+          if (/err/.test($('status').className)) status(F(T.loaded, { file: `${src.name}.${src.ext}` }), 'ok');
+        } catch (e) { console.warn(e); status(errText(e), 'err'); }
+      }, 250);
+    });
+  }
+  $('format').addEventListener('change', () => { $('download').textContent = F(T.downloadFmt, { fmt: LABEL[$('format').value] }); if (model) info(); });
+  $('scale').addEventListener('change', () => model && info());
+  if (tool.dataset.quality === 'true') $('qualityWrap').hidden = false;
+  $('quality').addEventListener('change', () => src && CAD.includes(src.ext) && load());
+  $('download').addEventListener('click', async () => {
+    if (!model) return;
+    const fmt = $('format').value; const btn = $('download'); btn.disabled = true;
+    status(F(T.writing, { fmt: LABEL[fmt] })); await tick();
+    try {
+      const root = scaled();
+      if (fmt === 'stl') save(new STLExporter().parse(root, { binary: true }), 'stl', 'model/stl');
+      else if (fmt === 'obj') { const r = await exportObj(root); save(r.data, r.ext, r.mime); }
+      else if (fmt === 'glb') save(await new GLTFExporter().parseAsync(root, { binary: true }), 'glb', 'model/gltf-binary');
+      else if (fmt === '3mf') save(write3mf(worldParts(root), zipSync, strToU8), '3mf', 'model/3mf');
+      else if (fmt === 'step') {
+        const parts = worldParts(root); const all = { positions: [], indices: [] };
+        for (const p of parts) { const o = all.positions.length / 3; all.positions.push(...p.positions); for (const i of p.indices) all.indices.push(i + o); }
+        if (all.indices.length / 3 > 300000) throw new Error('more than 300,000 triangles — simplify the mesh first');
+        save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
+      }
+      status(F(T.done, { file: lastSaved }), 'ok');
+      track('export_ok', src.ext + ':' + fmt);
+    } catch (e) { console.error(e); status(F(T.exportFailed, { msg: errText(e) }), 'err'); track('export_fail', src.ext + ':' + fmt); }
+    btn.disabled = false;
   });
 }
 
 // ---------- viewer ----------
 function show(obj, keepCamera = false) {
+  ensureControls();
   $('viewer').hidden = false; $('info').hidden = false; $('controls').hidden = false;
   $('reliefWrap').hidden = !IMG.includes(src.ext);
   if (!view) {
@@ -303,10 +355,6 @@ function fillFormats() {
   sel.value = list.includes(cur) ? cur : tool.dataset.out;
   $('download').textContent = F(T.downloadFmt, { fmt: LABEL[sel.value] });
 }
-$('format').addEventListener('change', () => { $('download').textContent = F(T.downloadFmt, { fmt: LABEL[$('format').value] }); if (model) info(); });
-$('scale').addEventListener('change', () => model && info());
-if (tool.dataset.quality === 'true') $('qualityWrap').hidden = false;
-$('quality').addEventListener('change', () => src && CAD.includes(src.ext) && load());
 
 // ---------- export ----------
 // copy of the model as it will be exported; a panel may change it (parts.js leaves hidden parts out)
@@ -379,27 +427,6 @@ function save(data, ext, mime, name = `${src.name}.${ext}`) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: mime }));
   a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-$('download').addEventListener('click', async () => {
-  if (!model) return;
-  const fmt = $('format').value; const btn = $('download'); btn.disabled = true;
-  status(F(T.writing, { fmt: LABEL[fmt] })); await tick();
-  try {
-    const root = scaled();
-    if (fmt === 'stl') save(new STLExporter().parse(root, { binary: true }), 'stl', 'model/stl');
-    else if (fmt === 'obj') { const r = await exportObj(root); save(r.data, r.ext, r.mime); }
-    else if (fmt === 'glb') save(await new GLTFExporter().parseAsync(root, { binary: true }), 'glb', 'model/gltf-binary');
-    else if (fmt === '3mf') save(write3mf(worldParts(root), zipSync, strToU8), '3mf', 'model/3mf');
-    else if (fmt === 'step') {
-      const parts = worldParts(root); const all = { positions: [], indices: [] };
-      for (const p of parts) { const o = all.positions.length / 3; all.positions.push(...p.positions); for (const i of p.indices) all.indices.push(i + o); }
-      if (all.indices.length / 3 > 300000) throw new Error('more than 300,000 triangles — simplify the mesh first');
-      save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
-    }
-    status(F(T.done, { file: lastSaved }), 'ok');
-    track('export_ok', src.ext + ':' + fmt);
-  } catch (e) { console.error(e); status(F(T.exportFailed, { msg: errText(e) }), 'err'); track('export_fail', src.ext + ':' + fmt); }
-  btn.disabled = false;
-});
 
 // ---------- tool modules (src/gen/<name>.js) ----------
 // Generator page ("gen"): the module draws its own form and builds a model in millimetres, Z up.
@@ -413,6 +440,7 @@ const loadMod = (n) => import(`/gen/${n}.js${VQ}`);
 if (ADDON) loadMod(ADDON).then((m) => { addon = m.init({ el: $('addonWrap'), THREE, T, track, refresh: () => model && info() }); $('addonWrap').hidden = false; if (model) addon.update(model, src); })
   .catch((e) => { console.error(e); });
 if (GEN) (async () => {
+  ensureControls(); // a generator page shows its model (and the export options) without a file
   $('reset').hidden = true;
   let gen = null, first = true, edited = false, timer = 0, lastSize = 0;
   const run = async () => {
