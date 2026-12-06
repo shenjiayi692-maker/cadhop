@@ -1,6 +1,6 @@
 # CadHop 外联发信清单（2026-12-06）
 
-来源：竞品外链拆解（PROMO.md 第六部分）之后，由 Claude 找到联系方式并起草。**都还没发**，一封都没发，也没提交任何表单。
+来源：竞品外链拆解（PROMO.md 第六部分）之后，由 Claude 找到联系方式并起草。**12-06：15 封已存进 Gmail 草稿箱（shenjiayi692@gmail.com），停在点 Send 之前那一步，一封都没发。** Trellis2 是联系表单，没法存成草稿。
 
 ## 怎么发
 - 每封都是针对对方页面写的，引用了页面上的具体内容。直接复制就能发，想改措辞随意。
@@ -11,27 +11,27 @@
 
 ## 优先级与进度
 
-| 批次 | 对象 | 发到 | 链接到 | 发信前要做的 | 发出日期 | 结果 |
-|---|---|---|---|---|---|---|
-| 第 1 周 | All3DP（3 篇盘点合成 1 封） | editors@all3dp.com | /step-file-viewer/ | — | | |
-| 第 1 周 | 牛津 Bodleian 图书馆 3D 指南 | spiro.vranjes@bodleian.ox.ac.uk | /stl-viewer/ | 邮箱来自 10 月的缓存，先打开指南首页确认 | | |
-| 第 1 周 | 维多利亚大学图书馆 3D 指南 | dscommons@uvic.ca | /step-to-stl/ | — | | |
-| 第 1 周 | Ontario Tech 图书馆 3D 指南 | library.3dprinting@ontariotechu.ca | /step-to-stl/ | 页面上写成了 ontarioechu.ca，疑似笔误，先核对 | | |
-| 第 1 周 | 3Druck.com（德语新闻线索） | redaktion@3druck.com | /de/step-to-stl/ | — | | |
-| 第 1 周 | 33d.ch（请他们评测） | info@33d.ch | /image-to-stl/ | — | | |
-| 第 2 周 | 多伦多大学图书馆 3D 指南 | 先查 Carey Toane 的个人邮箱（图书馆员工目录） | /step-to-stl/ | 查邮箱 | | |
-| 第 2 周 | Trellis2「Best Free OBJ Viewers」 | 联系表单 https://trellis2.app/contact | /obj-to-stl/ | 你自己贴进表单 | | |
-| 第 2 周 | 3D Printer World（请他们评测） | support@3dprinterworld.com | /step-to-stl/ | — | | |
-| 第 2 周 | Tom's Hardware（OBJ→STL 教程） | editors@tomshardware.com | /obj-to-stl/ | 文章较旧，期望低 | | |
-| 第 2 周 | MBx-IF STEP 查看器清单 | psev@prostep.com | /step-file-viewer/ | 期望低 | | |
-| 第 3 周 | 3D Insider | contact@3dinsider.com | /stl-viewer/ | 2021 年旧文，期望低 | | |
-| 第 3 周 | Teil3（苏黎世打印店） | info@teil3.ch | /de/step-to-stl/ | 期望低 | | |
-| 第 3 周 | A.T. Still University 图书馆 | dsummers@atsu.edu | /step-to-stl/ | 期望低 | | |
-| 待定 | ilovefreesoftware | 没找到联系方式 | /step-file-viewer/ | 你打开网站页脚找 Contact | | |
-| 待定 | 3d.edu.pl（波兰语） | 没找到 | /step-file-viewer/ | 打开文章补一个具体细节，再找邮箱 | | |
-| 不发 | SelfCAD | support@selfcad.com | — | 对方是同类产品的引流文，基本不会收 | | |
-| 不发 | Top 3D Shop | sales@top3dshop.com | — | 零售商博客，2020 年后没更新 | | |
-| 不发 | FacFox | info@facfox.com | — | 页面没能打开，代工厂知识库，优先级最低 | | |
+| 批次 | 对象 | 发到 | 链接到 | 发信前要做的 | 状态 | 发出日期 | 结果 |
+|---|---|---|---|---|---|---|---|
+| 第 1 周 | All3DP（3 篇盘点合成 1 封） | editors@all3dp.com | /step-file-viewer/ | — | Gmail 草稿 | | |
+| 第 1 周 | 牛津 Bodleian 图书馆 3D 指南 | spiro.vranjes@bodleian.ox.ac.uk | /stl-viewer/ | 12-06 已核对，指南页上仍是这个邮箱 | Gmail 草稿 | | |
+| 第 1 周 | 维多利亚大学图书馆 3D 指南 | dscommons@uvic.ca | /step-to-stl/ | — | Gmail 草稿 | | |
+| 第 1 周 | Ontario Tech 图书馆 3D 指南 | library.3dprinting@ontariotechu.ca | /step-to-stl/ | 12-06 已核对：指南首页写的是 ontariotechu.ca | Gmail 草稿 | | |
+| 第 1 周 | 3Druck.com（德语新闻线索） | redaktion@3druck.com | /de/step-to-stl/ | — | Gmail 草稿 | | |
+| 第 1 周 | 33d.ch（请他们评测） | info@33d.ch | /image-to-stl/ | — | Gmail 草稿 | | |
+| 第 2 周 | 多伦多大学图书馆 3D 指南 | carey.toane@utoronto.ca | /step-to-stl/ | 12-06 已查到（open-shelf.ca 作者简介） | Gmail 草稿 | | |
+| 第 2 周 | Trellis2「Best Free OBJ Viewers」 | 联系表单 https://trellis2.app/contact | /obj-to-stl/ | 不是邮件，需要你自己把草稿贴进表单 | 未存（表单） | | |
+| 第 2 周 | 3D Printer World（请他们评测） | support@3dprinterworld.com | /step-to-stl/ | — | Gmail 草稿 | | |
+| 第 2 周 | Tom's Hardware（OBJ→STL 教程） | editors@tomshardware.com | /obj-to-stl/ | 文章较旧，期望低 | Gmail 草稿 | | |
+| 第 2 周 | MBx-IF STEP 查看器清单 | psev@prostep.com | /step-file-viewer/ | 期望低 | Gmail 草稿 | | |
+| 第 3 周 | 3D Insider | contact@3dinsider.com | /stl-viewer/ | 2021 年旧文，期望低 | Gmail 草稿 | | |
+| 第 3 周 | Teil3（苏黎世打印店） | info@teil3.ch | /de/step-to-stl/ | 期望低 | Gmail 草稿 | | |
+| 第 3 周 | A.T. Still University 图书馆 | dsummers@atsu.edu | /step-to-stl/ | 期望低 | Gmail 草稿 | | |
+| 第 3 周 | ilovefreesoftware | ishan@ilovefreesoftware.com | /step-file-viewer/ | 12-06 已查到（联系页写明可提交软件） | Gmail 草稿 | | |
+| 待定 | 3d.edu.pl（波兰语） | 没找到 | /step-file-viewer/ | 12-06 重试：网站打不开（robots.txt 读不到，Chrome 里也打不开） | 未存 | | |
+| 不发 | SelfCAD | support@selfcad.com | — | 对方是同类产品的引流文，基本不会收 | 不发 | | |
+| 不发 | Top 3D Shop | sales@top3dshop.com | — | 零售商博客，2020 年后没更新 | 不发 | | |
+| 第 3 周 | FacFox | info@facfox.com | /stl-viewer/ | 12-06 重试已打开：页面 2026-08-24 更新，列了 7 个在线工具；期望低 | Gmail 草稿 | | |
 
 ---
 
@@ -114,7 +114,26 @@ hello@cadhop.com
 - 页面现状（已列了哪些工具、更新日期、是否还在维护）: 未能读取 — 抓取这个网址需要权限确认，确认超时，按规定没有重试，也没有改用浏览器绕过。工具清单、日期都不清楚。
 - 联系方式（邮箱 / 作者推特 / 联系表单网址；写明来源页面）: info@facfox.com（标注为 Support）、联系页 https://facfox.com/contact/ 、工单 https://i.facfox.com/support （来源 https://facfox.com/about/ ）。FacFox 是 3D 打印代工厂，没有编辑部邮箱。
 - 是否值得发（是/否 + 一句理由）: 暂不发 — 规则要求邮件引用页面上的具体内容，没读到页面没法写；另外这是代工厂的知识库文章，发到客服邮箱回复率低，优先级最低。
-- 邮件草稿: 暂无（需要先能打开页面）。
+- 12-06 重试：页面已打开。最后更新 2026-08-24，没有作者；列了 7 个在线工具（ViewSTL、3DViewerOnline、Autodesk Viewer、ShareCAD、Openjscad、Dimension Alley、STL Viewer for WordPress）。
+- 邮件草稿:
+```
+Subject: Suggestion for "20 Best Free STL File Viewer Tools"
+
+Hello FacFox team,
+
+Your knowledge-base article "20 Best Free STL File Viewer Tools" (last updated August 24, 2026) lists seven online options, including ViewSTL, 3DViewerOnline, Autodesk Viewer and ShareCAD.
+
+I am Jiayi Shen, an independent developer, and I launched CadHop in late November 2026, so it is new. It is a free STL viewer that runs entirely in the browser: no signup, and the file is never uploaded. It also opens 3MF, OBJ, STEP and GLB, and shows the size in mm and the triangle count, which helps customers check a model before ordering a print.
+
+If you update the list, it might fit with the online viewers:
+https://cadhop.com/stl-viewer/
+
+Could you pass this on to whoever maintains the article?
+
+Thank you,
+Jiayi Shen
+hello@cadhop.com
+```
 
 Checked 2026-12-06. Nothing submitted, no forms filled, no log-ins.
 
@@ -126,7 +145,7 @@ Checked 2026-12-06. Nothing submitted, no forms filled, no log-ins.
 ```
 Subject: A no-upload STEP viewer for "3 Online STEP File Viewer Free Websites"
 
-Hello,
+Hello Ishan,
 
 I read your post "3 Online STEP File Viewer Free Websites". It covers Sharecad.org, Autodesk Viewer and 3D Viewer Online.
 
@@ -293,7 +312,7 @@ Sehr geehrte Redaktion,
 
 in Ihrer Software-Rubrik haben Sie kürzlich über ParamaCraft berichtet, ein Browser-Tool für Druckmodelle. Vielleicht passt dazu ein Hinweis auf CadHop, das ich als unabhängige Entwicklerin gebaut habe.
 
-CadHop öffnet und konvertiert STEP, IGES, STL, 3MF und OBJ direkt im Browser (WebAssembly/Open CASCADE). Die Dateien werden nicht hochgeladen, und Sie brauchen kein Konto. Baugruppen behalten ihre Teilepositionen. STL lässt sich auch in ein facettiertes STEP umwandeln, also Dreiecke als ebene Flächen und keine glatten Flächen. Eine deutsche Version gibt es:
+CadHop öffnet und konvertiert STEP, IGES, STL, 3MF und OBJ direkt im Browser (WebAssembly/Open CASCADE). Die Dateien werden nicht hochgeladen, und man braucht kein Konto. Baugruppen behalten ihre Teilepositionen. STL lässt sich auch in ein facettiertes STEP umwandeln, also Dreiecke als ebene Flächen und keine glatten Flächen. Eine deutsche Version gibt es:
 
 https://cadhop.com/de/step-to-stl/
 
@@ -443,7 +462,7 @@ Dear Debra Loguda-Summers,
 
 On the "Create" page of the library's 3D Printing guide, the Software Recommendations table lists each tool with its platform and file formats. Clara.io and OnShape are the entries there that handle STEP.
 
-CadHop might fit as a beginner, browser-based option. It doesn't model anything. It opens and converts files. It reads STEP, IGES, STL, 3MF and OBJ, shows dimensions in mm, and exports STL, 3MF, OBJ, GLB or STEP. It's free and needs no account, and files are never uploaded, which may matter for anatomy or patient-derived models.
+CadHop might fit as a beginner, browser-based option. It doesn't model anything. It opens and converts files. It reads STEP, IGES, STL, 3MF and OBJ, shows dimensions in mm, and exports STL, 3MF, OBJ, GLB or STEP. It's free and needs no account, and files are never uploaded, which may matter for confidential models.
 
 https://cadhop.com/step-to-stl/
 
