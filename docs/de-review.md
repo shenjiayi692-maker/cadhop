@@ -6,13 +6,13 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 
 ## https://cadhop.com/de/
 
-**Titel (Browser-Tab, Google):** STEP- & STL-Viewer online – 3D-Dateien kostenlos umwandeln
+**Titel (Browser-Tab, Google):** STEP- und STL-Viewer online – 3D-Dateien kostenlos umwandeln
 
-**Beschreibung (Google):** STEP-, STP-, STL- und 3MF-Dateien kostenlos online öffnen, Maße prüfen und als STL, 3MF, OBJ, GLB oder STEP speichern. Ohne Upload und Anmeldung.
+**Beschreibung (Google):** STEP-, STP-, STL- und 3MF-Dateien kostenlos online öffnen, Maße prüfen und als STL, 3MF, OBJ, GLB oder STEP speichern. Ohne Upload und ohne Anmeldung.
 
 **Überschrift:** STEP-, STL- und 3MF-Dateien online öffnen und umwandeln
 
-**Einleitung:** Mit diesem STEP- und STL-Viewer öffnen Sie STEP-, STP-, STL- und 3MF-Dateien online, ohne ein CAD-Programm zu installieren. Ziehen Sie die Datei in das Feld. In der Vorschau können Sie das Modell drehen, seine Abmessungen prüfen und ein Format für den Export wählen. Alles läuft auf Ihrem Gerät – nichts wird hochgeladen.
+**Einleitung:** Öffnen Sie STEP-, STP-, STL- und 3MF-Dateien direkt im Browser. Dafür brauchen Sie kein CAD-Programm. Ziehen Sie die Datei in das Feld. In der Vorschau können Sie das Modell drehen, seine Abmessungen prüfen und ein Format für den Export wählen. Alles läuft auf Ihrem Gerät – nichts wird hochgeladen.
 
 **Schritte:**
 1. Datei in das Feld ziehen oder zum Auswählen auf das Feld klicken.
@@ -26,9 +26,9 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 - **Welche Formate kann ich öffnen?**
   STEP (.step, .stp), IGES (.iges, .igs), BREP, STL (binär und ASCII), 3MF, OBJ und glTF/GLB. Aus PNG- und JPG-Bildern können Sie außerdem ein Relief erstellen und als STL-Datei speichern.
 - **Kann ich STEP-Dateien auch auf dem Handy öffnen?**
-  Ja. CadHop läuft auch im Browser auf Smartphone und Tablet. Tippen Sie auf das Feld und wählen Sie die Datei aus. Bei der ersten STEP-Datei lädt die Seite das CAD-Modul (ca. 7 MB) – im Mobilfunknetz kann das einen Moment dauern.
-- **Zeigt der Viewer Baugruppen mit allen Teilen an?**
-  Ja. Alle Teile einer STEP-Baugruppe erscheinen an ihrer Position, und unter der Vorschau steht die Anzahl der Teile. Welche Zielformate die Teile getrennt behalten, sehen Sie in der Tabelle oben.
+  Ja, Sie können CadHop auch im Browser auf Ihrem Smartphone oder Tablet nutzen. Tippen Sie auf das Feld und wählen Sie die Datei aus. Beim ersten Öffnen einer STEP-Datei lädt CadHop das CAD-Modul (ca. 7 MB). Über eine Mobilfunkverbindung kann das einen Moment dauern.
+- **Wie zeigt der Viewer STEP-Baugruppen an?**
+  In der Vorschau sehen Sie die eingelesenen Teile in ihrer ursprünglichen Anordnung. Darunter steht, wie viele Teile CadHop erkannt hat. Die Tabelle oben zeigt, bei welchen Zielformaten die Teile als einzelne Objekte erhalten bleiben.
 - **Wie groß dürfen meine Dateien sein, und wie viele kann ich umwandeln?**
   Sie können ohne Anmeldung beliebig viele Dateien pro Tag umwandeln. Wie groß eine einzelne Datei sein darf, hängt unter anderem vom verfügbaren Arbeitsspeicher, vom Browser und von der Komplexität des Modells ab.
 
@@ -43,21 +43,21 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 **Einleitung:** Sie möchten eine STL-Datei online öffnen, ohne ein Programm zu installieren? Ziehen Sie die Datei in das Feld. In der 3D-Vorschau können Sie das Modell vor dem Slicen von allen Seiten betrachten. Darunter sehen Sie die Abmessungen und die Anzahl der Dreiecke. Nichts wird hochgeladen.
 
 **Schritte:**
-1. STL-Datei in das Feld ziehen oder auf das Feld klicken bzw. tippen und die Datei auswählen.
-2. Am Computer: Zum Drehen die linke Maustaste gedrückt halten und ziehen. Mit dem Mausrad zoomen, mit gedrückter rechter Maustaste die Ansicht verschieben.
-3. Auf Handy oder Tablet: mit einem Finger drehen, mit zwei Fingern zoomen und verschieben.
+1. STL-Datei in das Feld ziehen oder das Feld anklicken bzw. antippen, um die Datei auszuwählen.
+2. Am Computer die linke Maustaste gedrückt halten und die Maus bewegen, um das Modell zu drehen. Mit dem Mausrad zoomen, mit gedrückter rechter Maustaste die Ansicht verschieben.
+3. Auf dem Smartphone oder Tablet das Modell mit einem Finger drehen. Mit zwei Fingern können Sie zoomen und die Ansicht verschieben.
 4. Abmessungen und Anzahl der Dreiecke unter der Vorschau ablesen.
 
 **Häufige Fragen:**
 
 - **Wie öffne ich eine STL-Datei ohne zusätzliche Software?**
-  Ziehen Sie die Datei in das Feld oben oder tippen Sie darauf, um sie auszuwählen. Die Vorschau öffnet sich direkt im Browser – unter Windows, macOS und Linux sowie auf Tablet und Smartphone, ohne Installation.
+  Ziehen Sie die Datei in das Feld oben oder tippen Sie auf das Feld und wählen Sie die Datei aus. Die Vorschau öffnet sich direkt im Browser, auch auf dem Tablet oder Smartphone.
 - **Welche Maße zeigt der Viewer an?**
   Der Viewer zeigt die Außenmaße des Modells an. Da STL-Dateien keine Maßeinheit speichern, interpretiert CadHop die Koordinaten standardmäßig als Millimeter. Wurde Ihr Modell in Zoll erstellt, wählen Sie unter „Skalierung“ die Option „Zoll → mm“.
 - **Kann ich die STL-Datei hier bearbeiten?**
   Sie können das Modell ansehen, seine Abmessungen prüfen, es skalieren und als 3MF, OBJ, GLB oder STEP exportieren. Zum Bearbeiten einzelner Flächen oder zum Abschneiden von Teilen benötigen Sie einen 3D-Editor wie Blender.
 - **Öffnet der STL-Viewer auch 3MF-, OBJ- oder GLB-Dateien?**
-  Ja. Diese Formate ziehen Sie genauso in das Feld. Auch eine STEP-Datei wird hier geöffnet. Wenn Sie dabei die Netzqualität wählen möchten, verwenden Sie die Seite „STEP in STL umwandeln“.
+  Ja, Sie können hier auch 3MF-, OBJ-, GLB- und STEP-Dateien öffnen. Wenn Sie beim STEP-Import die Netzqualität selbst wählen möchten, nutzen Sie die Seite „STEP in STL umwandeln“.
 - **Funktioniert das auch mit großen Dateien?**
   CadHop gibt keine feste Obergrenze vor. Ob sich ein großes Modell öffnen und flüssig drehen lässt, hängt von Ihrem Gerät und vom verfügbaren Arbeitsspeicher ab.
 
@@ -69,7 +69,7 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 
 **Überschrift:** 3MF in STL umwandeln
 
-**Einleitung:** Sie möchten ein Projekt aus Bambu Studio, PrusaSlicer oder Cura von 3MF in STL umwandeln? Ziehen Sie die 3MF-Datei in das Feld. Beim STL-Export bleiben die Objekte so zueinander angeordnet wie im Projekt und werden gemeinsam in einer Datei gespeichert. Wenn Sie die Objekte später einzeln auswählen möchten, wählen Sie OBJ oder GLB.
+**Einleitung:** Sie haben ein 3MF-Projekt aus Bambu Studio, PrusaSlicer oder Cura und brauchen eine STL-Datei? Ziehen Sie die 3MF-Datei in das Feld. Beim STL-Export bleiben die Objekte so zueinander angeordnet wie im Projekt und werden gemeinsam in einer Datei gespeichert. Damit Sie die Objekte später einzeln auswählen können, exportieren Sie das Modell als OBJ oder GLB.
 
 **Schritte:**
 1. 3MF-Datei in das Feld ziehen.
@@ -79,13 +79,13 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 **Häufige Fragen:**
 
 - **Kann man 3MF in STL umwandeln?**
-  Ja. CadHop liest die Objekte aus der 3MF-Datei und speichert ihre Form als STL – direkt im Browser, ohne Upload. Bambu Studio oder Cura müssen dafür nicht installiert sein. Was STL nicht speichern kann, zeigt die Tabelle oben.
+  Ja. CadHop wandelt die enthaltenen 3D-Modelle direkt im Browser in eine STL-Datei um. Sie brauchen dafür weder Bambu Studio noch Cura. Die Tabelle oben zeigt, welche Informationen beim Export erhalten bleiben.
 - **Was passiert mit mehreren Objekten auf der Platte?**
   Alle Objekte werden mit ihrer ursprünglichen Anordnung in derselben STL-Datei gespeichert. Wenn Sie die Teile getrennt brauchen, wählen Sie OBJ oder GLB – dort bleiben sie einzelne Objekte.
 - **Bleiben Farben und Druckeinstellungen erhalten?**
   Farben, Filamentzuordnungen und Druckeinstellungen werden beim STL-Export weggelassen; Ihr 3MF-Projekt selbst bleibt unverändert. Für unterstützte Modellfarben können Sie GLB als Zielformat wählen.
 - **Verändert sich die Form beim Umwandeln?**
-  Nein. Auch eine 3MF-Datei speichert ihre Objekte als Dreiecksnetz. CadHop übernimmt diese Dreiecke unverändert in die STL-Datei, es wird nichts neu berechnet oder vereinfacht.
+  CadHop übernimmt das Dreiecksnetz der eingelesenen Objekte, ohne es zu vereinfachen. Position, Ausrichtung und Skalierung werden beim Export berücksichtigt.
 - **Stimmt die Größe nach der Umwandlung?**
   Bei einem 3MF-Projekt in Millimetern bleibt die Größe erhalten, wenn Sie die Standardskalierung verwenden und Ihr Slicer die STL-Datei ebenfalls in Millimetern öffnet.
 - **Kann ich ein 3MF-Projekt aus Bambu Studio umwandeln?**
@@ -93,32 +93,32 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 
 ## https://cadhop.com/de/stl-to-step/
 
-**Titel (Browser-Tab, Google):** STL in STEP (.stp) umwandeln – kostenlos online, ohne Upload
+**Titel (Browser-Tab, Google):** STL in STEP (.stp) umwandeln – online und kostenlos
 
 **Beschreibung (Google):** STL-Dateien kostenlos für CAD-Programme ins STEP-Format umwandeln – für Fusion, SolidWorks, FreeCAD und Onshape. Im Browser, ohne Upload.
 
 **Überschrift:** STL in STEP (.step / .stp) umwandeln
 
-**Einleitung:** Sie möchten eine STL-Datei in STEP (.stp) umwandeln, um sie in einem CAD-Programm zu öffnen? Ziehen Sie die STL-Datei in das Feld. Jedes Dreieck wird zu einer ebenen Fläche. Ein geschlossenes Netz wird so als facettierter Volumenkörper exportiert, ein offenes Netz als Flächenmodell.
+**Einleitung:** Sie möchten eine STL-Datei in Ihrem CAD-Programm öffnen und brauchen dafür eine STEP-Datei? Ziehen Sie die STL-Datei in das Feld. Jedes Dreieck wird zu einer ebenen Fläche. Ein geschlossenes Netz wird so als facettierter Volumenkörper exportiert, ein offenes Netz als Flächenmodell.
 
 **Schritte:**
 1. STL-Datei in das Feld ziehen.
-2. Abmessungen prüfen. Wurde das Modell in Zoll erstellt, unter „Skalierung“ die Option „Zoll → mm (×25,4)“ wählen.
+2. Abmessungen prüfen. Bei Modellen in Zoll unter „Skalierung“ die Option „Zoll → mm (×25,4)“ wählen.
 3. Anzahl der Dreiecke prüfen. Je mehr Dreiecke das Modell enthält, desto größer wird die STEP-Datei.
-4. Auf „STEP herunterladen“ klicken und die Datei in FreeCAD, SolidWorks, Fusion 360 oder Inventor öffnen bzw. importieren.
+4. Auf „STEP herunterladen“ klicken und die Datei anschließend in Ihr CAD-Programm importieren, etwa in FreeCAD, SOLIDWORKS, Autodesk Fusion oder Inventor.
 
 **Häufige Fragen:**
 
-- **Kann man STL in STEP umwandeln, ohne FreeCAD?**
-  Ja. CadHop erzeugt die STEP-Datei direkt im Browser, Sie müssen dafür kein Programm installieren. Wie bei der Netz-Umwandlung in FreeCAD besteht das Ergebnis aus ebenen Dreiecksflächen.
+- **Kann ich STL auch ohne FreeCAD in STEP umwandeln?**
+  Ja. CadHop erstellt die STEP-Datei direkt im Browser. Sie müssen dafür kein Programm installieren. Jedes Dreieck des STL-Modells wird zu einer ebenen Fläche.
 - **Welche CAD-Programme öffnen die STEP-Datei?**
-  Die Datei wird als STEP AP214 geschrieben. Sie lässt sich in FreeCAD, Fusion 360, SolidWorks, Onshape und den meisten CAD-Viewern öffnen.
+  CadHop exportiert STEP-Dateien nach dem Standard AP214. Zu den CAD-Programmen mit STEP-Import gehören FreeCAD, Autodesk Fusion, SOLIDWORKS, Onshape und Autodesk Inventor.
 - **Kann ich das Modell im CAD-Programm weiterbearbeiten?**
   Sie können das Modell öffnen, vermessen und als Referenz verwenden. Jede Fläche entspricht einem Dreieck der STL-Datei. Für exakte Rundungen oder nachträglich veränderbare Bohrungen und Radien müssen Sie die betreffenden Bereiche im CAD-Programm nachmodellieren.
 - **Wie groß darf das Netz sein?**
   CadHop exportiert Netze mit bis zu 300.000 Dreiecken. Bei größeren Modellen reduzieren Sie zuerst die Anzahl der Dreiecke, etwa mit dem Decimate-Modifikator in Blender.
 - **Warum ist die STEP-Datei so viel größer als die STL-Datei?**
-  STEP ist ein Textformat und speichert für jedes Dreieck eine eigene Fläche mit Kanten und Eckpunkten. Die STEP-Datei ist deshalb oft ein Vielfaches größer als die STL-Datei. Wenn das stört, reduzieren Sie vorher die Anzahl der Dreiecke.
+  CadHop speichert für jedes Dreieck eine eigene Fläche mit Kanten und Eckpunkten. Dadurch ist die STEP-Datei oft um ein Vielfaches größer als die STL-Datei. Wenn Sie eine kleinere Datei benötigen, vereinfachen Sie das Netz vor dem Export.
 - **Kann ich die Datei mit der Endung .stp speichern?**
   CadHop lädt die Datei mit der Endung .step herunter. Wenn Ihr CAD-Programm oder Ihr Lieferant .stp verlangt, ändern Sie die Dateiendung nach dem Download. Der Dateiinhalt bleibt gleich.
 - **Ist das Ergebnis ein geschlossener Volumenkörper?**
@@ -126,13 +126,13 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 
 ## https://cadhop.com/de/step-to-stl/
 
-**Titel (Browser-Tab, Google):** STEP (.stp) in STL umwandeln – kostenlos online, ohne Upload
+**Titel (Browser-Tab, Google):** STEP (.stp) in STL umwandeln – online und kostenlos
 
 **Beschreibung (Google):** STEP- und STP-Dateien kostenlos im Browser in STL für den 3D-Druck umwandeln. Netzqualität wählen, Abmessungen prüfen und die STL-Datei herunterladen.
 
 **Überschrift:** STEP (.step / .stp) in STL umwandeln
 
-**Einleitung:** Sie brauchen eine STL-Datei für den 3D-Druck? Ziehen Sie Ihre STEP- oder STP-Datei in das Feld, um sie in STL umzuwandeln. CadHop erzeugt das Dreiecksnetz direkt auf Ihrem Gerät. Über die Netzqualität legen Sie fest, wie fein Rundungen nachgebildet werden.
+**Einleitung:** Sie brauchen eine STL-Datei für den 3D-Druck? Ziehen Sie Ihre STEP-Datei (.step oder .stp) in das Feld, um sie in STL umzuwandeln. CadHop erzeugt das Dreiecksnetz direkt auf Ihrem Gerät. Über die Netzqualität legen Sie fest, wie fein Rundungen nachgebildet werden.
 
 **Schritte:**
 1. STEP- oder STP-Datei in das Feld ziehen.
@@ -150,7 +150,7 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 - **Funktioniert das auch mit Baugruppen?**
   Ja. Die Teile behalten ihre Position innerhalb der Baugruppe. Beim STL-Export werden sie in einer gemeinsamen Datei gespeichert. Wenn Sie die Teile einzeln auswählen möchten, wählen Sie OBJ oder GLB.
 - **Mein Slicer öffnet STEP direkt – brauche ich dann noch STL?**
-  Neuere Versionen von PrusaSlicer und Bambu Studio können STEP-Dateien selbst importieren. Eine STL-Datei brauchen Sie zum Beispiel für Cura ohne Zusatz-Plugin, für ältere Slicer und für Druckdienste, die nur STL annehmen – oder wenn Sie die Netzqualität selbst festlegen möchten.
+  Wenn Ihr Slicer STEP-Dateien direkt öffnet, brauchen Sie in der Regel keine zusätzliche STL-Datei. PrusaSlicer und Bambu Studio unterstützen den STEP-Import. Eine STL-Datei ist beispielsweise dann sinnvoll, wenn Ihre Cura-Installation keine STEP-Dateien öffnen kann, Ihr Druckdienst STL verlangt oder Sie die Netzqualität vor dem Import selbst festlegen möchten.
 - **Kann ich auch IGES-Dateien umwandeln?**
   Ja. Ziehen Sie die Datei mit der Endung .iges oder .igs in das Feld und wählen Sie STL als Zielformat.
 

@@ -168,7 +168,7 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 **第 2 批（P2）：第 1 批上线 2 周、看过 GSC 之后**
 6. [✅ 12-06 已上线（Jiayi 决定和第 1 批一起做）] /glb-to-obj/（第 34 名，最接近第一页）、/stl-to-3mf/、/3mf-to-stl/、/image-to-stl/、/jpg-to-stl/：同样处理。3MF→STL 写清颜色和多零件。
 7. [✅ 12-06 已上线（Jiayi 决定和第 1 批一起做）] /stl-viewer/、/step-file-viewer/（还没被收录）：补“能看什么（尺寸、三角面数、零件列表）、不能做什么”。去掉选项文字后 /stl-viewer/ 会很薄，所以必须补内容；补完在 GSC 请求编入索引。
-8. [✅ 12-06 已上线；新句子待母语者复核，清单见 docs/de-review-2026-12-06.md] 德语 5 页按 ④ 改：两个 STEP 页的 title 加 online；/de/ 首页对准 STEP-Viewer；H2 换成本地词写法。改完请母语审稿人再看一遍。
+8. [✅ 12-06 已上线；12-06 晚母语复核已回来并全部采纳（标题改成“online und kostenlos”、Fusion 360→Autodesk Fusion、SolidWorks→SOLIDWORKS、3MF 页对比表拆成 STL/OBJ/GLB 三列）。复核还指出两处事实问题，核对代码后属实，已改：① BREP 文件不会换算成毫米（occt 的 linearUnit 对 BREP 不生效），德语首页改成“BREP 请导出前检查尺寸”；② 网格精度的公差按模型三边平均尺寸算，例子改成 100×100×100 mm。拖放框那句德语这次没被提意见。] 德语 5 页按 ④ 改：两个 STEP 页的 title 加 online；/de/ 首页对准 STEP-Viewer；H2 换成本地词写法。改完请母语审稿人再看一遍。
 9. [✅ 12-06 已上线：示例按钮 + 拖放框写明支持的格式和文件大小（没有固定上限；STL→STEP 页加“最多 30 万个三角面”）] 拖放框下加“没有文件？试一个示例”（学 Convert3D；示例文件由 scripts/make-samples.mjs 自己生成，放在 public/samples/），并写明支持的格式和大小。对应第 17 条：先看工具页的关键动作完成率，这个按钮能让没带文件的人也走到“导出”。
 
 **暂不动（P3）**
