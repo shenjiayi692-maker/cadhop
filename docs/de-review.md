@@ -160,6 +160,7 @@ Please read these as a German user who wants to convert a 3D file. Mark anything
 |---|---|---|
 | dropTitle | Datei hier ablegen ({types}) | Drop your {types} file here |
 | uploadHint | Oder klicken Sie hier, um eine Datei auszuwählen. Ihre Datei bleibt auf Ihrem Gerät. | or click to choose · free, no limits · files stay on your computer |
+| formatsLine | Öffnet {list} · keine feste Größenbeschränkung (einige hundert MB funktionieren im Browser am Computer meist problemlos) | Opens {list} · no fixed file size limit (a few hundred MB usually works in a desktop browser) |
 | width | Breite (mm) | Width (mm) |
 | base | Grundstärke (mm) | Base (mm) |
 | relief | Reliefhöhe (mm) | Relief height (mm) |

@@ -84,6 +84,12 @@ for (const p of pages) {
   ];
   const accLabel = [...new Set(p.accept.map((x) => ({ stp: 'step', igs: 'iges' }[x] || x)))].slice(0, 3).map((x) => x.toUpperCase()).join(' / ');
   const lang = langOf(p), L = UI[lang];
+  // every format the tool opens (src/app.js ALL), grouped; this page's own formats first
+  const GROUPS = [['step', 'STEP/STP'], ['iges', 'IGES/IGS'], ['brep', 'BREP'], ['stl', 'STL'], ['3mf', '3MF'], ['obj', 'OBJ'], ['glb', 'GLB/glTF'], ['png', 'PNG/JPG/WebP/BMP']];
+  const norm = (x) => ({ stp: 'step', igs: 'iges', gltf: 'glb', jpg: 'png', jpeg: 'png', webp: 'png', bmp: 'png' }[x] || x);
+  const own = new Set(p.accept.map(norm));
+  const fmtList = [...GROUPS.filter(([k]) => own.has(k)), ...GROUPS.filter(([k]) => !own.has(k))].map(([, l]) => l).join(', ');
+  const formatsLine = fmt(L.formatsLine, { list: fmtList }) + (p.dropNote ? ' · ' + p.dropNote : '');
   const v = versions.get(lang === 'en' ? p.slug : p.pair);
   const langs = Object.keys(v);
   const alternates = langs.length > 1 ? [...langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(v[l])}">`), `<link rel="alternate" hreflang="x-default" href="${url(v.en)}">`].join('\n') : '';
@@ -100,7 +106,7 @@ for (const p of pages) {
     accept: p.accept.join(','), acceptAttr: p.accept.map((x) => '.' + x).join(','), acceptLabel: accLabel,
     out: p.out, outputs: p.outputs.join(','), kind: p.kind, quality: p.quality ? 'true' : 'false',
     gen: esc(p.gen || ''), addon: esc(p.addon || ''), defaults: esc(JSON.stringify(p.defaults || {})), dropHidden: p.gen ? 'hidden' : '',
-    uploadHint: esc(p.uploadHint || L.uploadHint),
+    uploadHint: esc(p.uploadHint || L.uploadHint), formatsLine: esc(formatsLine),
     steps: p.steps.map((s) => `<li>${esc(s)}</li>`).join(''),
     h2howto: esc((p.h2 && p.h2.howto) || L.howto), h2faq: esc((p.h2 && p.h2.faq) || L.questions),
     sections: (p.sections || []).map((x) => `<section class="info-section"><h2>${esc(x.h2)}</h2>${x.html.replace(/<table\b/g, '<div class="table-wrap"><table').replace(/<\/table>/g, '</table></div>')}</section>`).join('\n  '),

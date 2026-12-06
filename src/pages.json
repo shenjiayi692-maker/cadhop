@@ -276,7 +276,8 @@
         "h2": "Triangle limit, file size and what is kept",
         "html": "<p>CadHop exports meshes with up to 300,000 triangles; above that, the export stops and asks you to simplify the mesh. STEP is a text format that spells out every point, edge and face, so it is far larger than the STL: in our tests the STEP came to roughly 0.9 KB per triangle, so 100,000 triangles make a file of around 90 MB. For reference work in CAD, a few tens of thousands of triangles is usually enough.</p><p>CadHop does not reduce meshes itself. To lower the triangle count, use a mesh program first, for example the Decimate modifier in Blender (set a ratio such as 0.2, apply it, export a new STL) or Quadric Edge Collapse Decimation in MeshLab, then drop the smaller STL here.</p><table><thead><tr><th>In the mesh</th><th>In the STEP file</th></tr></thead><tbody><tr><td>Shape and size</td><td>Kept, each triangle as a flat face, in millimetres</td></tr><tr><td>Closed or open mesh</td><td>Closed: faceted solid. Open: surface model</td></tr><tr><td>Round holes and curves</td><td>Stay faceted; no smooth surfaces are recovered</td></tr><tr><td>Design history, sketches</td><td>Not in an STL, so not in the STEP</td></tr><tr><td>Several objects (3MF, OBJ, GLB)</td><td>Combined into one body</td></tr><tr><td>Colours and textures</td><td>Not written</td></tr></tbody></table>"
       }
-    ]
+    ],
+    "dropNote": "STEP export: up to 300,000 triangles"
   },
   {
     "slug": "step-file-viewer",
@@ -1213,7 +1214,8 @@
         "h2": "Unterschied zwischen STL und STEP",
         "html": "<p>STL beschreibt nur die Oberfläche eines Modells, und zwar als Netz aus Dreiecken ohne Maßeinheit. STEP ist das Austauschformat der CAD-Programme: Es speichert Flächen, Kanten und Volumenkörper mit Einheit. Die echten Rundungen eines Modells stecken aber nicht in der STL-Datei. Deshalb kann keine Umwandlung sie zurückholen – CadHop schreibt jedes Dreieck als ebene Fläche in die STEP-Datei.</p><table><thead><tr><th></th><th>STL</th><th>STEP von CadHop</th></tr></thead><tbody><tr><td>Geometrie</td><td>Dreiecksnetz</td><td>ebene Dreiecksflächen (facettiert)</td></tr><tr><td>Bohrungen und Radien</td><td>durch Dreiecke angenähert</td><td>weiterhin angenähert, nicht als Zylinder oder Radius bearbeitbar</td></tr><tr><td>Maßeinheit</td><td>keine</td><td>Millimeter</td></tr><tr><td>Volumenkörper</td><td>–</td><td>bei geschlossenem Netz ja, sonst Flächenmodell</td></tr><tr><td>Mehrere Objekte (aus 3MF, OBJ oder GLB)</td><td>–</td><td>werden zu einem gemeinsamen Körper</td></tr><tr><td>Dateigröße</td><td>kompakt</td><td>deutlich größer (Textformat)</td></tr></tbody></table><p>Im CAD-Programm eignet sich das Ergebnis als Referenz: zum Messen, zum Ausrichten anderer Teile oder um daran neue Geometrie zu konstruieren. Die Datei ist kleiner und lässt sich flüssiger bearbeiten, wenn das Netz weniger Dreiecke hat.</p>"
       }
-    ]
+    ],
+    "dropNote": "STEP-Export: bis zu 300.000 Dreiecke"
   },
   {
     "slug": "de/step-to-stl",

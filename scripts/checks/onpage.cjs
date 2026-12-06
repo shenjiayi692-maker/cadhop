@@ -13,6 +13,7 @@ module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl,
     const found = WORDS.filter((w) => bodyText(html).includes(w));
     if (found.length) throw new Error('static HTML body contains: ' + found.join(', '));
     if (!/<template id="tplControls">[\s\S]*Mesh quality[\s\S]*<\/template>/.test(html)) throw new Error('option panels not in a <template>');
+    if (!/<small class="formats">Opens STEP\/STP, IGES\/IGS[^<]*no fixed file size limit/.test(html)) throw new Error('drop box does not list the supported formats and size');
     await page.goto(BASE + '/step-to-stl/');
     if (await page.$('#controls')) throw new Error('#controls in the DOM before a file is opened');
     ok(L('option text not in the static page before a file'), 'no ' + WORDS.join(' / ') + ' in /step-to-stl/ body; panels only in <template>');
