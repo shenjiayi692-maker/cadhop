@@ -62,7 +62,7 @@ for (const b of document.querySelectorAll('#samples [data-sample]')) b.addEventL
   b.disabled = true;
   try {
     const r = await fetch(b.dataset.sample); if (!r.ok) throw new Error('HTTP ' + r.status);
-    await open(new File([await r.blob()], b.dataset.sample.split('/').pop()));
+    await open(new File([await r.blob()], b.dataset.sample.split('/').pop()), true);
   } catch (e) { console.error(e); status(F(T.cannotRead, { msg: errText(e) }), 'err'); }
   b.disabled = false;
 });
@@ -78,13 +78,15 @@ function ensureControls() {
   wireControls();
 }
 
-async function open(file) {
+async function open(file, sample = false) {
   ensureControls();
   const ext = file.name.split('.').pop().toLowerCase();
   if (!ALL.includes(ext)) { track('open_fail', 'unsupported:' + ext); return status(F(T.unsupported, { ext }), 'err'); }
-  track('open', ext);
+  // sample files are counted under their own event so they never mix with real opens/exports
+  const tag = sample ? 'sample:' : '';
+  track(sample ? 'sample' : 'open', ext);
   status(F(T.reading, { name: file.name, mb: (file.size / 1048576).toLocaleString(T.locale, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) }));
-  src = { name: file.name.replace(/\.[^.]+$/, ''), ext, buf: await file.arrayBuffer() };
+  src = { name: file.name.replace(/\.[^.]+$/, ''), ext, tag, buf: await file.arrayBuffer() };
   $('scale').value = 'auto';
   await load();
 }
@@ -96,11 +98,11 @@ async function load() {
     show(model);
     const file = `${src.name}.${src.ext}`;
     status(ACCEPT.includes(src.ext) ? F(T.loaded, { file }) : F(T.loadedOther, { file, types: ACCEPT.slice(0, 2).join('/').toUpperCase() }), 'ok');
-    track('open_ok', src.ext);
+    track(src.tag ? 'sample_ok' : 'open_ok', src.ext);
   } catch (e) {
     console.error(e); model = null;
     status(F(T.cannotRead, { msg: errText(e) }), 'err');
-    track('open_fail', src.ext);
+    track(src.tag ? 'sample_fail' : 'open_fail', src.ext);
   }
 }
 
@@ -284,8 +286,8 @@ function wireControls() {
         save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
       }
       status(F(T.done, { file: lastSaved }), 'ok');
-      track('export_ok', src.ext + ':' + fmt);
-    } catch (e) { console.error(e); status(F(T.exportFailed, { msg: errText(e) }), 'err'); track('export_fail', src.ext + ':' + fmt); }
+      track('export_ok', (src.tag || '') + src.ext + ':' + fmt);
+    } catch (e) { console.error(e); status(F(T.exportFailed, { msg: errText(e) }), 'err'); track('export_fail', (src.tag || '') + src.ext + ':' + fmt); }
     btn.disabled = false;
   });
 }

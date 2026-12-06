@@ -3,9 +3,9 @@
     "slug": "",
     "kw": "3d file converter",
     "title": "Free 3D File Converter & Viewer — Unlimited, No Upload",
-    "h1": "Convert and view 3D files in your browser",
-    "description": "Free online 3D converter and viewer with no daily limits. Open STEP, IGES, STL, 3MF, OBJ and GLB files, check dimensions, export to STL, 3MF, OBJ, GLB or STEP. No upload.",
-    "lead": "Drop a CAD or mesh file. You get a 3D preview with the part's size, then download it in the format you need. Everything runs on your device — nothing is uploaded.",
+    "h1": "3D file converter and viewer that runs in your browser",
+    "description": "Free 3D file converter and viewer, no daily limit, no account. Open STEP, IGES, STL, 3MF, OBJ or GLB, check the size, export STL, 3MF, OBJ, GLB or STEP.",
+    "lead": "This 3D file converter opens CAD and mesh files (STEP, STP, IGES, STL, 3MF, OBJ, GLB) and saves them as STL, 3MF, OBJ, GLB or STEP. You see a 3D preview with the model's size before you download, and everything runs on your device: nothing is uploaded.",
     "kind": "convert",
     "accept": [
       "step",
@@ -28,8 +28,9 @@
       "step"
     ],
     "steps": [
-      "Drop your 3D or CAD file into the box (or click to choose it).",
-      "Rotate the preview and check the size shown under it.",
+      "Drop your 3D or CAD file into the box, or click to choose it.",
+      "Rotate the preview and check the size, triangle count and number of parts shown under it.",
+      "If the size is off by a unit (for example 25.4 times too small), change Scale.",
       "Pick an output format and click Download."
     ],
     "faq": [
@@ -42,9 +43,39 @@
         "STEP (.step, .stp), IGES (.iges, .igs), BREP, STL (binary and ASCII), 3MF, OBJ and glTF/GLB."
       ],
       [
+        "Which output format should I choose?",
+        "STL for most slicers. 3MF if you want millimetres written into the file and separate parts kept as separate objects. OBJ or GLB for Blender and other 3D programs; both keep colours (OBJ as a .zip with its .mtl file when the model has several colours or textures). STEP if a CAD program only imports STEP, keeping in mind it will be made of flat triangle faces."
+      ],
+      [
+        "Is there a daily limit on this 3D file converter?",
+        "No. There is no daily limit, no limit on the number of files and no account. Each conversion runs on your own device, so there is no server queue to wait in."
+      ],
+      [
         "Is there a file size limit?",
         "There is no fixed limit; it depends on your computer's memory. Files of a few hundred MB usually work on a desktop browser."
+      ],
+      [
+        "What happens to assemblies with several parts?",
+        "Parts stay in their positions. STL merges them into one file; 3MF, OBJ and GLB keep them as separate objects. To pick which parts to export, use the STEP file viewer."
+      ],
+      [
+        "Why is my converted model the wrong size?",
+        "STL and OBJ files have no units. If the size under the preview looks 25.4 times too small, the file was made in inches: set Scale to inches → mm before you download. GLB files are in metres and are scaled to millimetres for STL, 3MF and STEP automatically."
       ]
+    ],
+    "h2": {
+      "howto": "How to use the 3D file converter",
+      "faq": "3D file converter FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What this converter does not do",
+        "html": "<p>Many online converters upload your file to a server, ask you to sign up, cap you at a few conversions a day or email you a link when the job is done. This one does none of that:</p><ul><li><strong>No upload.</strong> The file is read and converted by code running in your browser, so client parts and unreleased designs stay on your computer.</li><li><strong>No daily limit and no file count limit.</strong> Convert as many files as you like; the only limit on file size is your device's memory.</li><li><strong>No account and no email.</strong> The converted file is saved straight from the page to your downloads.</li></ul><p>It also does not repair, simplify or edit models. What you download has the same shape as what you dropped in, scaled if you chose a different unit.</p>"
+      },
+      {
+        "h2": "Which tool fits your task",
+        "html": "<p>This page accepts every supported format. The pages below do the same work with settings and explanations for one job:</p><ul><li><a href=\"/step-to-stl/\">STEP to STL</a> — a CAD part for your slicer, with Coarse, Normal or Fine mesh quality.</li><li><a href=\"/stl-to-step/\">STL to STEP</a> — a mesh as a faceted STEP for Fusion, SolidWorks or FreeCAD.</li><li><a href=\"/3mf-to-stl/\">3MF to STL</a> — a slicer project for a program that only takes STL.</li><li><a href=\"/obj-to-stl/\">OBJ to STL</a> — a model from Blender, SketchUp or a scanner app for printing.</li><li><a href=\"/glb-to-stl/\">GLB to STL</a> — a glTF model scaled from metres to millimetres for printing.</li><li><a href=\"/stl-viewer/\">STL viewer</a> — look at an STL and check its size without converting it.</li><li><a href=\"/step-file-viewer/\">STEP file viewer</a> — open a STEP or STP assembly, list its parts, hide parts and download only the ones you need.</li><li><a href=\"/image-to-stl/\">Image to STL</a> — a picture turned into a relief where brightness becomes height.</li><li><a href=\"/lithophane-maker/\">Lithophane maker</a> — a photo as a flat, curved or cylindrical lithophane.</li></ul>"
+      }
     ]
   },
   {
@@ -53,7 +84,7 @@
     "title": "3MF to STL Converter — Free & Unlimited, No Upload",
     "h1": "Convert 3MF to STL",
     "description": "Convert .3mf files from Bambu Studio, PrusaSlicer, Cura or Windows 3D Builder to STL for free. Runs in your browser — no upload, no sign-up, no limits.",
-    "lead": "Slicer project saved as .3mf but another program only takes STL? Drop the 3MF here. Every object on the plate is kept in place and merged into one STL, or you can keep them as separate parts in OBJ or GLB.",
+    "lead": "Use this 3MF to STL converter when a slicer project saved as .3mf has to go into a program that only takes STL. Every object in the file is kept in place and merged into one STL, or you can keep the objects separate by choosing OBJ or GLB. The file is read in your browser and never uploaded.",
     "kind": "convert",
     "accept": [
       "3mf"
@@ -65,32 +96,59 @@
       "glb"
     ],
     "steps": [
-      "Drop your .3mf file into the box.",
-      "Check the preview and the overall size of the plate.",
-      "Click Download STL."
+      "Drop your .3mf file into the box (from Bambu Studio, PrusaSlicer, OrcaSlicer, Cura or Windows 3D Builder).",
+      "Check that the preview shows every object you expect and that the size line looks right.",
+      "Choose STL for one merged file, or OBJ or GLB to keep objects separate (GLB also keeps colours stored as 3MF materials).",
+      "Click Download."
     ],
     "faq": [
       [
         "Why convert 3MF to STL?",
-        "3MF is the default project format of Bambu Studio, PrusaSlicer and Windows 3D Builder. Many older slicers, CNC/CAM tools and online print services still only accept STL."
+        "3MF is the default project format of Bambu Studio, PrusaSlicer, OrcaSlicer and Windows 3D Builder. Many older slicers, CNC/CAM tools, online print services and model sites still only accept STL."
       ],
       [
         "Are colors and print settings kept?",
-        "No. STL only stores geometry, so colors, materials and slicer settings are dropped. Use GLB if you need to keep colors."
+        "No. STL only stores geometry, so colours, filament assignments and slicer settings are dropped. Choose GLB to keep colours that are stored as 3MF materials; colours painted in the slicer are not read."
       ],
       [
         "Do multiple objects stay in position?",
-        "Yes. All objects and their placement on the build plate are kept in the exported file."
+        "Yes. All objects keep their placement and are saved together in one STL. Choose OBJ or GLB if you need them as separate objects."
+      ],
+      [
+        "Can I convert just one plate of a Bambu Studio project?",
+        "Not directly: every object in the 3MF is exported. Open the project in Bambu Studio or OrcaSlicer, delete the objects on the other plates, save a copy, and convert that."
+      ],
+      [
+        "Does 3MF to STL lose any detail?",
+        "No triangles are removed or simplified. A binary STL stores coordinates as 32-bit numbers, which is far finer than any printer can resolve."
+      ],
+      [
+        "Will the size be the same after conversion?",
+        "Yes for 3MF files in millimetres, which is what slicers save: keep Scale on Automatic and the STL has the same numbers, which slicers read as millimetres."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert 3MF to STL",
+      "faq": "3MF to STL FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What is inside a 3MF, and what this converter reads",
+        "html": "<p>A 3MF is a zip archive. The geometry sits in XML files under <code>3D/</code>: a main model file, and in projects from Bambu Studio and OrcaSlicer usually extra model files under <code>3D/Objects/</code>. Slicers also put their own data in the archive, in a <code>Metadata/</code> folder: plate layout, which filament each object or painted area uses, and the print profile.</p><p>The converter reads the model files under <code>3D/</code>: every object on the file's build list, with its position and rotation, objects made of several components, colours stored as standard 3MF materials or colour groups, and textures. It does not read the slicer's <code>Metadata/</code> files. In practice that means:</p><ul><li><strong>All plates at once.</strong> Every object in the file is exported, so a project with several plates gives you all of them in one STL. If you need one plate only, delete the other objects in your slicer and save a copy first.</li><li><strong>Modifiers and negative parts.</strong> The settings that mark a part as a modifier or negative volume live in the slicer's own files. Such parts may appear in the preview as ordinary solid parts; check before you download.</li><li><strong>Units.</strong> Coordinates are taken as millimetres, which is what slicers write. A 3MF saved in another unit comes out with the wrong size; fix it with Scale (for example inches → mm).</li></ul>"
+      },
+      {
+        "h2": "3MF to STL, OBJ or GLB: what is kept",
+        "html": "<table><thead><tr><th>In the 3MF</th><th>STL</th><th>OBJ</th><th>GLB</th></tr></thead><tbody><tr><td>Shape and position of each object</td><td>Kept</td><td>Kept</td><td>Kept</td></tr><tr><td>Several objects</td><td>Merged into one file</td><td>Separate objects</td><td>Separate objects</td></tr><tr><td>Object names</td><td>Lost</td><td>Kept</td><td>Kept</td></tr><tr><td>Colours stored as 3MF materials</td><td>Lost</td><td>Partly (per-object colours, as .mtl in a .zip)</td><td>Kept</td></tr><tr><td>Painted colours, filament per object</td><td>Lost</td><td>Lost</td><td>Lost</td></tr><tr><td>Print settings, supports, plate layout</td><td>Lost</td><td>Lost</td><td>Lost</td></tr><tr><td>Unit</td><td>None (read as mm)</td><td>None (same numbers as mm)</td><td>Metres (scaled ×0.001)</td></tr></tbody></table><p>Your original 3MF is not changed, so keep it if you will need the colours or settings again. For the reverse direction, see <a href=\"/stl-to-3mf/\">STL to 3MF</a>; to just look inside a model, the <a href=\"/stl-viewer/\">STL viewer</a> opens 3MF too.</p>"
+      }
     ]
   },
   {
     "slug": "step-to-stl",
     "kw": "step to stl",
-    "title": "STEP to STL Converter — Free & Unlimited, No Upload (STP to STL)",
+    "title": "STEP to STL Converter (STP to STL) — Free, No Upload",
     "h1": "Convert STEP (.step / .stp) to STL",
-    "description": "Convert STEP and STP files (.step / .stp) to STL for 3D printing, free and in your browser. Choose mesh quality, check dimensions, download. No upload, no daily limits.",
-    "lead": "Got a STEP or STP file from a CAD program or a supplier and need an STL for your slicer? Drop the .step or .stp file here. The solid is turned into a triangle mesh on your computer, and you can choose finer or coarser triangles.",
+    "description": "Convert STEP and STP files to STL for 3D printing in your browser. Choose Coarse, Normal or Fine mesh quality and check the size in mm. No upload.",
+    "lead": "This STEP to STL converter turns a .step or .stp CAD file into a triangle mesh your slicer can print, right in your browser. Drop the file, choose how fine the triangles should be, check the size in millimetres and download the STL. The file never leaves your computer.",
     "kind": "convert",
     "accept": [
       "step",
@@ -108,9 +166,10 @@
     ],
     "quality": true,
     "steps": [
-      "Drop your .step or .stp file into the box.",
-      "Pick a mesh quality: Fine for small curved parts, Normal for most prints.",
-      "Check the size in the preview, then click Download STL."
+      "Drop your .step or .stp file (or .iges / .igs) into the box.",
+      "Pick a mesh quality: Normal for most prints, Fine for small holes and fillets.",
+      "Check the size, triangle count and number of parts under the preview.",
+      "Click Download STL, or choose 3MF to keep assembly parts as separate objects."
     ],
     "faq": [
       [
@@ -119,29 +178,47 @@
       ],
       [
         "Is STEP to STL lossless?",
-        "No. STEP stores exact curved surfaces; STL approximates them with flat triangles. Choose Fine quality for smoother curves, at the cost of a bigger file."
+        "No. STEP stores exact curved surfaces; STL approximates them with flat triangles, and the feature history is not carried over. Choose Fine quality for smoother curves, at the cost of a bigger file."
       ],
       [
-        "What units does the STL use?",
-        "Millimetres. CadHop converts the STEP geometry to millimetres when it reads the file, whatever unit it was designed in, so with the default scale the STL values are millimetres — exactly how slicers read STL. The STL file itself stores no unit."
+        "Which mesh quality should I choose?",
+        "Normal for most FDM prints. Fine for small parts, small holes, visible fillets and resin printing. Coarse for large, mostly flat parts or when you only need a quick check and a small file."
       ],
       [
-        "Can it open IGES files too?",
-        "Yes, .iges and .igs files work the same way."
+        "My part was designed in inches. Will the STL be the right size?",
+        "Yes. CadHop converts the STEP geometry to millimetres when it reads the file, whatever unit it was designed in, so with Scale on Automatic the STL values are millimetres, which is how slicers read STL. The STL file itself stores no unit."
+      ],
+      [
+        "Can I convert a STEP assembly to STL?",
+        "Yes. All parts keep their positions and are saved in one STL. If you need the parts separately, download 3MF, OBJ or GLB, or use the STEP file viewer to export only the parts you want."
       ],
       [
         "Is a .stp file the same as a .step file?",
         "Yes. STP and STEP are two file extensions for the same format (ISO 10303, \"STEP\"). Windows-era programs often save .stp, others save .step; this tool treats them the same."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert STEP to STL",
+      "faq": "STEP to STL FAQ"
+    },
+    "sections": [
+      {
+        "h2": "How STEP to STL conversion works",
+        "html": "<p>A STEP file describes exact surfaces: a hole is a true cylinder, a fillet a true arc. STL can only store flat triangles, so the converter (Open CASCADE, running in your browser) covers each surface with triangles that stay close to the real shape. <strong>Mesh quality</strong> sets how close: a maximum distance from the true surface, as a share of the model's overall size, and a maximum bend between neighbouring triangles.</p><table><thead><tr><th>Quality</th><th>Max distance</th><th>Max bend per segment</th><th>In practice</th></tr></thead><tbody><tr><td>Coarse</td><td>0.3% of model size (about 0.3 mm on a 100 mm part)</td><td>0.8 rad (about 46°)</td><td>Small holes can come out as rough octagons. Smallest file; fine for large, boxy parts or a quick check.</td></tr><tr><td>Normal</td><td>0.1% (about 0.1 mm)</td><td>0.5 rad (about 29°)</td><td>A full circle gets at least about 13 segments. Good for most FDM prints.</td></tr><tr><td>Fine</td><td>0.01% (about 0.01 mm)</td><td>0.15 rad (about 9°)</td><td>At least about 42 segments per circle. Smooth fillets and small holes, resin prints. Largest file.</td></tr></tbody></table><p>The distance scales with the whole model, so a small hole in a large assembly gets coarser triangles than on a small part. If a 3 mm hole looks faceted, switch to Fine: the file is meshed again straight away, and the triangle count under the preview shows how much bigger the STL will be.</p><p><strong>Units.</strong> A STEP file stores its unit, and CadHop converts the geometry to millimetres when it reads it. A part designed in inches arrives at the right size, so leave Scale on Automatic; picking “inches → mm” would make it 25.4 times too big. If a shop or CAM program wants an STL in inch numbers, choose “mm → inches”.</p><p><strong>Assemblies.</strong> Every part keeps its position, and the line under the preview shows how many parts were found. STL has no idea of parts, so they are merged into one file. Download 3MF to keep each part as its own object (useful for multi-colour printing), or OBJ or GLB to keep them as separate named objects. To print only some parts, hide the rest in the <a href=\"/step-file-viewer/\">STEP file viewer</a> and download from there.</p><p><strong>IGES and BREP.</strong> .iges, .igs and .brep files are read the same way. IGES files often hold loose surfaces rather than closed solids; the STL then has gaps where the surfaces do not meet, and a slicer may report errors. CadHop does not repair meshes, so close such gaps in your CAD program before converting.</p>"
+      },
+      {
+        "h2": "What a STEP to STL conversion keeps and loses",
+        "html": "<table><thead><tr><th>In the STEP file</th><th>In the result</th></tr></thead><tbody><tr><td>Shape and dimensions</td><td>Kept, as triangles within the chosen quality, in millimetres</td></tr><tr><td>Exact curves (holes, fillets, threads)</td><td>Approximated by flat facets</td></tr><tr><td>Part positions in an assembly</td><td>Kept</td></tr><tr><td>Parts as separate objects, part names</td><td>Merged and unnamed in STL; kept in 3MF, OBJ and GLB</td></tr><tr><td>Part colours</td><td>Lost in STL; kept in GLB</td></tr><tr><td>Feature history, sketches, tolerances, materials</td><td>Lost: only the shape is converted</td></tr></tbody></table><p>Before printing, a quick check in Cura, PrusaSlicer or Bambu Studio saves a failed print:</p><ul><li>Compare the size the slicer shows with the size shown here.</li><li>The STL keeps the orientation from CAD, which is not always the best side to print on. Lay the part on its largest flat face.</li><li>Parts that touch or overlap in the assembly, such as a pin in a hole, print fused together.</li></ul>"
+      }
     ]
   },
   {
     "slug": "stl-to-step",
     "kw": "stl to step",
-    "title": "STL to STEP Converter — Free & Unlimited, No Upload (STL to STP)",
+    "title": "STL to STEP Converter (STL to STP) — Free, No Upload",
     "h1": "Convert STL to STEP (.step / .stp)",
-    "description": "Convert STL meshes to STEP or STP files that open in Fusion, SolidWorks, FreeCAD and Onshape. Free, runs in your browser, no upload, no daily limits.",
-    "lead": "Need to bring an STL into a CAD program that only imports STEP or STP? Drop it here. You get a STEP file made of the mesh's triangles (a faceted solid) that CAD programs can open, measure and use as a reference.",
+    "description": "Convert STL to STEP (.step / .stp) in your browser for Fusion, SolidWorks or FreeCAD. Get a faceted solid you can measure and model around. No upload.",
+    "lead": "This STL to STEP converter wraps an STL mesh in a STEP (.step / .stp) file, so CAD programs that expect STEP can open it. Each triangle becomes a flat face: a closed mesh comes out as a faceted solid, an open one as a surface model. It runs in your browser and the file is never uploaded.",
     "kind": "convert",
     "accept": [
       "stl",
@@ -155,8 +232,9 @@
       "step"
     ],
     "steps": [
-      "Drop your .stl file into the box.",
-      "Check the preview and triangle count (very large meshes make heavy STEP files).",
+      "Drop your .stl file into the box (3MF, OBJ and GLB work too).",
+      "Check the triangle count under the preview: up to 300,000 triangles can be exported.",
+      "Check the size. If the STL was made in inches, set Scale to “inches → mm”.",
       "Click Download STEP."
     ],
     "faq": [
@@ -166,25 +244,47 @@
       ],
       [
         "Which programs open the result?",
-        "The file is written as a STEP AP214 faceted solid. It opens in FreeCAD, Fusion, SolidWorks, Onshape and most CAD viewers."
+        "The file is written as a STEP AP214 faceted solid (or surface model for open meshes). It opens in FreeCAD, Fusion, SolidWorks, Onshape and most CAD viewers."
       ],
       [
-        "My STEP is huge — why?",
-        "STEP is a text format and stores every triangle. Reduce the mesh in your modelling software first if it has more than a few hundred thousand triangles."
+        "Why did my STL to STEP file import as surfaces, not a solid?",
+        "The mesh is not closed: at least one edge belongs to only one triangle, for example where a scan has holes or faces are missing. Close the holes in a mesh program, export a new STL and convert again to get a faceted solid."
       ],
       [
-        "Can I get a .stp file instead of .step?",
-        "Yes. The download is a standard STEP file; rename the extension from .step to .stp if your program or supplier asks for STP. The content is identical."
+        "How large can the STL be?",
+        "Up to 300,000 triangles; the triangle count is shown under the preview before you download. The STEP file is roughly 0.9 KB per triangle, so reduce big meshes first, for example with Blender's Decimate modifier."
+      ],
+      [
+        "Can I convert STL to STP instead of STEP?",
+        "Yes. The download is a standard STEP file with the .step extension; rename it to .stp if your program or supplier asks for STP. The content is identical."
+      ],
+      [
+        "What unit does the STEP file use?",
+        "Millimetres. An STL stores no unit, so its numbers are read as millimetres, the same way slicers read them, and the STEP file declares millimetres. If the STL was exported in inches, choose “inches → mm” under Scale and check the size line before downloading."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert STL to STEP",
+      "faq": "STL to STEP FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What a faceted STEP file is, and what you can do with it",
+        "html": "<p>An STL is only a list of triangles. It has no record of the cylinders, fillets or sketches it was made from, so no converter can bring those back on its own. CadHop writes every triangle as a flat face in a STEP AP214 file, with corners and edges shared between neighbouring faces. That is a <strong>faceted</strong> body: the right shape, built from many small planes.</p><p>Before writing, it checks whether every edge is shared by exactly two triangles. If so, the mesh is closed (watertight) and you get a <strong>faceted solid</strong>. If any edge is open, as in a 3D scan with holes or a model with missing faces, you get a <strong>surface model</strong>. It opens and can be measured, but CAD programs do not treat it as a solid with a volume.</p><p>In Fusion, SolidWorks or FreeCAD the file opens as one body with one face per triangle. You can:</p><ul><li>measure between corners and flat faces, and read the overall size;</li><li>use it as a reference to model a clean part over it, or to design a case, bracket or holder that fits it;</li><li>with a faceted solid, use it in boolean operations, for example subtract it from a block to make a cavity or a fixture.</li></ul><p>What you cannot do is edit it like a native part. There is no feature tree; a round hole is a many-sided prism, so its diameter cannot be changed as a feature, and measured across the flats it reads slightly smaller than the original. Many faces also make CAD operations slower. In FreeCAD, Part → Refine shape merges triangles that lie in the same plane, which makes boxy parts much lighter to work with (a FreeCAD feature, not part of CadHop).</p>"
+      },
+      {
+        "h2": "Triangle limit, file size and what is kept",
+        "html": "<p>CadHop exports meshes with up to 300,000 triangles; above that, the export stops and asks you to simplify the mesh. STEP is a text format that spells out every point, edge and face, so it is far larger than the STL: in our tests the STEP came to roughly 0.9 KB per triangle, so 100,000 triangles make a file of around 90 MB. For reference work in CAD, a few tens of thousands of triangles is usually enough.</p><p>CadHop does not reduce meshes itself. To lower the triangle count, use a mesh program first, for example the Decimate modifier in Blender (set a ratio such as 0.2, apply it, export a new STL) or Quadric Edge Collapse Decimation in MeshLab, then drop the smaller STL here.</p><table><thead><tr><th>In the mesh</th><th>In the STEP file</th></tr></thead><tbody><tr><td>Shape and size</td><td>Kept, each triangle as a flat face, in millimetres</td></tr><tr><td>Closed or open mesh</td><td>Closed: faceted solid. Open: surface model</td></tr><tr><td>Round holes and curves</td><td>Stay faceted; no smooth surfaces are recovered</td></tr><tr><td>Design history, sketches</td><td>Not in an STL, so not in the STEP</td></tr><tr><td>Several objects (3MF, OBJ, GLB)</td><td>Combined into one body</td></tr><tr><td>Colours and textures</td><td>Not written</td></tr></tbody></table>"
+      }
     ]
   },
   {
     "slug": "step-file-viewer",
     "kw": "step file viewer",
-    "title": "STEP File Viewer Online — See Parts, Hide & Measure, No Upload",
+    "title": "STEP File Viewer Online — Parts List & Sizes, No Upload",
     "h1": "Free online STEP / STP file viewer",
-    "description": "Open .step and .stp files in your browser. See every part of an assembly with its size, hide or isolate parts, and download only the parts you need. No upload.",
-    "lead": "Drop a STEP or STP file to see it in 3D and get a list of its parts. Check the size of each part, hide or isolate parts to look inside an assembly, and download just the parts you need as STL, 3MF, OBJ or GLB. Nothing is uploaded.",
+    "description": "Open .step and .stp files in your browser. See every part with its size in mm, hide or isolate parts, download only the parts you need. No upload.",
+    "lead": "This STEP file viewer opens .step and .stp files in your browser and lists every part in them with its size in millimetres. Hide or isolate parts to look inside an assembly, and download just the parts you need as STL, 3MF, OBJ or GLB. Nothing is installed and nothing is uploaded.",
     "kind": "view",
     "addon": "parts",
     "accept": [
@@ -202,9 +302,10 @@
       "glb"
     ],
     "steps": [
-      "Drop your .step or .stp file into the box. Drag to rotate, scroll to zoom, right-drag to pan.",
-      "Use the parts list below the preview: click a part's name to highlight it, untick parts to hide them, or use Isolate to see one part alone.",
-      "Read each part's size in millimetres, then download the visible parts as STL, 3MF, OBJ or GLB if you need a mesh."
+      "Drop your .step or .stp file into the box. The first time, the CAD engine (about 7 MB) loads; after that, files open faster.",
+      "Rotate with the left mouse button or one finger, zoom with the scroll wheel or a pinch, pan with the right mouse button or two fingers.",
+      "In the parts list, click a part's name to highlight it, untick parts to hide them, or use Isolate to see one part alone.",
+      "Read each part's size in millimetres. If you need a mesh, pick a format and download the visible parts."
     ],
     "faq": [
       [
@@ -213,11 +314,11 @@
       ],
       [
         "How do I open a STP file without CAD software?",
-        "Drop the .stp file into the box above. It opens in your browser in a few seconds; you can rotate it, look through its parts and read their sizes. Nothing to install, and the file is never sent anywhere."
+        "Drop the .stp file into the box above. It opens in your browser; you can rotate it, look through its parts and read their sizes. Nothing to install, and the file is never sent anywhere."
       ],
       [
-        "Can I see the parts of an assembly?",
-        "Yes. Every body in the file is listed with its name from the CAD program, its colour, its size (width × depth × height) and its triangle count. Parts without a name are listed as Part 1, Part 2 and so on. With more than 15 parts a search box appears."
+        "Does the STEP file viewer work on a phone?",
+        "Yes. Tap the box to choose the file, rotate with one finger, pinch to zoom and drag with two fingers to pan. The CAD engine is about 7 MB and loads the first time, so a large assembly takes longer on a phone than on a desktop."
       ],
       [
         "How do I hide parts or see one part alone?",
@@ -232,22 +333,32 @@
         "Each part's bounding-box size is shown in millimetres, and the overall size of the whole model is shown above the list. Point-to-point measuring is not available yet."
       ],
       [
-        "Is it safe for confidential parts?",
-        "Yes. The file is read on your own computer; it is never sent anywhere."
-      ],
-      [
         "Is a .stp file the same as a .step file?",
-        "Yes. STP and STEP are two file extensions for the same format (ISO 10303, \"STEP\"). Windows-era programs often save .stp, others save .step; this tool treats them the same."
+        "Yes. STP and STEP are two file extensions for the same format (ISO 10303, \"STEP\"). Windows-era programs often save .stp, others save .step; this viewer treats them the same. It also opens IGES (.iges, .igs) and BREP files with the same parts list."
       ]
+    ],
+    "h2": {
+      "howto": "How to open a STEP file online",
+      "faq": "STEP file viewer FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What the STEP file viewer shows you",
+        "html": "<p>Above the list you get the number of parts, the overall size of the model and its triangle count. Each row in the list shows:</p><ul><li>the part's <strong>name</strong> as saved by the CAD program (unnamed bodies become Part 1, Part 2 …; repeated names get #1, #2),</li><li>its <strong>colour</strong> from the file,</li><li>its <strong>size</strong> as width × depth × height in millimetres,</li><li>its <strong>triangle count</strong> in the preview mesh.</li></ul><p>With more than 15 parts a search box appears; several words must all match. Show all, Hide all and Isolate then act on the matching parts only, which helps with large assemblies where you only care about, say, every <code>bracket</code>.</p><p>The file is converted to millimetres when it opens, whatever unit it was saved in. Sizes are measured on the preview mesh, which follows the true surfaces within 0.1% of the model's overall size. That is close enough to check a supplier's part against your drawing, but it is not an inspection measurement.</p><p>Typical reasons to open a STEP file here:</p><ul><li>A supplier or customer sent a .step or .stp and you have no CAD program on this computer, or you are on a phone.</li><li>You want to check a part's size, or how many parts an assembly has, before you order, print or quote it.</li><li>You need one part from an assembly as an STL: hide the rest and download.</li><li>The file is confidential: it is read on your device and never sent anywhere.</li></ul>"
+      },
+      {
+        "h2": "What it can't do, and where to go next",
+        "html": "<ul><li><strong>No editing.</strong> You cannot change, move or save parts back to STEP. The downloads are meshes (STL, 3MF, OBJ, GLB).</li><li><strong>No point-to-point measuring.</strong> Sizes are bounding boxes of each part and of the whole model.</li><li><strong>No assembly tree.</strong> Parts are shown as one flat list; sub-assembly grouping from the CAD program is not shown.</li><li><strong>No drawings or annotations.</strong> Only the 3D shapes are read.</li></ul><p>Next steps:</p><ul><li><a href=\"/step-to-stl/\">STEP to STL</a> — the same conversion with a mesh quality choice (Coarse, Normal, Fine) for 3D printing. This viewer always uses Normal.</li><li>Download from this page with parts hidden: STL merges the visible parts into one file; 3MF, OBJ and GLB keep them as separate objects.</li><li>Have a mesh file instead? Use the <a href=\"/stl-viewer/\">STL viewer</a>.</li></ul>"
+      }
     ]
   },
   {
     "slug": "stl-viewer",
     "kw": "stl viewer",
-    "title": "STL Viewer Online — Open STL Files Free in Your Browser",
+    "title": "STL Viewer Online — Open STL Files Free, No Upload",
     "h1": "Free online STL viewer",
-    "description": "View STL files online for free. Rotate, zoom, check size in mm and triangle count before printing. Works with binary and ASCII STL. No upload.",
-    "lead": "Drop an STL to check it before you print: see it in 3D, read its size in millimetres and its triangle count. Nothing is uploaded.",
+    "description": "Free online STL viewer: rotate and zoom, read the size in mm and triangle count, fix inch-sized files. Binary and ASCII STL, works on phones. No upload.",
+    "lead": "This STL viewer opens an .stl file in your browser so you can check it before you print or send it on: turn it around, read its size in millimetres and see how many triangles it has. Nothing is installed and nothing is uploaded.",
     "kind": "view",
     "accept": [
       "stl",
@@ -264,23 +375,54 @@
       "step"
     ],
     "steps": [
-      "Drop your .stl file into the box.",
-      "Drag to rotate, scroll to zoom, right-drag to pan.",
-      "Check the size and triangle count shown under the preview."
+      "Drop your .stl file into the box, or tap it on a phone to pick the file.",
+      "Rotate with the left mouse button or one finger, zoom with the scroll wheel or a pinch, pan with the right mouse button or two fingers.",
+      "Read the size and triangle count under the preview. If the size is 25.4 times too small, set Scale to inches → mm.",
+      "Optional: pick 3MF, OBJ, GLB or STEP and click Download to save a converted copy."
     ],
     "faq": [
       [
+        "Can I open an STL file without installing anything?",
+        "Yes. Drop it into the box above and it opens in your browser in a few seconds. The file is read on your device and never uploaded."
+      ],
+      [
         "Binary or ASCII STL?",
-        "Both work."
+        "Both work. The viewer also opens 3MF, OBJ and GLB files if you drop one of those instead."
       ],
       [
         "Why is my model tiny or huge?",
-        "STL has no units. Most files are in millimetres; if the size looks 25.4× off, the file was saved in inches."
+        "STL has no units. Most files are in millimetres, so that is how the size is shown. If it looks 25.4 times too small, the file was saved in inches: set Scale to inches → mm and the size line updates. Files from some programs are in centimetres or metres; the Scale menu has those too."
       ],
       [
-        "Can I convert it too?",
-        "Yes, pick a format below the preview and click Download."
+        "Does the STL viewer work on a phone?",
+        "Yes. Tap the box to choose the file, rotate with one finger, and pinch or drag with two fingers to zoom and pan."
+      ],
+      [
+        "Can it check whether my STL will print?",
+        "Only roughly: you see its shape, size and triangle count. It does not look for holes, flipped faces or thin walls. Load the file into your slicer for that."
+      ],
+      [
+        "Can I edit or repair the STL here?",
+        "No. You can change its scale and save it as 3MF, OBJ, GLB or STEP, but the shape itself is not changed."
+      ],
+      [
+        "How many triangles can it open?",
+        "There is no fixed limit; it depends on your device's memory. The STEP download is limited to 300,000 triangles."
       ]
+    ],
+    "h2": {
+      "howto": "How to view an STL file online",
+      "faq": "STL viewer FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What you can check in the STL viewer",
+        "html": "<p>The line under the preview shows three numbers:</p><ul><li><strong>Size</strong> — width × depth × height of the model's bounding box. An STL has no unit, so the numbers are read as millimetres, the way slicers read them.</li><li><strong>Triangles</strong> — how many facets the mesh has. A few thousand means a simple or low-detail model; millions usually means a 3D scan or a very fine export, which makes a large file.</li><li><strong>Parts</strong> — an STL always counts as one part, even when it holds several separate pieces.</li></ul><p>STL files are usually saved with Z pointing up, so the preview turns the model to stand upright. The <strong>Scale</strong> menu changes the size line as you pick an option: inches → mm (×25.4), cm → mm (×10), metres → mm (×1000) or mm → inches. Use it when the size is clearly wrong, for example a phone stand that reads 6 × 3 × 4.</p><p>Common reasons to open an STL here rather than in a slicer or CAD program:</p><ul><li>You downloaded a model and want to see what it is and how big it is before you slice it.</li><li>Someone sent you a file and you are on a phone or a computer without 3D software.</li><li>You want to know if the file was saved in inches before you print it at the wrong size.</li><li>The part is confidential: the file is read on your device and never sent anywhere.</li></ul>"
+      },
+      {
+        "h2": "What the STL viewer can't do, and what to do next",
+        "html": "<p>It is a viewer and converter, not an editor. You cannot move, cut, repair or resize single features, and it does not check for holes, flipped normals or wall thickness: your slicer reports those when you load the file. Point-to-point measuring is not available; the size shown is the bounding box.</p><p>If you need the file in another format, use the menu under the preview or go to the converter for that task:</p><ul><li><a href=\"/stl-to-3mf/\">STL to 3MF</a> — one file in millimetres for PrusaSlicer, Bambu Studio or Cura.</li><li><a href=\"/stl-to-step/\">STL to STEP</a> — to open the mesh as a reference in Fusion, SolidWorks or FreeCAD. The result is made of flat triangle faces, not smooth editable surfaces.</li><li><a href=\"/stl-to-obj/\">STL to OBJ</a> — for Blender and other 3D programs.</li><li>Have a CAD file instead? The <a href=\"/step-file-viewer/\">STEP file viewer</a> opens .step and .stp files and lists their parts.</li></ul>"
+      }
     ]
   },
   {
@@ -288,8 +430,8 @@
     "kw": "obj to stl",
     "title": "OBJ to STL Converter — Free & Unlimited, No Upload",
     "h1": "Convert OBJ to STL",
-    "description": "Convert Wavefront .obj models to STL for 3D printing. Free, in your browser, no upload or sign-up. No daily limits.",
-    "lead": "Drop an .obj model (from Blender, SketchUp, ZBrush or a 3D scanner app). All of its objects are merged into one STL for your slicer, and the size in millimetres is shown before you download, so you can catch unit problems early.",
+    "description": "Convert OBJ to STL for 3D printing in your browser. Merges all objects into one STL and fixes Blender metre scale. Free, no upload, no sign-up.",
+    "lead": "Use this OBJ to STL converter when a printing service, slicer or CAD program wants STL and you have a Wavefront .obj from Blender, SketchUp, ZBrush or a 3D scanning app. Only the .obj file is needed. All of its objects are merged into one STL, and the size line under the preview shows what your slicer will see, so you can fix unit problems before you download.",
     "kind": "convert",
     "accept": [
       "obj"
@@ -302,45 +444,60 @@
       "step"
     ],
     "steps": [
-      "Drop your .obj file into the box (the .mtl file is not needed).",
-      "Check the preview and the size under it. If a part designed in centimetres or inches shows up 10× or 25× too small, pick the matching option under Scale.",
-      "Click Download STL and open it in your slicer."
+      "Drop the .obj file into the box. Leave the .mtl and texture images where they are; they are not used.",
+      "Read the size line under the preview. If the model was made in metres (a real-size Blender scene), pick metres → mm (×1000) under Scale; for centimetres pick cm → mm (×10).",
+      "Keep STL as the format and click Download STL. Pick 3MF instead if you want each object as its own part.",
+      "Open the STL in your slicer and lay it flat if it arrives on its back."
     ],
     "faq": [
       [
-        "Do I even need to convert? My slicer opens OBJ.",
+        "Do I even need to convert OBJ to STL? My slicer opens OBJ.",
         "Maybe not: Bambu Studio, OrcaSlicer, PrusaSlicer and Cura can import .obj directly. Convert when a printing service, an older slicer or a CAD program asks for STL, or when you want one clean file without the .mtl."
       ],
       [
-        "Are textures and colours kept?",
-        "No. STL stores only the shape. If you need the colours, export GLB or keep the OBJ with its .mtl."
+        "Can I drop the OBJ together with its .mtl and textures, or as a .zip?",
+        "Drop only the .obj. The tool opens one file at a time and does not read .zip archives, so unzip first and pick the .obj. The .mtl and images are not needed for an STL."
       ],
       [
-        "My OBJ has an .mtl file — do I need it?",
-        "Not for STL. The .mtl only holds colours and texture names, and the STL has no place for them."
+        "My print is far too small or too big after converting OBJ to STL. Why?",
+        "OBJ has no units, and slicers read the numbers as millimetres. A model built in metres (common in Blender and scanning apps) is 1000× too small, one in centimetres 10×. The size line under the preview shows what the slicer will see; pick the matching Scale option before downloading."
       ],
       [
         "Why is my model lying on its back in the slicer?",
         "OBJ files from Blender and most 3D programs use Y as the up direction, while slicers treat Z as up. The converter keeps the original coordinates, so the model can arrive rotated by 90°. Use the slicer's \"lay on face\" or rotate it once, or export from Blender with \"Up: Z\"."
       ],
       [
-        "My print is far too small or too big. Why?",
-        "OBJ has no units. Slicers read the numbers as millimetres. A model built in metres (common in Blender) is 1000× too small, one in centimetres 10×. The size line under the preview shows what the slicer will see — pick the right Scale option before downloading."
+        "Are the colours from the .mtl kept anywhere?",
+        "No. The .mtl file is not read, so its colours and textures are not in the STL, and they would not be in a 3MF or GLB made here either. For a colour print, keep the original OBJ with its .mtl for a program that reads it, or paint the model in your slicer."
       ],
       [
         "Will a model with many separate objects print?",
-        "Yes, they are all written into one STL at their original positions. Slicers treat touching or overlapping objects as one solid. Holes or missing faces in the OBJ stay in the STL — repair them in your slicer or in Blender if it complains."
+        "Yes. They are all written into one STL at their original positions, and slicers treat touching or overlapping objects as one solid. Holes or missing faces in the OBJ stay in the STL; the converter does not repair meshes, so use your slicer's repair or Blender's 3D Print Toolbox if the slicer complains."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert OBJ to STL",
+      "faq": "OBJ to STL FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What happens to the .mtl, textures, objects and normals",
+        "html": "<p>An OBJ export is often three kinds of file: the <code>.obj</code> with the geometry, a <code>.mtl</code> with material colours, and texture images. The converter reads only the <code>.obj</code> text. STL has no place for colours or images, so nothing is lost by leaving the others out.</p><p>Each object or group in the OBJ (<code>o</code> and <code>g</code> lines) is read as a separate part, and the info line shows how many parts were found. For STL they are written together into one file, each at its original position. If you would rather keep them apart, choose 3MF: every part becomes its own named object, in millimetres, which slicers can arrange or assign separately.</p><p>Faces with four or more corners are split into triangles. STL stores one normal per triangle, worked out from the order of its corners, so the OBJ's own <code>vn</code> normals and smoothing are not used. If a slicer shows a face as inside-out, that face is wound the wrong way in the source; fix it in Blender with Mesh &gt; Normals &gt; Recalculate Outside and export again.</p><table><thead><tr><th>In the OBJ</th><th>In the STL</th></tr></thead><tbody><tr><td>Triangles and polygons</td><td>Kept, polygons split into triangles</td></tr><tr><td>Several objects or groups</td><td>Kept at their positions, merged into one file</td></tr><tr><td>Object names</td><td>Lost (kept in 3MF)</td></tr><tr><td>Vertex normals, smoothing</td><td>Replaced by one normal per triangle</td></tr><tr><td>.mtl colours, texture images, UVs</td><td>Lost</td></tr><tr><td>Lines and points (<code>l</code>, <code>p</code>)</td><td>Lost: only faces are written</td></tr><tr><td>Size</td><td>Same numbers unless you pick a Scale option</td></tr></tbody></table>"
+      },
+      {
+        "h2": "OBJ units and scale",
+        "html": "<p>An OBJ file stores plain numbers without a unit. Slicers read STL numbers as millimetres, so the unit the model was built in decides the printed size. Blender's default scene uses 1 unit = 1 metre: a 5 cm figure modelled at real size is stored as 0.05 and would print as a speck. The size line under the preview is the quickest check; it shows the dimensions after the Scale option you picked.</p><table><thead><tr><th>Model built in</th><th>Scale option</th><th>Example: 5 cm part shows as</th></tr></thead><tbody><tr><td>Millimetres</td><td>Automatic or Keep size</td><td>50 mm</td></tr><tr><td>Centimetres</td><td>cm → mm (×10)</td><td>50 mm (5 before scaling)</td></tr><tr><td>Metres (Blender default)</td><td>metres → mm (×1000)</td><td>50 mm (0.05 before scaling)</td></tr><tr><td>Inches</td><td>inches → mm (×25.4)</td><td>50.8 mm for a 2 in part</td></tr></tbody></table><p>Scans from phone apps are often in metres too.</p>"
+      }
     ]
   },
   {
     "slug": "glb-to-stl",
     "kw": "glb to stl",
     "uploadHint": "Choose a .glb or self-contained .gltf file. If your model uses a separate .bin or texture file, export it as one .glb first.",
-    "title": "GLB to STL Converter — Free & Unlimited, No Upload (glTF to STL)",
+    "title": "GLB to STL Converter (glTF to STL) — Free, No Upload",
     "h1": "Convert GLB / glTF to STL",
-    "description": "Convert .glb and .gltf models to STL for 3D printing. Free, runs in your browser, files never uploaded. No daily limits.",
-    "lead": "Drop a .glb model (from Sketchfab, Blender, an AI 3D generator or a game asset) and download a single STL for printing. glTF uses metres, so the converter scales it to millimetres for the slicer and shows the final size first.",
+    "description": "Convert GLB and glTF models to STL for 3D printing. Metres are scaled to millimetres automatically. Free, in your browser, no upload, no limits.",
+    "lead": "This GLB to STL converter turns a .glb or self-contained .gltf model from Sketchfab, Blender, an AI 3D generator or a game asset pack into one STL for your slicer. glTF stores sizes in metres, so the converter multiplies them by 1000 to get millimetres and shows the final size before you download.",
     "kind": "convert",
     "accept": [
       "glb",
@@ -354,18 +511,19 @@
       "step"
     ],
     "steps": [
-      "Drop your .glb file into the box.",
-      "Check the size under the preview. With Automatic scale a cube of 0.1 m shows as 100 × 100 × 100 mm. Use Scale if the model was made at a different size.",
-      "Click Download STL."
+      "Drop your .glb file, or a .gltf with everything embedded, into the box.",
+      "Check the size line under the preview. With Automatic scale a 0.1 m cube shows as 100 × 100 × 100 mm. Pick Keep size if the model already uses millimetre numbers.",
+      "Click Download STL, or choose 3MF to keep each mesh as a separate object.",
+      "In your slicer, lay the model flat, check that it slices, and scale it to the size you want."
     ],
     "faq": [
       [
-        "Why is my print the wrong size?",
-        "glTF is in metres while slicers read STL as millimetres. Automatic scale multiplies coordinates by 1000 for STL. Choose Keep size if the source already uses millimetre coordinates."
+        "Can I convert glTF to STL, not just GLB?",
+        "Yes, if the .gltf has everything embedded. A .gltf that points to a separate .bin or texture files is not supported yet; export it from Blender as one .glb first, then convert GLB to STL here."
       ],
       [
-        "Does it work with .gltf + .bin?",
-        "Use a single .glb file or a .gltf with everything embedded. A .gltf that points to separate .bin or texture files is not supported yet — export it from Blender as one .glb first."
+        "Why is my print the wrong size after GLB to STL?",
+        "glTF is in metres while slicers read STL as millimetres. Automatic scale multiplies coordinates by 1000 for STL. Choose Keep size if the source already uses millimetre numbers. Many downloaded models were never made to a real size, so set the final size in your slicer."
       ],
       [
         "What happens to the colours and textures?",
@@ -378,16 +536,34 @@
       [
         "My AI-generated model will not slice. What can I do?",
         "Models from AI 3D generators and game assets are often made for screens, not printers: thin shells, holes, or millions of triangles. The STL keeps the mesh exactly as it is. If the slicer reports errors, use its repair function (Bambu Studio, PrusaSlicer) or Blender's 3D Print Toolbox, and check the triangle count shown under the preview."
+      ],
+      [
+        "My GLB will not open. Why?",
+        "The most common reasons are Draco mesh compression, which this converter does not read yet, and a .gltf that needs a separate .bin file. Re-export as an uncompressed .glb from Blender and try again. If it still fails and opens elsewhere, email the address in the footer."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert GLB or glTF to STL",
+      "faq": "GLB to STL FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What reaches the STL from a GLB or glTF file",
+        "html": "<p>A GLB is a whole scene for screens: meshes placed in a node tree, materials, textures, and often animation. An STL holds only triangles. The converter places every mesh where the scene puts it, merges them into one STL and drops the rest.</p><table><thead><tr><th>In the GLB / glTF</th><th>In the STL</th></tr></thead><tbody><tr><td>Mesh shapes and their placement</td><td>Kept, merged into one file</td></tr><tr><td>Size in metres</td><td>Scaled ×1000 to millimetres (Automatic)</td></tr><tr><td>Base colours, textures, materials</td><td>Lost</td></tr><tr><td>Vertex colours</td><td>Lost</td></tr><tr><td>Animations</td><td>Lost</td></tr><tr><td>Rigged characters, shape keys</td><td>Written in the stored shape, usually the rest pose (often a T-pose)</td></tr><tr><td>Y-up orientation</td><td>Kept: rotate once in the slicer</td></tr></tbody></table><p>The preview shows the model upright, the way glTF viewers do. The STL keeps glTF's Y-up coordinates, so slicers, which use Z as up, show it lying on its back until you rotate it. If you want to print in several colours, choose 3MF: each mesh stays a separate object that you can assign a filament to in Bambu Studio or PrusaSlicer. To keep the colours and textures for viewing or editing rather than printing, use <a href=\"/glb-to-obj/\">GLB to OBJ</a>.</p>"
+      },
+      {
+        "h2": ".glb or .gltf: which files can be converted",
+        "html": "<p>glTF comes in two packagings. A <strong>.glb</strong> is one binary file with everything inside; it always works here. A <strong>.gltf</strong> is a text file that either embeds its data or points to a separate <code>.bin</code> file and texture images. The converter opens one file at a time, so a <code>.gltf</code> with embedded data works, but one that needs a <code>.bin</code> next to it does not. In Blender, use File &gt; Export &gt; glTF 2.0 and set Format to glTF Binary (.glb).</p><p>Meshes compressed with Draco, an option often used for web downloads and in Blender's glTF export, cannot be read yet. Export without compression, or open the file in Blender and export it again as a plain .glb.</p>"
+      }
     ]
   },
   {
     "slug": "glb-to-obj",
     "kw": "glb to obj",
-    "title": "GLB to OBJ Converter — Free & Unlimited, Textures Kept, No Upload",
+    "title": "GLB to OBJ Converter — Textures Kept, Free, No Upload",
     "h1": "Convert GLB / glTF to OBJ",
-    "description": "Convert .glb and .gltf models to OBJ with the .mtl file and textures, ready for Blender, Maya or a game engine. Free, in your browser, no upload, no daily limits.",
-    "lead": "Got a .glb from Sketchfab, an AI 3D generator or a game asset pack, and your program only takes OBJ? Drop it here. Textured models download as a .zip with the .obj, its .mtl and the texture images, so they open with their colors.",
+    "description": "Convert GLB or glTF to OBJ with the .mtl file and textures for Blender, Maya or a game engine. Free, in your browser, no upload, no daily limits.",
+    "lead": "This GLB to OBJ converter turns a .glb or self-contained .gltf from Sketchfab, an AI 3D generator or a game asset pack into a Wavefront OBJ that keeps its base colours and textures. Textured models download as a .zip with the .obj, its .mtl and the texture images as PNG, so they open with their colours in Blender, Maya or a game engine.",
     "kind": "convert",
     "accept": [
       "glb",
@@ -401,13 +577,14 @@
       "step"
     ],
     "steps": [
-      "Drop your .glb file into the box.",
-      "Check the preview — textures and colors are shown as they will be exported.",
-      "Click Download OBJ. Unzip it and open the .obj; keep the .mtl and images in the same folder."
+      "Drop your .glb file, or a .gltf with everything embedded, into the box.",
+      "Check the preview: colours and textures are shown as they will be exported.",
+      "Click Download OBJ. You get a .zip for textured or multi-coloured models, a single .obj otherwise.",
+      "Unzip everything into one folder and import the .obj from there; the .mtl finds the images by file name."
     ],
     "faq": [
       [
-        "Are textures and colors kept?",
+        "Are textures and colors kept when converting GLB to OBJ?",
         "Yes. Each material is written to the .mtl file with its base color, and its base-color texture is saved as a PNG next to the .obj. Other maps (normal, roughness, metallic) are not part of the OBJ format and are left out."
       ],
       [
@@ -415,17 +592,35 @@
         "An OBJ cannot hold its own colors or images: they live in a separate .mtl file and image files. The zip keeps them together. A model with a single plain color downloads as one .obj."
       ],
       [
+        "The model opens grey in Blender. What went wrong?",
+        "Usually the .obj was imported on its own, without the .mtl and PNG files beside it. Unzip the whole download into one folder, import the .obj from that folder (File > Import > Wavefront (.obj)), and switch the viewport to Material Preview to see the textures."
+      ],
+      [
         "Are animations and rigs kept?",
-        "No. OBJ only stores the mesh in its current pose. Bones, animations and morph targets are dropped."
+        "No. OBJ only stores the mesh in one pose. Bones, animations and morph targets are dropped."
       ],
       [
         "What size will the OBJ be?",
-        "The same numbers as the GLB, which uses metres. Blender reads them as metres. For 3D printing in millimetres choose \"metres → mm\" under Scale."
+        "The same numbers as the GLB, which uses metres. Blender reads them as metres. For 3D printing in millimetres choose \"metres → mm\" under Scale, or use the GLB to STL page."
       ],
       [
-        "Does it work with .gltf files?",
-        "Yes for .gltf files with everything embedded. A .gltf that points to a separate .bin or image files is not supported yet; export it as .glb first."
+        "Does the GLB to OBJ converter work with .gltf files?",
+        "Yes for .gltf files with everything embedded. A .gltf that points to a separate .bin or image files is not supported yet; export it as .glb first. GLB files with Draco-compressed meshes cannot be read yet either; export them again without compression."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert GLB to OBJ",
+      "faq": "GLB to OBJ FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What is in the download",
+        "html": "<p>OBJ keeps geometry in the <code>.obj</code> file, material settings in a <code>.mtl</code> file, and textures as separate images. For a textured or multi-coloured model the zip contains:</p><ul><li><code>yourmodel.obj</code>: every mesh as its own named object, with UV coordinates and normals;</li><li><code>yourmodel.mtl</code>: one material per glTF material, with its base colour (<code>Kd</code>), its transparency (<code>d</code>) and a link to its texture (<code>map_Kd</code>);</li><li><code>material_1.png</code>, <code>material_2.png</code> …: the base-colour textures. JPEG textures inside the GLB are saved as PNG, so the zip can be larger than the GLB.</li></ul><p>glTF and OBJ count texture coordinates from opposite edges of the image. The converter flips them, so textures line up without any fix in Blender. Both formats also use Y as the up direction, so Blender's default OBJ import settings show the model upright.</p><p>A model with no texture and only one colour downloads as a single <code>.obj</code> without a <code>.mtl</code>.</p>"
+      },
+      {
+        "h2": "What GLB to OBJ keeps and drops",
+        "html": "<table><thead><tr><th>In the GLB / glTF</th><th>In the OBJ</th></tr></thead><tbody><tr><td>Meshes, positions, normals, UVs</td><td>Kept; each mesh is a separate object</td></tr><tr><td>Base colour</td><td>Kept in the .mtl</td></tr><tr><td>Base-colour texture</td><td>Kept as PNG</td></tr><tr><td>Transparency</td><td>Kept as an opacity value</td></tr><tr><td>Normal, roughness, metallic, occlusion, emissive maps</td><td>Dropped: OBJ materials cannot describe them</td></tr><tr><td>Vertex colours</td><td>Written as extra RGB values on each vertex line; some programs ignore them</td></tr><tr><td>Animations, bones, shape keys</td><td>Dropped; the mesh is written in its stored pose</td></tr><tr><td>Size</td><td>Same numbers (metres) with Automatic scale</td></tr></tbody></table><p>If you need the dropped maps, keep the GLB for rendering and use the OBJ only where GLB is not accepted. For 3D printing, <a href=\"/glb-to-stl/\">GLB to STL</a> scales to millimetres automatically.</p>"
+      }
     ]
   },
   {
@@ -433,8 +628,8 @@
     "kw": "stl to obj",
     "title": "STL to OBJ Converter — Free & Unlimited, No Upload",
     "h1": "Convert STL to OBJ",
-    "description": "Convert STL files to Wavefront OBJ for Blender, Unity, Unreal or any program that imports OBJ. Free, runs in your browser, no upload, no daily limits.",
-    "lead": "Need a 3D-print STL in a program that only takes OBJ? Drop it here. The mesh is converted on your computer and downloads as a single .obj with smooth-shading normals.",
+    "description": "Convert STL to OBJ for Blender, Unity, game engines or texturing apps. Binary and ASCII STL. Free, in your browser, no upload, no daily limits.",
+    "lead": "This STL to OBJ converter turns a 3D-print or CAD mesh into a Wavefront .obj for programs that prefer OBJ, such as Unity, texturing tools or older 3D software. The conversion runs on your computer and downloads as one .obj file with the same coordinates as the STL, and no .mtl, because an STL has no materials to carry over.",
     "kind": "convert",
     "accept": [
       "stl"
@@ -447,40 +642,63 @@
       "step"
     ],
     "steps": [
-      "Drop your .stl file into the box.",
-      "Check the preview and the size shown under it.",
-      "Click Download OBJ."
+      "Drop your .stl file into the box. Binary and ASCII STL both work.",
+      "Check the preview and the size line under it. The numbers are kept as they are unless you pick a Scale option.",
+      "Click Download OBJ.",
+      "In Blender, import it with Up axis set to Z, then merge the vertices (see below) if you want to edit the mesh."
     ],
     "faq": [
       [
+        "Why convert STL to OBJ at all?",
+        "Some programs import OBJ but not STL: Unity, many texturing and sculpting apps, and older 3D software. OBJ is also the safer choice when a model will later get materials, because OBJ can reference them and STL cannot."
+      ],
+      [
         "Will the OBJ have colors or textures?",
-        "No. An STL stores only triangles, so there is nothing to carry over. You can add materials in Blender or your game engine after importing."
+        "No. An STL stores only triangles, so there is nothing to carry over and no .mtl file is created. You can add materials in Blender or your game engine after importing."
       ],
       [
-        "Does the size change?",
-        "No. STL and OBJ have no units, so the numbers stay the same. A part designed in millimetres imports as millimetres in most CAD tools; Blender treats the numbers as metres, so scale by 0.001 there if needed."
+        "Does the size change when converting STL to OBJ?",
+        "No. STL and OBJ have no units, so the numbers stay the same. A part designed in millimetres imports as millimetres in most CAD tools; Blender treats the numbers as metres, so a 50 mm part shows as 50 m. Set Scale to 0.001 in Blender's OBJ import dialog, or scale the object afterwards."
       ],
       [
-        "Binary or ASCII STL?",
-        "Both work."
-      ],
-      [
-        "Is OBJ smaller than STL?",
-        "Usually yes. OBJ shares corner points between triangles, while STL repeats them for every triangle, so the OBJ is often about half the size."
+        "Why is the OBJ bigger than my STL?",
+        "A binary STL stores numbers in compact binary form; OBJ is text, and the file written here repeats each triangle's corners and normal. Expect several times the size. The shape is the same."
       ],
       [
         "Why is the model lying on its back in Blender or my game engine?",
         "STL files from CAD and slicers use Z as the up direction; Blender's OBJ import and most game engines assume Y is up. The converter keeps the coordinates, so set \"Up axis: Z\" in Blender's OBJ import dialog, or rotate the model by 90° once."
+      ],
+      [
+        "Why does the model look faceted, or fall apart into triangles when I edit it?",
+        "The OBJ keeps the STL's loose triangles with one normal per face. In Blender, run Merge by Distance in Edit Mode to join them, then Shade Auto Smooth if curved areas should look smooth."
+      ],
+      [
+        "Binary or ASCII STL?",
+        "Both work. Most slicers and CAD programs save binary STL; text (ASCII) STL files that start with \"solid\" open the same way."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert STL to OBJ",
+      "faq": "STL to OBJ FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What the OBJ file contains",
+        "html": "<p>An STL is a plain list of triangles. Each triangle carries its own three corner points, even where it touches its neighbours. The OBJ written here keeps that structure exactly: every triangle keeps its own corners and one normal that points straight out of the face. Nothing is welded, smoothed or simplified, so the shape is identical to the STL.</p><p>That has three practical effects:</p><ul><li><strong>Flat shading.</strong> Curved surfaces show their facets. For CAD parts with flat faces this is what you want. For organic models, use Shade Auto Smooth (or Shade Smooth by Angle) in Blender.</li><li><strong>Loose triangles in edit mode.</strong> Blender imports each triangle as separate geometry. Before sculpting or modifying, select all in Edit Mode and run Mesh &gt; Clean Up &gt; Merge by Distance.</li><li><strong>Bigger files.</strong> OBJ is text and repeats every corner, so it is several times larger than a binary STL. In a test, a 960-triangle sphere went from 48 KB as STL to 376 KB as OBJ. Zip it if you need to send it.</li></ul><p>The OBJ has no UV coordinates, because STL has none. To put a texture on it, unwrap it first in Blender or your texturing tool.</p>"
+      },
+      {
+        "h2": "What is kept and what is not",
+        "html": "<table><thead><tr><th>From the STL</th><th>In the OBJ</th></tr></thead><tbody><tr><td>Triangle shape</td><td>Kept exactly</td></tr><tr><td>Coordinates and size</td><td>Kept (neither format stores a unit)</td></tr><tr><td>Orientation</td><td>Kept: Z stays up, as in the STL</td></tr><tr><td>Normals</td><td>One per triangle, recalculated from the shape</td></tr><tr><td>Shared corners</td><td>Not merged: each triangle has its own</td></tr><tr><td>Separate bodies</td><td>One object in the OBJ</td></tr><tr><td>Materials, textures, UVs</td><td>None (the STL has none)</td></tr></tbody></table><p>If your target program accepts other formats, <a href=\"/stl-to-3mf/\">STL to 3MF</a> keeps millimetre units for slicers, and <a href=\"/stl-to-step/\">STL to STEP</a> gives a faceted solid for CAD.</p>"
+      }
     ]
   },
   {
     "slug": "image-to-stl",
     "kw": "image to stl",
-    "title": "Image to STL Converter — Free & Unlimited, No Upload (PNG, JPG)",
+    "title": "Image to STL Converter — PNG/JPG to 3D Relief, No Upload",
     "h1": "Convert an image to STL",
-    "description": "Turn a PNG or JPG picture into a 3D-printable STL relief. Set width, base and height in mm, preview in 3D, download. Free, in your browser, no upload.",
-    "lead": "Drop a picture and get a solid you can print: each pixel's brightness becomes a height. Set the size in millimetres, choose whether dark or light areas stand out, and check the 3D preview before you download.",
+    "description": "Turn a PNG, JPG, WebP or BMP image into a 3D-printable STL relief. Set width, base and relief height in mm, preview in 3D. Free, in your browser.",
+    "lead": "This image to STL converter turns a PNG, JPG, WebP or BMP picture into a solid you can print: each pixel's brightness becomes a height. Set the size in millimetres, choose whether dark or light areas stand out, and check the 3D preview before you download.",
     "kind": "convert",
     "accept": [
       "png",
@@ -497,31 +715,50 @@
       "glb"
     ],
     "steps": [
-      "Drop a PNG, JPG or WebP picture into the box.",
-      "Set the width, base thickness and relief height in millimetres; pick whether dark or light areas are raised.",
-      "Turn the preview to check it, then click Download STL and slice it as usual."
+      "Drop a PNG, JPG, WebP or BMP picture into the box.",
+      "Set Width, Base and Relief height in millimetres, and pick the Raised part: Dark areas or Light areas.",
+      "Choose Detail (Low, Normal or High) and turn the preview to check the surface.",
+      "Click Download STL (or pick 3MF, OBJ or GLB under Format) and slice it as usual."
     ],
     "faq": [
       [
-        "How does a picture become 3D?",
-        "Each pixel's brightness becomes a height on top of a flat base. With \"Dark areas\" raised, the darkest part of the picture reaches the full relief height and the lightest stays at the base; \"Light areas\" does the opposite."
-      ],
-      [
-        "What settings should I start with?",
-        "For a sign or relief: 100 mm wide, 1 mm base, 2 mm relief. For a lithophane (a thin picture you hold up to light): dark areas raised, 0.8 mm base, 2.4 mm relief, printed upright in white filament at 100% infill."
-      ],
-      [
-        "Which pictures work best?",
+        "Which pictures work best for image to STL?",
         "High-contrast pictures: logos, line drawings, silhouettes and well-lit photos. Busy or low-contrast photos give a noisy surface; increase the contrast in a photo editor first."
       ],
       [
+        "Why does the surface look rough or noisy?",
+        "Every brightness step in the picture becomes a height step, so JPG noise, film grain and soft gradients all show. Raise the contrast or blur the picture slightly before converting, or choose Low detail for a smoother, simpler surface."
+      ],
+      [
         "Is the STL ready to print?",
-        "Yes. It is one closed solid with a flat bottom, so slicers accept it without repairs."
+        "Yes. It is one closed solid with a flat bottom, so slicers accept it without repairs. Print it flat side down; it needs no supports."
+      ],
+      [
+        "What is the difference between image to STL and PNG to STL?",
+        "This page turns brightness into height (a relief). PNG to STL cuts the picture's outline and extrudes it to one even height, for logos and keychains. Both accept PNG and JPG."
+      ],
+      [
+        "Which format should I download?",
+        "STL works in every slicer. 3MF stores millimetres and is smaller. OBJ and GLB are for 3D programs and viewers rather than printing."
       ],
       [
         "Is my picture uploaded?",
         "No. The picture is read and turned into a 3D model by code running in your browser."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert an image to STL",
+      "faq": "Image to STL FAQ"
+    },
+    "sections": [
+      {
+        "h2": "How an image becomes an STL relief",
+        "html": "<p>The picture is resized to a grid of height samples and each sample's brightness sets its height. With <strong>Raised part: Dark areas</strong>, the darkest point reaches the full <strong>Base + Relief height</strong> and the lightest stays at the Base; <strong>Light areas</strong> does the opposite. The range is stretched, so even a dark-grey logo rises to the full height you set. Transparent pixels in a PNG stay at the Base.</p><p><strong>Detail</strong> sets the number of samples across the picture: Low 150, Normal 300, High 500 (never more than the picture has pixels). At the default 100 mm width and Normal detail, samples are about 0.33 mm apart, close to what a 0.4 mm nozzle can draw, so High mainly helps on wider prints. Detail also sets the file size: a 4:3 photo at Normal gives about 137,000 triangles.</p><p>The result is one closed solid lying flat with the picture facing up: a flat bottom, straight side walls and the relief on top. It prints as it is, flat side down.</p><p><strong>Relief or outline?</strong> This page makes a relief, where height follows brightness. For a logo, icon or silhouette that should be a solid shape of even height with straight walls (a keychain, cookie cutter or sign letters), use <a href=\"/png-to-stl/\">PNG to STL</a>, which cuts the outline with a Threshold, Invert and an optional Base plate. For a backlit photo panel with a frame, or a curved or cylinder shape, use the <a href=\"/lithophane-maker/\">lithophane maker</a>.</p>"
+      },
+      {
+        "h2": "Image to STL settings to start with",
+        "html": "<table><thead><tr><th>What you are making</th><th>Raised part</th><th>Base</th><th>Relief height</th><th>Width / Detail</th></tr></thead><tbody><tr><td>Dark logo or text on a white background (sign, relief)</td><td>Dark areas</td><td>1 mm</td><td>2 mm</td><td>100 mm / Normal (the page defaults)</td></tr><tr><td>White drawing or text on a dark background</td><td>Light areas</td><td>1 mm</td><td>2 mm</td><td>100 mm / Normal</td></tr><tr><td>Height map (white = high), e.g. a terrain or texture tile</td><td>Light areas</td><td>2 mm</td><td>as the map needs</td><td>to size / High</td></tr><tr><td>Lithophane (held up to light)</td><td>Dark areas</td><td>0.8 mm</td><td>2.4 mm</td><td>100–150 mm / High over 150 mm</td></tr><tr><td>Quick test print</td><td>either</td><td>1 mm</td><td>2 mm</td><td>50 mm / Low</td></tr></tbody></table><p>Allowed ranges: Width 10–500 mm, Base 0.2–20 mm, Relief height 0.2–50 mm. A photo saved as JPG has its own page with lithophane steps: <a href=\"/jpg-to-stl/\">JPG to STL</a>.</p>"
+      }
     ]
   },
   {
@@ -585,10 +822,10 @@
   {
     "slug": "jpg-to-stl",
     "kw": "jpg to stl",
-    "title": "JPG to STL Converter — Free & Unlimited, Photo to Lithophane",
+    "title": "JPG to STL Converter — Photo to Lithophane, Free, No Upload",
     "h1": "Convert JPG to STL",
     "description": "Turn a JPG photo into a 3D-printable STL lithophane or relief. Set thickness in mm, preview in 3D, download. Free, in your browser, no upload, no limits.",
-    "lead": "Drop a photo to turn it into a lithophane: a thin printed panel that shows the picture when light shines through it. Thick parts block light and look dark, thin parts glow, so the photo appears when it is backlit.",
+    "lead": "Use this JPG to STL converter to turn a photo into a lithophane: a thin printed panel that shows the picture when light shines through it. Thick parts block light and look dark, thin parts glow, so the photo appears when it is backlit.",
     "kind": "convert",
     "accept": [
       "jpg",
@@ -606,8 +843,9 @@
     ],
     "steps": [
       "Drop your .jpg or .jpeg photo into the box.",
-      "Keep \"Dark areas\" raised; set base about 0.8 mm and relief about 2.4 mm for a lithophane.",
-      "Download STL and print it standing upright, in white filament, at 100% infill and a 0.12–0.16 mm layer height."
+      "Keep Raised part on Dark areas. Change Base from 1 to 0.8 mm and Relief height from 2 to 2.4 mm; for prints wider than 150 mm, set Detail to High.",
+      "Turn the preview to check the photo, then click Download STL.",
+      "In your slicer, stand the panel upright on its long edge and print it in white filament, at 100% infill and a 0.12–0.16 mm layer height."
     ],
     "faq": [
       [
@@ -615,7 +853,7 @@
         "A panel whose thickness follows the brightness of a photo. Held in front of a lamp or window, thick areas look dark and thin areas bright, so the photo appears. It looks like a plain relief in normal light."
       ],
       [
-        "Which photos work best?",
+        "Which photos work best for JPG to STL?",
         "Portraits and scenes with clear light and shadow. Crop to the subject, and raise the contrast a little before converting; very dark or very bright photos lose detail."
       ],
       [
@@ -623,18 +861,40 @@
         "100–150 mm wide is a good start. Bigger prints show more detail; choose High detail for prints over 150 mm."
       ],
       [
+        "Why does my lithophane look reversed?",
+        "If light and dark are swapped, Raised part is set to Light areas: set it back to Dark areas. If the photo is mirrored, you are looking at the flat back; turn the panel round so the relief faces you and the light is behind it."
+      ],
+      [
+        "Can I make a curved lithophane or one with a frame from a JPG?",
+        "Not on this page; it makes a flat panel. The lithophane maker takes the same JPG and adds a frame, a curved or cylinder shape, and exports it standing upright."
+      ],
+      [
         "Can I use a PNG instead?",
-        "Yes, PNG and WebP work the same way here."
+        "Yes, PNG, WebP and BMP work the same way here."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert a JPG to STL lithophane",
+      "faq": "JPG to STL FAQ"
+    },
+    "sections": [
+      {
+        "h2": "How a JPG lithophane works",
+        "html": "<p>The converter sets the thickness of the panel from the brightness of each part of the photo. With Raised part on Dark areas, Base 0.8 mm and Relief height 2.4 mm, the brightest parts of the photo are 0.8 mm thick and let the most light through, and the darkest are 3.2 mm thick and look almost black. Everything in between becomes a shade of grey when the panel is lit from behind. The range is stretched, so the darkest pixel always gets the full thickness, but a flat, grey photo still gives a flat, grey lithophane: contrast between the subject and the background matters more than resolution.</p><p><strong>Detail</strong> sets how many thickness samples go across the photo: Low 150, Normal 300, High 500. At 150 mm wide and High, samples are about 0.3 mm apart, close to the finest line a 0.4 mm nozzle draws. A small JPG limits this: a photo 400 pixels wide gives at most 400 samples, even on High.</p><p>The STL comes out lying flat with the relief on top. Look at it from the relief side with the light behind it; seen from the flat back, the photo is mirrored. Most people print lithophanes standing upright, because the fine thickness changes then come out in the layer lines instead of in steps, so rotate it 90° in your slicer before slicing.</p><p>Want a frame, a curved panel or a cylinder lamp shade, exported already standing? Use the <a href=\"/lithophane-maker/\">lithophane maker</a>. For a relief to look at in normal light, or for logos and drawings, see <a href=\"/image-to-stl/\">image to STL</a>.</p>"
+      },
+      {
+        "h2": "Settings for a JPG lithophane",
+        "html": "<table><thead><tr><th>Setting</th><th>Page default</th><th>For a lithophane</th><th>Why</th></tr></thead><tbody><tr><td>Raised part</td><td>Dark areas</td><td>Dark areas</td><td>Dark parts of the photo become thick and block light.</td></tr><tr><td>Base</td><td>1 mm</td><td>0.8 mm</td><td>Thinnest point: the brightest parts glow.</td></tr><tr><td>Relief height</td><td>2 mm</td><td>2.4 mm</td><td>Base + relief = 3.2 mm at the darkest points.</td></tr><tr><td>Width</td><td>100 mm</td><td>100–150 mm</td><td>Bigger prints show more detail.</td></tr><tr><td>Detail</td><td>Normal</td><td>High above 150 mm</td><td>More samples across the photo; bigger file.</td></tr><tr><td>In the slicer</td><td>–</td><td>Upright, white, 100% infill, 0.12–0.16 mm layers</td><td>Even light through solid plastic, fine thickness steps.</td></tr></tbody></table>"
+      }
     ]
   },
   {
     "slug": "stl-to-3mf",
     "kw": "stl to 3mf",
-    "title": "STL to 3MF Converter — Free & Unlimited, No Upload",
+    "title": "STL to 3MF Converter — Free, No Upload, Units in mm",
     "h1": "Convert STL to 3MF",
-    "description": "Convert STL files to 3MF for Bambu Studio, PrusaSlicer and Windows 3D Builder. Smaller files, units included. Free, in your browser. No daily limits.",
-    "lead": "Drop an STL (or OBJ, GLB, STEP) and get a 3MF with millimetre units set inside the file, typically much smaller than the STL. Files with several parts, such as STEP assemblies, keep each part as its own object.",
+    "description": "Convert STL to 3MF for Bambu Studio, PrusaSlicer, OrcaSlicer and 3D Builder. Millimetre units stored, smaller file, parts kept. Free, in your browser.",
+    "lead": "This STL to 3MF converter turns an STL (or an OBJ, GLB or STEP file) into a 3MF with the unit set to millimetres inside the file, usually much smaller than the STL. Files with several parts, such as STEP assemblies, keep each part as its own object, and nothing is uploaded: the conversion runs in your browser.",
     "kind": "convert",
     "accept": [
       "stl",
@@ -649,31 +909,50 @@
       "3mf"
     ],
     "steps": [
-      "Drop your file into the box.",
-      "Check the preview and the size under it.",
-      "Click Download 3MF and open it in Bambu Studio, PrusaSlicer, OrcaSlicer or Windows 3D Builder."
+      "Drop your STL into the box. Binary and ASCII STL both work, as do OBJ, GLB, glTF and STEP.",
+      "Check the size under the preview. If the model was drawn in inches, choose inches → mm under Scale.",
+      "Click Download 3MF.",
+      "Open the 3MF in Bambu Studio, PrusaSlicer, OrcaSlicer or Windows 3D Builder and slice it as usual."
     ],
     "faq": [
       [
         "Why use 3MF instead of STL?",
-        "3MF stores the unit, so the size cannot be misread; it is compressed, so files are smaller; and it can hold several named parts. It is the native format of Bambu Studio and PrusaSlicer."
+        "3MF stores the unit, so the size cannot be misread; it is compressed, so files are smaller; and it can hold several named parts. It is the native project format of Bambu Studio, PrusaSlicer and OrcaSlicer."
       ],
       [
-        "Are print settings added?",
-        "No, the 3MF holds only the model. Your slicer adds its own settings, colours and supports."
+        "Is the STL size taken as millimetres?",
+        "Yes. STL has no units; like every slicer, the converter reads the numbers as millimetres and writes unit=\"millimeter\" into the 3MF. If your STL was exported in inches, pick inches → mm under Scale first, and check the size line before downloading."
       ],
       [
         "Will the parts of an assembly stay separate?",
         "Yes. Each mesh or STEP part becomes its own object in the 3MF, at its original position, so you can give each part a different filament in a multi-colour slicer. A single STL is always one object."
       ],
       [
-        "How much smaller will the file be?",
-        "Usually several times smaller than a binary STL, because 3MF shares corner points between triangles and is zip-compressed. Very simple models gain less."
+        "Are print settings or colours added?",
+        "No, the 3MF holds only the model. Your slicer adds its own settings, colours and supports, and saves them in its own project 3MF when you save there."
       ],
       [
-        "Is the STL size taken as millimetres?",
-        "Yes. STL has no units; like every slicer, the converter reads the numbers as millimetres and writes unit=\"millimeter\" into the 3MF. If your STL was exported in inches, pick inches → mm under Scale first."
+        "Does STL to 3MF conversion change the shape or fix errors?",
+        "The triangles are copied as they are. Only zero-area triangles are removed and duplicate corner points merged. Holes, flipped or overlapping triangles stay in the file; if your slicer reports errors, repair the model there or in your CAD program."
+      ],
+      [
+        "How much smaller will the file be?",
+        "Usually several times smaller than a binary STL, because 3MF shares corner points between triangles and is zip-compressed. Very simple models gain less."
       ]
+    ],
+    "h2": {
+      "howto": "How to convert STL to 3MF",
+      "faq": "STL to 3MF FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What the 3MF file contains",
+        "html": "<p>A 3MF is a zip archive with XML inside. The file this converter writes holds exactly three entries: <code>[Content_Types].xml</code>, <code>_rels/.rels</code> and <code>3D/3dmodel.model</code>. The model file declares <code>unit=\"millimeter\"</code>, then lists each part as one named object with its corner points and triangles, and puts every object on the build list.</p><p>Two things make it smaller than the STL. An STL repeats each corner point for every triangle that touches it (three times or more); the 3MF stores each point once and lets triangles refer to it. The archive is then zip-compressed. A detailed mesh often ends up several times smaller; a model with only a few hundred triangles gains little.</p><p>What the file does <strong>not</strong> contain: colours, filament assignments, plates, supports, thumbnails or slicer profiles. Those are the parts a slicer adds when it saves its own project 3MF. Opening this file in your slicer gives you the bare model, and the slicer applies its own printer, filament and process settings, just as it would with an STL.</p><p>Going the other way? Use <a href=\"/3mf-to-stl/\">3MF to STL</a>. For a CAD file that a CAD program can open, see <a href=\"/stl-to-step/\">STL to STEP</a>.</p>"
+      },
+      {
+        "h2": "STL to 3MF: what carries over",
+        "html": "<table><thead><tr><th>In your file</th><th>In the 3MF</th></tr></thead><tbody><tr><td>Triangles (the shape)</td><td>Kept as they are. Zero-area triangles are dropped, and corner points that match to 0.00001 mm are merged.</td></tr><tr><td>Size</td><td>Kept. STL numbers are read as millimetres and the file says <code>millimeter</code>. GLB/glTF (metres) is multiplied by 1000 automatically.</td></tr><tr><td>Position</td><td>Kept: coordinates are written as they are, to 6 decimal places.</td></tr><tr><td>Several parts (OBJ groups, GLB meshes, STEP assembly parts)</td><td>One named object per part, each in its original place. A single STL is one object.</td></tr><tr><td>Colours and materials</td><td>Not written.</td></tr><tr><td>Print settings, supports, plates</td><td>Not added; your slicer adds its own.</td></tr><tr><td>Holes or open edges in the mesh</td><td>Copied unchanged; nothing is repaired.</td></tr></tbody></table>"
+      }
     ]
   },
   {
@@ -702,10 +981,10 @@
       "glb",
       "step"
     ],
-    "title": "3D-Dateien kostenlos öffnen und umwandeln – STEP, STL, 3MF und OBJ",
-    "h1": "3D-Dateien im Browser umwandeln und ansehen",
-    "description": "Kostenloser Online-Konverter und Viewer für STEP, STP, IGES, STL, 3MF, OBJ und GLB. Prüfen Sie die Maße und speichern Sie im gewünschten Format. Ohne Upload.",
-    "lead": "Ziehen Sie Ihre 3D-Datei in das Feld. In der Vorschau können Sie das Modell drehen, seine Abmessungen prüfen und ein Format für den Export wählen. Alles läuft auf Ihrem Gerät – nichts wird hochgeladen.",
+    "title": "STEP- & STL-Viewer online – 3D-Dateien kostenlos umwandeln",
+    "h1": "STEP-, STL- und 3MF-Dateien online öffnen und umwandeln",
+    "description": "STEP-, STP-, STL- und 3MF-Dateien kostenlos online öffnen, Maße prüfen und als STL, 3MF, OBJ, GLB oder STEP speichern. Ohne Upload und Anmeldung.",
+    "lead": "Mit diesem STEP- und STL-Viewer öffnen Sie STEP-, STP-, STL- und 3MF-Dateien online, ohne ein CAD-Programm zu installieren. Ziehen Sie die Datei in das Feld. In der Vorschau können Sie das Modell drehen, seine Abmessungen prüfen und ein Format für den Export wählen. Alles läuft auf Ihrem Gerät – nichts wird hochgeladen.",
     "steps": [
       "Datei in das Feld ziehen oder zum Auswählen auf das Feld klicken.",
       "Modell drehen und die Abmessungen unter der Vorschau prüfen.",
@@ -721,9 +1000,27 @@
         "STEP (.step, .stp), IGES (.iges, .igs), BREP, STL (binär und ASCII), 3MF, OBJ und glTF/GLB. Aus PNG- und JPG-Bildern können Sie außerdem ein Relief erstellen und als STL-Datei speichern."
       ],
       [
+        "Kann ich STEP-Dateien auch auf dem Handy öffnen?",
+        "Ja. CadHop läuft auch im Browser auf Smartphone und Tablet. Tippen Sie auf das Feld und wählen Sie die Datei aus. Bei der ersten STEP-Datei lädt die Seite das CAD-Modul (ca. 7 MB) – im Mobilfunknetz kann das einen Moment dauern."
+      ],
+      [
+        "Zeigt der Viewer Baugruppen mit allen Teilen an?",
+        "Ja. Alle Teile einer STEP-Baugruppe erscheinen an ihrer Position, und unter der Vorschau steht die Anzahl der Teile. Welche Zielformate die Teile getrennt behalten, sehen Sie in der Tabelle oben."
+      ],
+      [
         "Wie groß dürfen meine Dateien sein, und wie viele kann ich umwandeln?",
         "Sie können ohne Anmeldung beliebig viele Dateien pro Tag umwandeln. Wie groß eine einzelne Datei sein darf, hängt unter anderem vom verfügbaren Arbeitsspeicher, vom Browser und von der Komplexität des Modells ab."
       ]
+    ],
+    "h2": {
+      "howto": "STEP-Datei online öffnen – so geht's",
+      "faq": "Häufige Fragen zum STEP- und STL-Viewer"
+    },
+    "sections": [
+      {
+        "h2": "Was die Vorschau zeigt und welches Zielformat passt",
+        "html": "<p>Unter der Vorschau stehen die voraussichtlichen Abmessungen nach dem Export, die Anzahl der Dreiecke und die Anzahl der Teile. STEP-, IGES- und BREP-Dateien rechnet CadHop beim Einlesen in Millimeter um, egal in welcher Einheit sie konstruiert wurden. Bei Baugruppen bleibt jedes Teil an seiner Position, und Farben aus der STEP-Datei zeigt die Vorschau an. Die Werte einer STL-Datei interpretiert CadHop als Millimeter.</p><table><thead><tr><th>Zielformat</th><th>Geeignet für</th><th>Bleibt erhalten</th><th>Geht verloren</th></tr></thead><tbody><tr><td>STL</td><td>3D-Druck in jedem Slicer</td><td>Form, Maße in mm</td><td>Farben; alle Teile landen in einer Datei</td></tr><tr><td>3MF</td><td>Bambu Studio, PrusaSlicer, Cura</td><td>Form, Teile als einzelne Objekte, Maße in mm</td><td>Farben</td></tr><tr><td>OBJ</td><td>Blender und andere 3D-Programme</td><td>Form, Teile als einzelne Objekte; mehrere Farben oder Texturen als ZIP-Datei mit MTL</td><td>Maßeinheit (OBJ speichert keine)</td></tr><tr><td>GLB</td><td>Web-Viewer, AR</td><td>Form, Teile, Farben; Maße in Metern</td><td>–</td></tr><tr><td>STEP</td><td>CAD-Programme</td><td>Form als ebene Dreiecksflächen, Maße in mm</td><td>Farben; alle Teile werden zu einem gemeinsamen Körper</td></tr></tbody></table><p>Rundungen aus STEP-Dateien werden in allen Zielformaten durch Dreiecke angenähert. Auf dieser Seite geschieht das mit der Netzqualität „Normal“. Wenn Sie für den 3D-Druck feinere oder gröbere Dreiecke brauchen, nutzen Sie <a href=\"/de/step-to-stl/\">STEP in STL umwandeln</a>.</p>"
+      }
     ]
   },
   {
@@ -747,18 +1044,19 @@
       "step"
     ],
     "title": "STL-Viewer online – STL-Datei kostenlos öffnen, ohne Upload",
-    "h1": "STL-Dateien im Browser ansehen",
+    "h1": "STL-Viewer online: STL-Dateien im Browser öffnen",
     "description": "Binäre und ASCII-STL-Dateien kostenlos im Browser öffnen. Modell drehen, zoomen und vor dem Druck Abmessungen und Anzahl der Dreiecke prüfen.",
-    "lead": "Sie möchten eine STL-Datei öffnen, ohne ein Programm zu installieren? Ziehen Sie die Datei in das Feld. In der 3D-Vorschau können Sie das Modell vor dem Slicen von allen Seiten betrachten. Darunter sehen Sie die Abmessungen und die Anzahl der Dreiecke. Nichts wird hochgeladen.",
+    "lead": "Sie möchten eine STL-Datei online öffnen, ohne ein Programm zu installieren? Ziehen Sie die Datei in das Feld. In der 3D-Vorschau können Sie das Modell vor dem Slicen von allen Seiten betrachten. Darunter sehen Sie die Abmessungen und die Anzahl der Dreiecke. Nichts wird hochgeladen.",
     "steps": [
-      "STL-Datei in das Feld ziehen.",
-      "Zum Drehen die linke Maustaste gedrückt halten und ziehen. Mit dem Mausrad zoomen, mit gedrückter rechter Maustaste die Ansicht verschieben.",
+      "STL-Datei in das Feld ziehen oder auf das Feld klicken bzw. tippen und die Datei auswählen.",
+      "Am Computer: Zum Drehen die linke Maustaste gedrückt halten und ziehen. Mit dem Mausrad zoomen, mit gedrückter rechter Maustaste die Ansicht verschieben.",
+      "Auf Handy oder Tablet: mit einem Finger drehen, mit zwei Fingern zoomen und verschieben.",
       "Abmessungen und Anzahl der Dreiecke unter der Vorschau ablesen."
     ],
     "faq": [
       [
         "Wie öffne ich eine STL-Datei ohne zusätzliche Software?",
-        "Ziehen Sie die Datei in das Feld oben. Die Vorschau öffnet sich direkt im Browser – unter Windows, macOS, Linux und auch auf dem Tablet, ohne Installation."
+        "Ziehen Sie die Datei in das Feld oben oder tippen Sie darauf, um sie auszuwählen. Die Vorschau öffnet sich direkt im Browser – unter Windows, macOS und Linux sowie auf Tablet und Smartphone, ohne Installation."
       ],
       [
         "Welche Maße zeigt der Viewer an?",
@@ -769,9 +1067,23 @@
         "Sie können das Modell ansehen, seine Abmessungen prüfen, es skalieren und als 3MF, OBJ, GLB oder STEP exportieren. Zum Bearbeiten einzelner Flächen oder zum Abschneiden von Teilen benötigen Sie einen 3D-Editor wie Blender."
       ],
       [
+        "Öffnet der STL-Viewer auch 3MF-, OBJ- oder GLB-Dateien?",
+        "Ja. Diese Formate ziehen Sie genauso in das Feld. Auch eine STEP-Datei wird hier geöffnet. Wenn Sie dabei die Netzqualität wählen möchten, verwenden Sie die Seite „STEP in STL umwandeln“."
+      ],
+      [
         "Funktioniert das auch mit großen Dateien?",
         "CadHop gibt keine feste Obergrenze vor. Ob sich ein großes Modell öffnen und flüssig drehen lässt, hängt von Ihrem Gerät und vom verfügbaren Arbeitsspeicher ab."
       ]
+    ],
+    "h2": {
+      "howto": "STL-Datei öffnen – am PC, Mac, Tablet oder Handy",
+      "faq": "Häufige Fragen zum STL-Viewer"
+    },
+    "sections": [
+      {
+        "h2": "STL-Datei weiterverarbeiten: in STEP, OBJ oder 3MF umwandeln",
+        "html": "<p>Vor dem Slicen lohnt sich ein Blick auf die Zahlen unter der Vorschau:</p><ul><li><strong>Abmessungen:</strong> Eine STL-Datei speichert keine Einheit. Ist das Modell etwa 25,4-mal zu klein, wurde es in Zoll gespeichert – wählen Sie unter „Skalierung“ die Option „Zoll → mm (×25,4)“. Ist es 1000-mal zu klein, war es in Metern angelegt – dann hilft „Meter → mm (×1000)“.</li><li><strong>Dreiecke:</strong> Die Zahl zeigt, wie fein das Netz ist. Je mehr Dreiecke, desto größer die Datei.</li><li><strong>Teile:</strong> Eine STL-Datei enthält nur ein einziges Netz. Deshalb steht hier immer „1 Teil“, auch wenn das Modell aus mehreren getrennten Körpern besteht.</li></ul><p>Wenn Sie die Datei in einem anderen Programm weiterbearbeiten möchten, wählen Sie unter der Vorschau ein Zielformat:</p><table><thead><tr><th>Zielformat</th><th>Wofür</th><th>Was Sie wissen sollten</th></tr></thead><tbody><tr><td>3MF</td><td>Bambu Studio, PrusaSlicer, Cura</td><td>Maße bleiben in mm; das Modell wird ein Objekt</td></tr><tr><td>OBJ</td><td>Blender und andere 3D-Programme</td><td>Nur die Geometrie, ohne Maßeinheit</td></tr><tr><td>GLB</td><td>Web-Viewer, AR</td><td>Maße werden in Meter umgerechnet</td></tr><tr><td>STEP</td><td>CAD-Programme</td><td>Jedes Dreieck wird eine ebene Fläche, keine glatten Rundungen; höchstens 300.000 Dreiecke</td></tr></tbody></table><p>Mehr zur Umwandlung für FreeCAD, SolidWorks oder Fusion 360 lesen Sie auf der Seite <a href=\"/de/stl-to-step/\">STL in STEP umwandeln</a>.</p>"
+      }
     ]
   },
   {
@@ -792,13 +1104,17 @@
     "title": "3MF in STL umwandeln – kostenlos, online, ohne Upload",
     "h1": "3MF in STL umwandeln",
     "description": "3MF-Dateien aus Bambu Studio, PrusaSlicer, Cura oder 3D Builder kostenlos in STL umwandeln. Direkt im Browser, ohne Upload oder Anmeldung.",
-    "lead": "Ihr Slicer-Projekt ist als 3MF-Datei gespeichert, aber Sie brauchen eine STL-Datei? Ziehen Sie die 3MF-Datei in das Feld. Beim STL-Export bleiben die Objekte so zueinander angeordnet wie im Projekt und werden gemeinsam in einer Datei gespeichert. Wenn Sie die Objekte später einzeln auswählen möchten, wählen Sie OBJ oder GLB.",
+    "lead": "Sie möchten ein Projekt aus Bambu Studio, PrusaSlicer oder Cura von 3MF in STL umwandeln? Ziehen Sie die 3MF-Datei in das Feld. Beim STL-Export bleiben die Objekte so zueinander angeordnet wie im Projekt und werden gemeinsam in einer Datei gespeichert. Wenn Sie die Objekte später einzeln auswählen möchten, wählen Sie OBJ oder GLB.",
     "steps": [
       "3MF-Datei in das Feld ziehen.",
       "In der Vorschau die Anordnung der Objekte und ihre gemeinsamen Außenmaße prüfen.",
       "Auf „STL herunterladen“ klicken."
     ],
     "faq": [
+      [
+        "Kann man 3MF in STL umwandeln?",
+        "Ja. CadHop liest die Objekte aus der 3MF-Datei und speichert ihre Form als STL – direkt im Browser, ohne Upload. Bambu Studio oder Cura müssen dafür nicht installiert sein. Was STL nicht speichern kann, zeigt die Tabelle oben."
+      ],
       [
         "Was passiert mit mehreren Objekten auf der Platte?",
         "Alle Objekte werden mit ihrer ursprünglichen Anordnung in derselben STL-Datei gespeichert. Wenn Sie die Teile getrennt brauchen, wählen Sie OBJ oder GLB – dort bleiben sie einzelne Objekte."
@@ -808,6 +1124,10 @@
         "Farben, Filamentzuordnungen und Druckeinstellungen werden beim STL-Export weggelassen; Ihr 3MF-Projekt selbst bleibt unverändert. Für unterstützte Modellfarben können Sie GLB als Zielformat wählen."
       ],
       [
+        "Verändert sich die Form beim Umwandeln?",
+        "Nein. Auch eine 3MF-Datei speichert ihre Objekte als Dreiecksnetz. CadHop übernimmt diese Dreiecke unverändert in die STL-Datei, es wird nichts neu berechnet oder vereinfacht."
+      ],
+      [
         "Stimmt die Größe nach der Umwandlung?",
         "Bei einem 3MF-Projekt in Millimetern bleibt die Größe erhalten, wenn Sie die Standardskalierung verwenden und Ihr Slicer die STL-Datei ebenfalls in Millimetern öffnet."
       ],
@@ -815,6 +1135,16 @@
         "Kann ich ein 3MF-Projekt aus Bambu Studio umwandeln?",
         "Ziehen Sie die 3MF-Projektdatei in das Feld und prüfen Sie in der Vorschau, ob alle gewünschten Objekte angezeigt werden. Anschließend können Sie sie als STL-Datei herunterladen."
       ]
+    ],
+    "h2": {
+      "howto": "3MF aus Bambu Studio oder Cura in STL umwandeln",
+      "faq": "Häufige Fragen: 3MF zu STL"
+    },
+    "sections": [
+      {
+        "h2": "Unterschied zwischen 3MF und STL",
+        "html": "<p>Eine 3MF-Datei ist ein Paket: Neben der Form der Objekte enthält sie die Maßeinheit, die Anordnung auf der Druckplatte und oft auch Farben, Filamentzuordnungen und die Einstellungen des Slicers. Eine STL-Datei speichert dagegen nur die Oberfläche als Dreiecke – ohne Einheit, ohne Farben und ohne Einstellungen. Deshalb fehlt nach der Umwandlung alles, was über die reine Form hinausgeht.</p><table><thead><tr><th>Inhalt der 3MF-Datei</th><th>STL</th><th>OBJ / GLB</th></tr></thead><tbody><tr><td>Form der Objekte</td><td>ja</td><td>ja</td></tr><tr><td>Anordnung der Objekte</td><td>ja</td><td>ja</td></tr><tr><td>Objekte einzeln auswählbar</td><td>nein, eine gemeinsame Datei</td><td>ja</td></tr><tr><td>Modellfarben</td><td>nein</td><td>GLB: unterstützte Farben</td></tr><tr><td>Filamentzuordnung</td><td>nein</td><td>nein</td></tr><tr><td>Slicer-Einstellungen (z. B. Schichthöhe, Infill, Stützen)</td><td>nein</td><td>nein</td></tr></tbody></table><p>Prüfen Sie nach dem Öffnen kurz die Vorschau:</p><ul><li><strong>Sind alle Objekte zu sehen?</strong> Achten Sie darauf besonders bei Projekten aus Bambu Studio. Fehlt etwas, schreiben Sie uns an hello@cadhop.com.</li><li><strong>Stimmen die Außenmaße?</strong> Unter der Vorschau stehen die Maße der gesamten Anordnung, nicht die eines einzelnen Objekts.</li></ul><p>STL brauchen Sie, wenn ein Programm oder ein Druckdienst nur STL annimmt. Wenn Sie selbst weiterdrucken und Ihr Slicer 3MF öffnet, behalten Sie am besten das 3MF-Projekt: Darin bleiben Farben und Einstellungen gespeichert.</p>"
+      }
     ]
   },
   {
@@ -834,16 +1164,25 @@
     "outputs": [
       "step"
     ],
-    "title": "STL in STEP (.stp) umwandeln – kostenlos und ohne Upload",
+    "title": "STL in STEP (.stp) umwandeln – kostenlos online, ohne Upload",
     "h1": "STL in STEP (.step / .stp) umwandeln",
     "description": "STL-Dateien kostenlos für CAD-Programme ins STEP-Format umwandeln – für Fusion, SolidWorks, FreeCAD und Onshape. Im Browser, ohne Upload.",
-    "lead": "Sie möchten ein STL-Modell in einem CAD-Programm öffnen, das STEP-Dateien erwartet? Ziehen Sie die STL-Datei in das Feld. Jedes Dreieck wird zu einer ebenen Fläche. Ein geschlossenes Netz wird so als facettierter Volumenkörper exportiert, ein offenes Netz als Flächenmodell.",
+    "lead": "Sie möchten eine STL-Datei in STEP (.stp) umwandeln, um sie in einem CAD-Programm zu öffnen? Ziehen Sie die STL-Datei in das Feld. Jedes Dreieck wird zu einer ebenen Fläche. Ein geschlossenes Netz wird so als facettierter Volumenkörper exportiert, ein offenes Netz als Flächenmodell.",
     "steps": [
       "STL-Datei in das Feld ziehen.",
-      "Vorschau und Anzahl der Dreiecke prüfen. Je mehr Dreiecke das Modell enthält, desto größer wird die STEP-Datei.",
-      "Auf „STEP herunterladen“ klicken."
+      "Abmessungen prüfen. Wurde das Modell in Zoll erstellt, unter „Skalierung“ die Option „Zoll → mm (×25,4)“ wählen.",
+      "Anzahl der Dreiecke prüfen. Je mehr Dreiecke das Modell enthält, desto größer wird die STEP-Datei.",
+      "Auf „STEP herunterladen“ klicken und die Datei in FreeCAD, SolidWorks, Fusion 360 oder Inventor öffnen bzw. importieren."
     ],
     "faq": [
+      [
+        "Kann man STL in STEP umwandeln, ohne FreeCAD?",
+        "Ja. CadHop erzeugt die STEP-Datei direkt im Browser, Sie müssen dafür kein Programm installieren. Wie bei der Netz-Umwandlung in FreeCAD besteht das Ergebnis aus ebenen Dreiecksflächen."
+      ],
+      [
+        "Welche CAD-Programme öffnen die STEP-Datei?",
+        "Die Datei wird als STEP AP214 geschrieben. Sie lässt sich in FreeCAD, Fusion 360, SolidWorks, Onshape und den meisten CAD-Viewern öffnen."
+      ],
       [
         "Kann ich das Modell im CAD-Programm weiterbearbeiten?",
         "Sie können das Modell öffnen, vermessen und als Referenz verwenden. Jede Fläche entspricht einem Dreieck der STL-Datei. Für exakte Rundungen oder nachträglich veränderbare Bohrungen und Radien müssen Sie die betreffenden Bereiche im CAD-Programm nachmodellieren."
@@ -853,6 +1192,10 @@
         "CadHop exportiert Netze mit bis zu 300.000 Dreiecken. Bei größeren Modellen reduzieren Sie zuerst die Anzahl der Dreiecke, etwa mit dem Decimate-Modifikator in Blender."
       ],
       [
+        "Warum ist die STEP-Datei so viel größer als die STL-Datei?",
+        "STEP ist ein Textformat und speichert für jedes Dreieck eine eigene Fläche mit Kanten und Eckpunkten. Die STEP-Datei ist deshalb oft ein Vielfaches größer als die STL-Datei. Wenn das stört, reduzieren Sie vorher die Anzahl der Dreiecke."
+      ],
+      [
         "Kann ich die Datei mit der Endung .stp speichern?",
         "CadHop lädt die Datei mit der Endung .step herunter. Wenn Ihr CAD-Programm oder Ihr Lieferant .stp verlangt, ändern Sie die Dateiendung nach dem Download. Der Dateiinhalt bleibt gleich."
       ],
@@ -860,6 +1203,16 @@
         "Ist das Ergebnis ein geschlossener Volumenkörper?",
         "Bei einem geschlossenen, wasserdichten Netz erzeugt CadHop einen facettierten Volumenkörper. Offene Netze werden als Flächenmodell exportiert."
       ]
+    ],
+    "h2": {
+      "howto": "STL in STEP umwandeln – für FreeCAD, SolidWorks, Fusion 360 und Inventor",
+      "faq": "Häufige Fragen: STL in STEP"
+    },
+    "sections": [
+      {
+        "h2": "Unterschied zwischen STL und STEP",
+        "html": "<p>STL beschreibt nur die Oberfläche eines Modells, und zwar als Netz aus Dreiecken ohne Maßeinheit. STEP ist das Austauschformat der CAD-Programme: Es speichert Flächen, Kanten und Volumenkörper mit Einheit. Die echten Rundungen eines Modells stecken aber nicht in der STL-Datei. Deshalb kann keine Umwandlung sie zurückholen – CadHop schreibt jedes Dreieck als ebene Fläche in die STEP-Datei.</p><table><thead><tr><th></th><th>STL</th><th>STEP von CadHop</th></tr></thead><tbody><tr><td>Geometrie</td><td>Dreiecksnetz</td><td>ebene Dreiecksflächen (facettiert)</td></tr><tr><td>Bohrungen und Radien</td><td>durch Dreiecke angenähert</td><td>weiterhin angenähert, nicht als Zylinder oder Radius bearbeitbar</td></tr><tr><td>Maßeinheit</td><td>keine</td><td>Millimeter</td></tr><tr><td>Volumenkörper</td><td>–</td><td>bei geschlossenem Netz ja, sonst Flächenmodell</td></tr><tr><td>Mehrere Objekte (aus 3MF, OBJ oder GLB)</td><td>–</td><td>werden zu einem gemeinsamen Körper</td></tr><tr><td>Dateigröße</td><td>kompakt</td><td>deutlich größer (Textformat)</td></tr></tbody></table><p>Im CAD-Programm eignet sich das Ergebnis als Referenz: zum Messen, zum Ausrichten anderer Teile oder um daran neue Geometrie zu konstruieren. Die Datei ist kleiner und lässt sich flüssiger bearbeiten, wenn das Netz weniger Dreiecke hat.</p>"
+      }
     ]
   },
   {
@@ -883,10 +1236,10 @@
       "glb"
     ],
     "quality": true,
-    "title": "STEP (.stp) in STL umwandeln – kostenlos und ohne Upload",
+    "title": "STEP (.stp) in STL umwandeln – kostenlos online, ohne Upload",
     "h1": "STEP (.step / .stp) in STL umwandeln",
     "description": "STEP- und STP-Dateien kostenlos im Browser in STL für den 3D-Druck umwandeln. Netzqualität wählen, Abmessungen prüfen und die STL-Datei herunterladen.",
-    "lead": "Sie brauchen eine STL-Datei für Ihren Slicer? Ziehen Sie Ihre STEP-Datei in das Feld. CadHop wandelt das Modell auf Ihrem Gerät in ein Dreiecksnetz um. Über die Netzqualität legen Sie fest, wie fein Rundungen nachgebildet werden.",
+    "lead": "Sie brauchen eine STL-Datei für den 3D-Druck? Ziehen Sie Ihre STEP- oder STP-Datei in das Feld, um sie in STL umzuwandeln. CadHop erzeugt das Dreiecksnetz direkt auf Ihrem Gerät. Über die Netzqualität legen Sie fest, wie fein Rundungen nachgebildet werden.",
     "steps": [
       "STEP- oder STP-Datei in das Feld ziehen.",
       "Netzqualität wählen: Für die meisten Modelle genügt „Normal“. Wählen Sie „Fein“, wenn Rundungen in der Vorschau kantig aussehen.",
@@ -910,9 +1263,23 @@
         "Ja. Die Teile behalten ihre Position innerhalb der Baugruppe. Beim STL-Export werden sie in einer gemeinsamen Datei gespeichert. Wenn Sie die Teile einzeln auswählen möchten, wählen Sie OBJ oder GLB."
       ],
       [
+        "Mein Slicer öffnet STEP direkt – brauche ich dann noch STL?",
+        "Neuere Versionen von PrusaSlicer und Bambu Studio können STEP-Dateien selbst importieren. Eine STL-Datei brauchen Sie zum Beispiel für Cura ohne Zusatz-Plugin, für ältere Slicer und für Druckdienste, die nur STL annehmen – oder wenn Sie die Netzqualität selbst festlegen möchten."
+      ],
+      [
         "Kann ich auch IGES-Dateien umwandeln?",
         "Ja. Ziehen Sie die Datei mit der Endung .iges oder .igs in das Feld und wählen Sie STL als Zielformat."
       ]
+    ],
+    "h2": {
+      "howto": "STEP-Datei für den 3D-Druck in STL umwandeln",
+      "faq": "Häufige Fragen: STEP zu STL"
+    },
+    "sections": [
+      {
+        "h2": "Unterschied zwischen STEP und STL",
+        "html": "<p>Eine STEP-Datei beschreibt ein Bauteil exakt: Zylinder, Radien und Freiformflächen sind mathematisch gespeichert, dazu die Maßeinheit und bei Baugruppen die einzelnen Teile. Slicer wie Cura, PrusaSlicer oder Bambu Studio drucken aber aus Dreiecken. Beim Umwandeln wird jede Fläche deshalb durch ebene Dreiecke angenähert.</p><table><thead><tr><th>Inhalt der STEP-Datei</th><th>In der STL-Datei</th></tr></thead><tbody><tr><td>Exakte Rundungen und Bohrungen</td><td>durch Dreiecke angenähert, je nach Netzqualität</td></tr><tr><td>Maßeinheit</td><td>Werte in Millimetern; die Einheit selbst speichert STL nicht</td></tr><tr><td>Teile einer Baugruppe</td><td>alle an ihrer Position, in einer gemeinsamen Datei</td></tr><tr><td>Teilenamen</td><td>gehen verloren (in OBJ und GLB bleiben die Teile einzeln erhalten)</td></tr><tr><td>Farben</td><td>gehen verloren (GLB behält sie)</td></tr></tbody></table><p>Die Netzqualität legt fest, wie weit die Dreiecke höchstens von der echten Fläche abweichen dürfen. Bei einem Teil von etwa 100 mm Kantenlänge sind das bei „Grob“ rund 0,3 mm, bei „Normal“ rund 0,1 mm und bei „Fein“ rund 0,01 mm. Für die meisten Drucke reicht „Normal“. „Fein“ lohnt sich bei kleinen, runden Teilen, macht die Datei aber deutlich größer. Sie können die Netzqualität auch nach dem Öffnen umstellen; CadHop berechnet das Netz dann neu, und Sie sehen das Ergebnis sofort in der Vorschau.</p>"
+      }
     ]
   }
 ]

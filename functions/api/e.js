@@ -1,8 +1,8 @@
 // Anonymous usage counter (Cloudflare Pages Function + D1, binding "DB" → shared database "site-events").
 // Same table as the other sites: counts(day, site, page, event, detail, n). Stores only daily totals.
 // No IP address, file name, file content or cookie is stored; nothing identifies a visitor.
-// Events: view (detail = traffic source), open, open_ok, open_fail, export_ok, export_fail (detail = "from:to").
-const EVENTS = ['view', 'open', 'open_ok', 'open_fail', 'export_ok', 'export_fail'];
+// Events: view (detail = traffic source), open, open_ok, open_fail, export_ok, export_fail (detail = "from:to"); sample, sample_ok, sample_fail = the "try a sample" button (export detail then starts with "sample:").
+const EVENTS = ['view', 'open', 'open_ok', 'open_fail', 'export_ok', 'export_fail', 'sample', 'sample_ok', 'sample_fail'];
 const clean = (s, max) => String(s || '').toLowerCase().replace(/[^a-z0-9_.:/-]+/g, '').slice(0, max);
 
 export async function onRequestPost({ request, env }) {

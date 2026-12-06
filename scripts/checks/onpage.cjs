@@ -3,7 +3,9 @@
 //   only in a <template>; after a file is opened they are in the page and work.
 // - "No file? Try a sample" loads a sample file like a dropped one; the download button appears.
 module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl, near }) => {
-  const WORDS = ['Mesh quality', 'Keep size', 'inches', 'Coarse'];
+  // the option controls themselves (and option labels that never appear in page copy) must not be in the static body;
+  // page copy may legitimately explain "Mesh quality" or "Coarse", so only control markup and UI-only labels are checked
+  const WORDS = ['id="scale"', 'id="quality"', 'id="rStyle"', 'id="download"', 'Keep size', 'm → mm (×1000)'];
   const bodyText = (html) => html.slice(html.indexOf('<body')).replace(/<template[\s\S]*?<\/template>/g, '');
 
   await step('option text not in the static page before a file', async () => {
@@ -30,8 +32,8 @@ module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl,
   await step('sample on STEP to STL', async () => {
     const { s } = await sample('/step-to-stl/', 'bracket.step', /40 × 20 × 30/);
     if (!near(s.size[0], 40, 0.1) || !near(s.size[1], 20, 0.1) || !near(s.size[2], 30, 0.1) || s.open) throw new Error('STL ' + JSON.stringify(s));
-    const inDom = await page.evaluate((w) => w.filter((x) => document.querySelector('#controls').textContent.includes(x)), WORDS);
-    if (inDom.length !== WORDS.length) throw new Error('option words missing from DOM after load: ' + WORDS.filter((w) => !inDom.includes(w)).join(', '));
+    const inDom = await page.evaluate(() => ['scale', 'quality', 'format', 'download'].filter((id) => document.getElementById(id)) .length === 4 && document.querySelector('#controls').textContent.includes('Keep size'));
+    if (!inDom) throw new Error('option controls missing from the page after a file was opened');
     ok(L('sample on STEP to STL'), `bracket.step → closed STL ${s.size.join(' × ')} mm; option panels now in the DOM`);
   });
 
