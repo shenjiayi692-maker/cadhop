@@ -186,3 +186,9 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 - 下一步：12-08 前后在 GSC 对改过的页请求重新抓取（每天限额 3–4 个，先做 /step-to-stl/、/stl-to-step/、/stl-viewer/、/step-file-viewer/）；12-20 前后看这些页的展示、查询词和排名；新的德语句子请母语审稿人看 docs/de-review-2026-12-06.md。
 
 **怎么判断有没有用**：每批上线后 2 周，回 GSC 看这些页的展示、查询词和平均排名（哥飞原文：改完回 GSC 看，不能把一次用户行为的变化直接当成排名原因），同时看网站自己记录的打开、导出数据。
+
+
+## 12-07 巡检跟进
+
+- GSC 邮件“有页面因 noindex 被排除”（12-03、12-07 各一封）：已在 Search Console 核对，被排除的只有 https://cadhop.com/impressum/（德语法律信息页，故意不进搜索结果），不用处理。同一报告里另两项也正常：“网页会自动重定向” 2 个是 http://www.cadhop.com/ 和 https://www.cadhop.com/（跳到主域名）；“已发现 - 尚未编入索引” 1 个是 /step-file-viewer/（已在 12-07 请求收录名单里）。已编入索引现在 23 个（12-04 时 16 个）。
+- SaaSHub 12-05 收录；SourceForge 可能没提交成功，见 PROMO.md 记录表。

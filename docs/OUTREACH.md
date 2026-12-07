@@ -31,7 +31,7 @@
 | 待定 | 3d.edu.pl（波兰语） | 没找到 | /step-file-viewer/ | 12-06 重试：网站打不开（robots.txt 读不到，Chrome 里也打不开） | 未存 | | |
 | 不发 | SelfCAD | support@selfcad.com | — | 对方是同类产品的引流文，基本不会收 | 不发 | | |
 | 不发 | Top 3D Shop | sales@top3dshop.com | — | 零售商博客，2020 年后没更新 | 不发 | | |
-| 第 3 周 | FacFox | info@facfox.com | /stl-viewer/ | 12-06 重试已打开：页面 2026-08-24 更新，列了 7 个在线工具；期望低 | 已发 | 12-06 | |
+| 第 3 周 | FacFox | info@facfox.com | /stl-viewer/ | 12-06 重试已打开：页面 2026-08-24 更新，列了 7 个在线工具；期望低 | 已发 | 12-06 | 收到客服自动回复（工作日会有人看） |
 
 ---
 

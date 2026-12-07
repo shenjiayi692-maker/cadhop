@@ -170,12 +170,12 @@
 | 日期 | 渠道 | 链接 | 内容 / 目标页 | 状态 |
 |---|---|---|---|---|
 | 12-01 | AlternativeTo | https://alternativeto.net/（在 shen-jiayi 账号的提交记录里） | 产品收录 | 免费队列审核中 |
-| 12-01 | SourceForge / Slashdot | （以 hello@cadhop.com 收到的邮件为准） | 产品页 | 等确认邮件 |
+| 12-01 | SourceForge / Slashdot | （以 hello@cadhop.com 收到的邮件为准） | 产品页 | 等确认邮件。12-07 巡检：5 天没有 SourceForge/Slashdot 邮件，站内也搜不到 CadHop，可能卡在人机验证那一步没提交成功。约 12-10 还没邮件 → Jiayi 登录 SourceForge 看产品页在不在，不在就重新提交 |
 | 12-01 | 10015.io | https://10015.io/ | 产品收录 | 队列第 7,866 位 |
 | 12-02 | Uneed | https://www.uneed.best/edit/waiting-line/84485 | 产品页已建（标签、介绍、图标都已补齐） | ✗ 跳过：CadHop 不符合免费排队条件，只能付费（$19.99/$39.99），按计划不付费 |
-| 12-02 | SaaSHub | https://www.saashub.com/cadhop （管理页 /manage/cadhop） | Jiayi 本人提交；资料全部补齐（名字、介绍、免费、平台 Web、3 条功能、图标、截图），已验证（Verification ACTIVE，每季度要重新验证一次） | 排队审核（一周到几个月） |
+| 12-02 | SaaSHub | https://www.saashub.com/cadhop （管理页 /manage/cadhop） | Jiayi 本人提交；资料全部补齐（名字、介绍、免费、平台 Web、3 条功能、图标、截图），已验证（Verification ACTIVE，每季度要重新验证一次，下次约 2027-03 初） | **已收录 12-05**（分类 CAD Tools、File Converter；12-07 巡检确认） |
 | 12-02 | Fazier | https://fazier.com/launch | 免费档要求：① Jiayi 在别人产品下留 3 条有内容的评论；② 网站放 Fazier 徽章（Jiayi 已同意放）；③ 网站 DR > 0 | 暂缓：CadHop 目前 DR 基本为 0，等 AlternativeTo/SourceForge 收录生效、DR 起来后再做；徽章暂不放 |
-| 12-02 | 论坛账号 | https://forum.prusa3d.com/ | Prusa 账号已注册登录（用户名 shen），同一账号可用于 Printables | 可以开始答题 |
+| 12-02 | 论坛账号 | https://forum.prusa3d.com/ | Prusa 账号已注册登录（用户名 shen），同一账号可用于 Printables | 可以开始答题。12-07：Prusa 论坛宣布要搬到 community.prusa3d.com，搬完后巡检改看新地址 |
 | 12-02 | 论坛账号 | https://forum.bambulab.com/ | 从 Jiayi 当前网络打开显示「Access from your region is currently unavailable」（按地区封锁） | 暂不能注册；换网络后再试。巡检读新帖走云端接口，不受影响 |
 
 ---
