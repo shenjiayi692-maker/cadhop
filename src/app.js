@@ -89,12 +89,14 @@ async function open(file, sample = false) {
   src = { name: file.name.replace(/\.[^.]+$/, ''), ext, tag, buf: await file.arrayBuffer() };
   $('scale').value = 'auto';
   await load();
+  if (model) revealPreview();
 }
 
 async function load() {
   try {
     await tick();
     model = await parse(src);
+    if (!stats(model).tris) throw Object.assign(new Error('no solids or surfaces found'), { empty: true });
     show(model);
     const file = `${src.name}.${src.ext}`;
     status(ACCEPT.includes(src.ext) ? F(T.loaded, { file }) : F(T.loadedOther, { file, types: ACCEPT.slice(0, 2).join('/').toUpperCase() }), 'ok');
@@ -102,8 +104,30 @@ async function load() {
   } catch (e) {
     console.error(e); model = null;
     status(F(T.cannotRead, { msg: errText(e) }), 'err');
-    track(src.tag ? 'sample_fail' : 'open_fail', src.ext);
+    track(src.tag ? 'sample_fail' : 'open_fail', failReason(e) + ':' + src.ext);
   }
+}
+// Short reason for the usage count of a failed open: memory | empty | engine | parse (detail "<reason>:<ext>").
+// memory = the browser ran out of memory (RangeError "Array buffer allocation failed" / "Invalid array|string length",
+//   or the CAD engine's "OOM"/memory abort); other RangeErrors (DataView bounds, "Invalid typed array length" from a
+//   corrupt STL header) are broken files → parse;
+// empty = the file was read but holds no triangles / no solids or surfaces / no shape in the picture;
+// engine = the CAD engine (wasm) could not be loaded; parse = anything else (the file could not be read).
+function failReason(e) {
+  const m = String((e && e.message) || e);
+  if (/memory|alloc|\boom\b|invalid (array|string) length/i.test(m)) return 'memory';
+  if ((e && e.empty) || ERR.noShape.test(m)) return 'empty';
+  if (ERR.engineFailed.test(m)) return 'engine';
+  return 'parse';
+}
+
+// Phones: the preview sits below the drop zone, often under the first screen. After a file or sample opens,
+// bring it up near the top so the user sees something happened (instant when the user prefers reduced motion).
+function revealPreview() {
+  const el = $('viewer'); if (!el || el.hidden) return;
+  const top = el.getBoundingClientRect().top; if (top <= innerHeight * 0.6) return;
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({ top: scrollY + top - 12, behavior: smooth ? 'smooth' : 'auto' });
 }
 
 // ---------- parsing ----------
@@ -117,7 +141,7 @@ function cadWorker() {
       const job = jobs.get(data.id); if (!job) return;
       if (data.stage) return job.stage(data.stage);
       jobs.delete(data.id);
-      data.error ? job.reject(new Error(data.error)) : job.resolve(data.meshes);
+      data.error ? job.reject(Object.assign(new Error(data.error), { empty: !!data.empty })) : job.resolve(data.meshes);
     };
     worker.onerror = (e) => { for (const j of jobs.values()) j.reject(new Error('CAD engine failed to load')); jobs.clear(); worker = null; e.preventDefault(); };
   }
