@@ -176,7 +176,8 @@
 | 12-02 | SaaSHub | https://www.saashub.com/cadhop （管理页 /manage/cadhop） | Jiayi 本人提交；资料全部补齐（名字、介绍、免费、平台 Web、3 条功能、图标、截图），已验证（Verification ACTIVE，每季度要重新验证一次，下次约 2027-03 初） | **已收录 12-05**（分类 CAD Tools、File Converter；12-07 巡检确认） |
 | 12-02 | Fazier | https://fazier.com/launch | 免费档要求：① Jiayi 在别人产品下留 3 条有内容的评论；② 网站放 Fazier 徽章（Jiayi 已同意放）；③ 网站 DR > 0 | 暂缓：CadHop 目前 DR 基本为 0，等 AlternativeTo/SourceForge 收录生效、DR 起来后再做；徽章暂不放 |
 | 12-02 | 论坛账号 | https://forum.prusa3d.com/ | Prusa 账号已注册登录（用户名 shen），同一账号可用于 Printables | 可以开始答题。12-07：Prusa 论坛宣布要搬到 community.prusa3d.com，搬完后巡检改看新地址 |
-| 12-02 | 论坛账号 | https://forum.bambulab.com/ | 从 Jiayi 当前网络打开显示「Access from your region is currently unavailable」（按地区封锁） | 暂不能注册；换网络后再试。巡检读新帖走云端接口，不受影响 |
+| 12-02 | 论坛账号 | https://forum.bambulab.com/ | 在 Jiayi 的 Chrome 里按地区封锁；12-10 改用 Claude 桌面应用的内置浏览器能打开，Jiayi 已登录（显示名 user_4229480568） | 可以答题（用内置浏览器） |
+| 12-10 | Bambu 论坛回复 | https://forum.bambulab.com/t/makerworld-stl-download-ignores-3mf-scale-scaled-models-download-at-wrong-size/263878/3 | 回 Keno1：MakerWorld 下载 STL 忽略 3MF 缩放 → 先推荐 Bambu Studio「Export as one STL」，再给 /3mf-to-stl/?utm_source=bambuforum（发前已用 50% 缩放的 Bambu 结构 3MF 实测，尺寸正确） | 已发（#3，账号 user_4229480568，Jiayi 本人发）；巡检跟进回复 |
 
 ---
 
@@ -210,4 +211,4 @@
 
 ### 待发回复
 
-- 12-10 Bambu 论坛《MakerWorld STL download ignores 3MF scale》（Keno1，12-05，当时 1 条回复）。12-10 已用 Bambu 结构的 3MF 实测（20 mm 立方体，build item transform 缩放 50%）：cadhop.com/3mf-to-stl/ 导出的 STL 正好 10 × 10 × 10 mm，说明 CadHop 会把 build item 的缩放算进去。12-10 22:20 Jiayi 已登录，Claude 已把草稿填进「回复 Keno1 #1」的回复框（Discourse 会自动存草稿），等 Jiayi 读一遍后自己点发送。发出后把这一条移到上面的发帖记录表。
+（暂无）
