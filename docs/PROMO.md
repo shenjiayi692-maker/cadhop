@@ -170,7 +170,7 @@
 | 日期 | 渠道 | 链接 | 内容 / 目标页 | 状态 |
 |---|---|---|---|---|
 | 12-01 | AlternativeTo | https://alternativeto.net/（在 shen-jiayi 账号的提交记录里） | 产品收录 | 免费队列审核中 |
-| 12-01 | SourceForge / Slashdot | （以 hello@cadhop.com 收到的邮件为准） | 产品页 | 等确认邮件。12-07 巡检：5 天没有 SourceForge/Slashdot 邮件，站内也搜不到 CadHop，可能卡在人机验证那一步没提交成功。约 12-10 还没邮件 → Jiayi 登录 SourceForge 看产品页在不在，不在就重新提交 |
+| 12-01 | SourceForge / Slashdot | （产品页上线后补网址） | 产品页 | **提交成功**：12-01 14:33（北京时间）noreply@sourceforge.net 发到 hello@cadhop.com「Software Page Request Received – We'll be in touch soon」（12-10 在 Gmail 查到；之前巡检漏看了这封）。12-10 产品页还不存在，仍在人工审核，**不要重复提交**。他们建议注册 SourceForge 商家账号来管理页面（注册由 Jiayi 决定、自己做） |
 | 12-01 | 10015.io | https://10015.io/ | 产品收录 | 队列第 7,866 位 |
 | 12-02 | Uneed | https://www.uneed.best/edit/waiting-line/84485 | 产品页已建（标签、介绍、图标都已补齐） | ✗ 跳过：CadHop 不符合免费排队条件，只能付费（$19.99/$39.99），按计划不付费 |
 | 12-02 | SaaSHub | https://www.saashub.com/cadhop （管理页 /manage/cadhop） | Jiayi 本人提交；资料全部补齐（名字、介绍、免费、平台 Web、3 条功能、图标、截图），已验证（Verification ACTIVE，每季度要重新验证一次，下次约 2027-03 初） | **已收录 12-05**（分类 CAD Tools、File Converter；12-07 巡检确认） |
@@ -207,3 +207,7 @@
 - 以后再做：GrabCAD 写一篇真正讲 CAD 流程的教程；dev.to 写技术文章（nofollow，只为曝光）；Printables 和 Thingiverse 上传真正能打印的模型并注明生成工具；Product Hunt 等有一定使用量后再发
 
 **12-06 已核对：Prusa 论坛 STL→STEP 旧帖不回。** 提问是 2025-01 的，最后回复在 2026-07。楼主要的是能在 Fusion 里继续编辑的模型，CadHop 只能生成由三角面拼成的 STEP（faceted），满足不了。帖子里已经有 cncdrop、converterflow 两个转换站在自荐，我们再加进去就是第三个推销的。论坛还是只回最近 1～2 周的新提问。
+
+### 待发回复
+
+- 12-10 Bambu 论坛《MakerWorld STL download ignores 3MF scale》（Keno1，12-05，当时 1 条回复）。12-10 已用 Bambu 结构的 3MF 实测（20 mm 立方体，build item transform 缩放 50%）：cadhop.com/3mf-to-stl/ 导出的 STL 正好 10 × 10 × 10 mm，说明 CadHop 会把 build item 的缩放算进去。草稿已准备好；Jiayi 在内置浏览器里登录 Bambu 论坛后，由 Claude 填进回复框，Jiayi 自己读一遍再点发送。发出后把这一条移到上面的发帖记录表。
