@@ -210,4 +210,4 @@
 
 ### 待发回复
 
-- 12-10 Bambu 论坛《MakerWorld STL download ignores 3MF scale》（Keno1，12-05，当时 1 条回复）。12-10 已用 Bambu 结构的 3MF 实测（20 mm 立方体，build item transform 缩放 50%）：cadhop.com/3mf-to-stl/ 导出的 STL 正好 10 × 10 × 10 mm，说明 CadHop 会把 build item 的缩放算进去。草稿已准备好；Jiayi 在内置浏览器里登录 Bambu 论坛后，由 Claude 填进回复框，Jiayi 自己读一遍再点发送。发出后把这一条移到上面的发帖记录表。
+- 12-10 Bambu 论坛《MakerWorld STL download ignores 3MF scale》（Keno1，12-05，当时 1 条回复）。12-10 已用 Bambu 结构的 3MF 实测（20 mm 立方体，build item transform 缩放 50%）：cadhop.com/3mf-to-stl/ 导出的 STL 正好 10 × 10 × 10 mm，说明 CadHop 会把 build item 的缩放算进去。12-10 22:20 Jiayi 已登录，Claude 已把草稿填进「回复 Keno1 #1」的回复框（Discourse 会自动存草稿），等 Jiayi 读一遍后自己点发送。发出后把这一条移到上面的发帖记录表。
