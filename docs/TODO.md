@@ -338,8 +338,8 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 1. **[待确认] 修埋点白名单**：把 cost_edit、parts_edit 加进 functions/api/e.js；open_fail 加上失败原因（解析失败、内存不足、超时）。只改代码里的统计，不改页面。
 2. **[待确认] /stl-to-step/ 写清楚局限**：输出的是三角面拼成的 STEP，不识别平面和圆柱，孔不能直接改直径；需要真曲面时有其他工具可选（是否点名 forgent3d，你来定）。改动只在现有页面加一句话和一条 FAQ，按「一次只改一处」做。
 3. **[待确认] 开源 STEP 写出器**：从 src/exporters.js 拆出 writeStep，建公开 GitHub 仓库（MIT 许可，README 链回 cadhop.com/stl-to-step/），可选发到 npm。和 findshuttercount 开源解析器同一思路。
-4. **[待确认] 新建 docs/LINKS.md 外链资源库**：把 PROMO.md、OUTREACH.md 里的记录和第 2 节的新候选并成一张表，按文章字段记。
-5. **[待确认] 创客空间外联**：每周 2–3 封，邮件草稿先写进 OUTREACH.md，你确认后再发。
+4. **[待确认] 新建 docs/LINKS.md 外链资源库**：把 PROMO.md、OUTREACH.md 里的记录和第 2 节的新候选并成一张表，按文章字段记。**12-10 已建**：docs/LINKS.md（77 行，按 6 类分组）。
+5. **[待确认] 创客空间外联**：每周 2–3 封，邮件草稿先写进 OUTREACH.md，你确认后再发。**12-10 已起草 8 封**（OUTREACH.md 末尾「创客空间 / 高校图书馆外联」），一封未发，等你确认。
 6. **[待确认] 每周记录**：周一、周四的巡检加一段，写进 docs/WEEKLY.md。
 7. 冻结期后（12-29 复查通过）的第一个内页候选：**stl dimensions**（要先补体积、表面积、打印机尺寸检查，才算有独立功能）；第二个：**stl inches to mm**。一次 1 页。
 8. **[候选，冻结期后再议] 日文 JWW 一组词**（12-10 选词线转来）：jww 与 dxf / dwg 互转、jww 转 pdf，共 6 个词，各 >100 次/月、难度 0，单页流量不大。选词线建议冻结期后加 1–2 页。**做之前要先回答**：① 能不能在浏览器里读 JWW（Jw_cad 的二进制格式）——要找现成的开源解析库，或者自己按格式说明写；② 输出方面，DXF、PDF 自己写得出来，**DWG 写出一般要用商业库（ODA）或现成开源实现，未必可行**，做不了就只做 jww→dxf、jww→pdf、dxf→jww 里可行的几个；③ 这是 2D 图纸，现在站上都是 3D，页面和预览要另做；④ 要新开 /ja/ 日文页面，像德语一样找母语者复核；⑤ 「tested」只写真实 JWW 文件测过的。按本站规则一次 1 页，先挑能做到的那一个词。
