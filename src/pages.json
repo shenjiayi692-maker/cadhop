@@ -240,7 +240,7 @@
     "faq": [
       [
         "Will I get smooth editable surfaces?",
-        "No. Every triangle becomes a flat face, because an STL does not contain the original curves. You can measure it, align parts to it, or cut and combine it in CAD, but you cannot change a hole's diameter as a feature."
+        "No. Every triangle becomes a flat face, because an STL does not contain the original curves. You can measure it, align parts to it, or cut and combine it in CAD, but you cannot change a hole's diameter as a feature. If you need editable surfaces, use a converter that does surface or feature recognition, or rebuild the part in your CAD program with the STEP file as a reference."
       ],
       [
         "Which programs open the result?",
@@ -261,10 +261,6 @@
       [
         "What unit does the STEP file use?",
         "Millimetres. An STL stores no unit, so its numbers are read as millimetres, the same way slicers read them, and the STEP file declares millimetres. If the STL was exported in inches, choose “inches → mm” under Scale and check the size line before downloading."
-      ],
-      [
-        "Can I change hole diameters or fillets in the STEP file?",
-        "No. CadHop writes each triangle as a flat face and does not recognise planes, cylinders or fillets, so a hole stays a faceted hole and you cannot edit its diameter in your CAD program. You can still measure the model, align parts to it and model new features on top of it. If you need editable surfaces, use a converter that does surface or feature recognition, or rebuild the part in your CAD program with the STEP file as a reference."
       ]
     ],
     "h2": {

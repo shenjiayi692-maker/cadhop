@@ -335,19 +335,20 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 
 ### 7. 待办（按优先级；标了[待确认]的等 Jiayi 确认后再做）
 
-1. **[✅ 12-10 已改，在 wt-a 分支，未上线] 修埋点白名单**：把 cost_edit、parts_edit 加进 functions/api/e.js；open_fail 加上失败原因（解析失败、内存不足、超时）。只改代码里的统计，不改页面。
+1. **[✅ 12-11 已上线] 修埋点白名单**：把 cost_edit、parts_edit 加进 functions/api/e.js；open_fail 加上失败原因（解析失败、内存不足、超时）。只改代码里的统计，不改页面。
    - 12-10：cost_edit、parts_edit 已加进白名单。open_fail / sample_fail 的 detail 改成「原因:扩展名」，原因只有 parse（读不出）、memory（内存不足）、empty（读到了但没有三角面/实体）、engine（CAD 模块加载失败）四种；不支持的格式仍是 unsupported:扩展名，生成器页仍是 gen:名称。**没有「超时」**：CAD 模块本来就没有超时机制，所以不记。
-2. **[✅ 12-10 已改，在 wt-a 分支，未上线] /stl-to-step/ 写清楚局限**：输出的是三角面拼成的 STEP，不识别平面和圆柱，孔不能直接改直径；需要真曲面时有其他工具可选（是否点名 forgent3d，你来定）。改动只在现有页面加一句话和一条 FAQ，按「一次只改一处」做。
-   - 12-10：英文和德语页各加了一条 FAQ（「Can I change hole diameters or fillets in the STEP file?」），没点名任何竞品，Title/H1/描述/开头没动；德语句子已追加到 docs/de-review-2026-12-06.md「Nachtrag 2026-12-10」等母语者复核。注意：英文页原有一条「Will I get smooth editable surfaces?」内容相近。
-3. **[待确认] 开源 STEP 写出器**：从 src/exporters.js 拆出 writeStep，建公开 GitHub 仓库（MIT 许可，README 链回 cadhop.com/stl-to-step/），可选发到 npm。和 findshuttercount 开源解析器同一思路。
-4. **[待确认] 新建 docs/LINKS.md 外链资源库**：把 PROMO.md、OUTREACH.md 里的记录和第 2 节的新候选并成一张表，按文章字段记。**12-10 已建**：docs/LINKS.md（77 行，按 6 类分组）。
-5. **[待确认] 创客空间外联**：每周 2–3 封，邮件草稿先写进 OUTREACH.md，你确认后再发。**12-10 已起草 8 封**（OUTREACH.md 末尾「创客空间 / 高校图书馆外联」），一封未发，等你确认。
-6. **[待确认] 每周记录**：周一、周四的巡检加一段，写进 docs/WEEKLY.md。
+2. **[✅ 12-11 已上线] /stl-to-step/ 写清楚局限**：输出的是三角面拼成的 STEP，不识别平面和圆柱，孔不能直接改直径；需要真曲面时有其他工具可选（是否点名 forgent3d，你来定）。改动只在现有页面加一句话和一条 FAQ，按「一次只改一处」做。
+   - 12-10：英文和德语页各加了一条 FAQ（「Can I change hole diameters or fillets in the STEP file?」），没点名任何竞品，Title/H1/描述/开头没动；德语句子已追加到 docs/de-review-2026-12-06.md「Nachtrag 2026-12-10」等母语者复核。12-11 合并时：英文页原有「Will I get smooth editable surfaces?」已经讲了孔不能改直径，为避免重复，英文新条目去掉，只在原答案末尾补一句「需要可编辑曲面时，用带曲面/特征识别的转换器，或在 CAD 里以这个 STEP 为参照重建」；德语页原来没有这一条，保留新条目。
+3. **[12-10 代码已做好，等 Jiayi 建 GitHub 仓库] 开源 STEP 写出器**：从 src/exporters.js 拆出 writeStep，建公开 GitHub 仓库（MIT 许可，README 链回 cadhop.com/stl-to-step/），可选发到 npm。和 findshuttercount 开源解析器同一思路。
+   - 12-10：包已做好，名字 stl-to-step（npm 上还没人用），MIT，零依赖，浏览器和 Node 都能用，带命令行（npx stl-to-step input.stl），7 个测试全过，输出和网站完全一致；README 写清局限并链回 cadhop.com/stl-to-step/。代码在云端工作区 /home/claude/step-writer（本地提交，未公开）。**卡在一步**：自动创建公开 GitHub 仓库被安全检查拦下，要 Jiayi 自己在 GitHub 新建一个空的公开仓库 stl-to-step（不勾 README），建好后告诉 Claude 推送。发 npm 需要她的 npm 账号，可以以后再说。
+4. **[✅ 12-10] 新建 docs/LINKS.md 外链资源库**：把 PROMO.md、OUTREACH.md 里的记录和第 2 节的新候选并成一张表，按文章字段记。**12-10 已建**：docs/LINKS.md（77 行，按 6 类分组）。Fazier 免费档要求在 CadHop 上放它的徽章，算不算「交换链接」需要你定，先标「暂缓」。
+5. **[12-10 草稿已写，等 Jiayi 确认后发] 创客空间外联**：每周 2–3 封，邮件草稿先写进 OUTREACH.md，你确认后再发。**12-10 已起草 8 封**（OUTREACH.md 末尾「创客空间 / 高校图书馆外联」），一封未发，等你确认。其中 Western Michigan 的 3D 打印服务停到 1 月 4 日，那封 1 月 5 日以后再发。
+6. **[✅ 12-11 已设定时] 每周记录**：新建定时任务「CadHop 每周记录（周一）」，每周一 21:13 取 GSC 核心查询、D1 访客和完成数、本周改动，追加到 docs/WEEKLY.md 并推送、同步到电脑。巡检任务也补进了已查清的事（SourceForge 在审核、noindex 只是 /impressum/、Bambu 论坛用内置浏览器、Fazier 每次看 DR、SaaSHub 3 月重新验证）。
 7. 冻结期后（12-29 复查通过）的第一个内页候选：**stl dimensions**（要先补体积、表面积、打印机尺寸检查，才算有独立功能）；第二个：**stl inches to mm**。一次 1 页。
 8. **[候选，冻结期后再议] 日文 JWW 一组词**（12-10 选词线转来）：jww 与 dxf / dwg 互转、jww 转 pdf，共 6 个词，各 >100 次/月、难度 0，单页流量不大。选词线建议冻结期后加 1–2 页。**做之前要先回答**：① 能不能在浏览器里读 JWW（Jw_cad 的二进制格式）——要找现成的开源解析库，或者自己按格式说明写；② 输出方面，DXF、PDF 自己写得出来，**DWG 写出一般要用商业库（ODA）或现成开源实现，未必可行**，做不了就只做 jww→dxf、jww→pdf、dxf→jww 里可行的几个；③ 这是 2D 图纸，现在站上都是 3D，页面和预览要另做；④ 要新开 /ja/ 日文页面，像德语一样找母语者复核；⑤ 「tested」只写真实 JWW 文件测过的。按本站规则一次 1 页，先挑能做到的那一个词。
 9. 功能路线图备选（不建页）：批量转换（第一个付费候选）、网格简化（顺带解决 STL→STEP 30 万面上限）、真曲面 STEP（先研究可行性）、DWG 查看器。
 10. ✅ 12-09 手机体验已用内置浏览器模拟补测（结果见看站表「产品体验（手机）」一行）。**CadHop 自己的手机结果**：/stl-to-step/ 没有横向滚动；拖放框和示例按钮在第一屏；点示例后只要 2 次点击（示例 → Download STEP），不用登录。**问题**：加载完以后预览从约 775px 开始、下载按钮在约 1,234px，都在第一屏（812px）以下，页面不会自动滚过去，用户可能以为没反应；顶部导航在手机上折成 3 行。
-   - **[✅ 12-10 已改，在 wt-a 分支，未上线] 小改动候选**：手机上加载成功后自动滚到预览（只改脚本，不改页面文字）。12-10：选文件或点示例加载成功后，如果预览在屏幕 60% 以下，就平滑滚到预览（系统设了「减少动态效果」时直接跳过去）；生成器页不滚。新检查 scripts/checks/mobile-reveal.cjs 在 375×812 上验证。forgent3d 的做法是把结果和下载按钮直接放进第一屏。
+   - **[✅ 12-11 已上线] 小改动候选**：手机上加载成功后自动滚到预览（只改脚本，不改页面文字）。12-10：选文件或点示例加载成功后，如果预览在屏幕 60% 以下，就平滑滚到预览（系统设了「减少动态效果」时直接跳过去）；生成器页不滚。新检查 scripts/checks/mobile-reveal.cjs 在 375×812 上验证。forgent3d 的做法是把结果和下载按钮直接放进第一屏。
    - 你有空时仍建议在真手机上点一次，确认模拟和真机一致（尤其 iPhone 选文件）。
    - Similarweb 补查 FurniMesh、Meshy 时弹出人机验证（12-09），我没有替你点，这两个站的获客渠道仍是未知。
-11. 回看节点：2027-01 下旬再看一次看站表里的 5 个站（sitemap 新增、定价）；2027-01 中旬 GSC 满 6 周，再看工作日 / 周末规律；**2027-02-27 做三选一判断**。
+11. 回看节点（12-11 都已设成定时任务：12-29 冻结期复查、2027-01-14 工作日规律和收费判断、2027-01-26 竞品回看、2027-02-27 三个月定性复盘）：2027-01 下旬再看一次看站表里的 5 个站（sitemap 新增、定价）；2027-01 中旬 GSC 满 6 周，再看工作日 / 周末规律；**2027-02-27 做三选一判断**。
