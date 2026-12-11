@@ -138,7 +138,7 @@
 - Claude（你登录后在 Chrome 里做）：
   - **SaaSHub**：免费收录，做的是"某某软件的替代品"类搜索流量，长期有效。
   - **Uneed**：免费排队，发布日在 1～5 个月后。
-  - **Fazier**：免费排队，发布当天要拿到 10 个赞才能留在榜上；免费版要求我们网站放它的回链徽章，**放不放由你决定**，不放就不提交。
+  - **Fazier**：免费排队，发布当天要拿到 10 个赞才能留在榜上；免费版要求我们网站放它的回链徽章，**放不放由你决定**，不放就不提交。 → 12-11：Jiayi 定为「放对方徽章换收录 = 交换链接」，**不做**。
 - 因为免费队列很长，**现在排队，发布日正好落在 1～3 月**，和下面的节奏对上。
 
 **第 1～4 周（12-08 ～ 1-04）：答题为主**
@@ -176,7 +176,7 @@
 | 12-01 | 10015.io | https://10015.io/ | 产品收录 | 队列第 7,866 位 |
 | 12-02 | Uneed | https://www.uneed.best/edit/waiting-line/84485 | 产品页已建（标签、介绍、图标都已补齐） | ✗ 跳过：CadHop 不符合免费排队条件，只能付费（$19.99/$39.99），按计划不付费 |
 | 12-02 | SaaSHub | https://www.saashub.com/cadhop （管理页 /manage/cadhop） | Jiayi 本人提交；资料全部补齐（名字、介绍、免费、平台 Web、3 条功能、图标、截图），已验证（Verification ACTIVE，每季度要重新验证一次，下次约 2027-03 初） | **已收录 12-05**（分类 CAD Tools、File Converter；12-07 巡检确认） |
-| 12-02 | Fazier | https://fazier.com/launch | 免费档要求：① Jiayi 在别人产品下留 3 条有内容的评论；② 网站放 Fazier 徽章（Jiayi 已同意放）；③ 网站 DR > 0 | 暂缓：CadHop 目前 DR 基本为 0，等 AlternativeTo/SourceForge 收录生效、DR 起来后再做；徽章暂不放 |
+| 12-02 | Fazier | https://fazier.com/launch | 免费档要求：① Jiayi 在别人产品下留 3 条有内容的评论；② 网站放 Fazier 徽章（Jiayi 已同意放）；③ 网站 DR > 0 | **不做**（12-11：Jiayi 定为「放对方徽章换收录 = 交换链接」，**不做**） |
 | 12-02 | 论坛账号 | https://forum.prusa3d.com/ | Prusa 账号已注册登录（用户名 shen），同一账号可用于 Printables | 可以开始答题。12-07：Prusa 论坛宣布要搬到 community.prusa3d.com，搬完后巡检改看新地址 |
 | 12-02 | 论坛账号 | https://forum.bambulab.com/ | 在 Jiayi 的 Chrome 里按地区封锁；12-10 改用 Claude 桌面应用的内置浏览器能打开，Jiayi 已登录（显示名 user_4229480568） | 可以答题（用内置浏览器） |
 | 12-10 | Bambu 论坛回复 | https://forum.bambulab.com/t/makerworld-stl-download-ignores-3mf-scale-scaled-models-download-at-wrong-size/263878/3 | 回 Keno1：MakerWorld 下载 STL 忽略 3MF 缩放 → 先推荐 Bambu Studio「Export as one STL」，再给 /3mf-to-stl/?utm_source=bambuforum（发前已用 50% 缩放的 Bambu 结构 3MF 实测，尺寸正确） | 已发（#3，账号 user_4229480568，Jiayi 本人发）；巡检跟进回复 |
