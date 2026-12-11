@@ -1,3 +1,5 @@
+外链总表见 docs/LINKS.md
+
 # CadHop 外联发信清单（2026-12-06）
 
 来源：竞品外链拆解（PROMO.md 第六部分）之后，由 Claude 找到联系方式并起草。**12-06：15 封从 Jiayi 的 Gmail（shenjiayi692@gmail.com）全部发出。** 回信会回到这个 Gmail，定时巡检已改为也盯这些域名的回信和退信。 Trellis2 是联系表单，没法存成草稿。
@@ -504,3 +506,195 @@ hello@cadhop.com
 - VCU HSL Makerspace home page and the UVic "File Types & Settings" tab: same permission timeout, so not read.
 - 3druck.com and 33d.ch: blocked for curl in the cloud workspace. Both were read with Jiayi's Chrome in a single tab of my own. 3Druck showed an automatic Cloudflare check that passed by itself (no CAPTCHA was solved).
 - University guides that list a dedicated online STL/STEP viewer are rare. None of the 5 picks lists one, so each pitch is "fill the gap in the Software/Tools section".
+
+
+---
+
+## 创客空间 / 高校图书馆外联（12-10 草稿，等 Jiayi 确认后才发）
+
+12-10 由 Claude 查找并起草，**一封都没发**。8 个页面都用读取工具实际打开核对过（部分是读取工具的缓存，标了日期），联系方式全部是页面上写着的，没有猜。都没有列在线 STL 检查或转换工具。
+统一落地页：https://cadhop.com/stl-viewer/?utm_source=libguide （能看外框尺寸 mm、三角面数，缩放里有「英寸 → mm ×25.4」「米 → mm ×1000」）。
+已排除：上面已发过的 Bodleian、UVic、Ontario Tech、多伦多、ATSU；以及核对后不合适的（见表下）。
+
+| 学校 | 页面 | 联系方式 | 为什么合适 | 状态 |
+|---|---|---|---|---|
+| University of Alberta Library（加拿大） | https://www.ualberta.ca/en/library/services/3dprinting.html | make.library@ualberta.ca（页面上） | 只收 .stl；明说打印软件用毫米，**用英制单位设计的模型会显得特别小或特别大，可能要学生改了重交**；最大 240×194×210 mm。只列了桌面软件 | 草稿 |
+| Penn Libraries, Education Commons（美国） | https://guides.library.upenn.edu/c.php?g=476293 | texkang@upenn.edu（Tex Kang，页面联系人兼指南作者） | 要求二进制 STL、公制毫米、200×200×220 mm 以内，并提醒「不同 CAD 导出尺寸会不一样，交之前要查尺寸」；只推荐 PrusaSlicer 查尺寸（读取工具缓存 2026-12-07） | 草稿 |
+| University of Florida, Marston Science Library 创客空间（美国） | https://makerspace.uflib.ufl.edu/services/3dprocess/recommended-software-for-3d-printing/3d-printing-for-architecture-students/ | 3d@uflib.ufl.edu（页面上） | 建筑系学生专页，原话是 STL **必须是毫米、不能是英寸**，否则会打得很小；教 Rhino 改单位（缓存 2026-11-30） | 草稿 |
+| Western Michigan University Libraries（美国） | https://wmich.edu/library/3d-printing | lib-syshelp@wmich.edu（页面上「Email the Tech Lab」） | 所有模型交 .stl、导出用毫米、最大 200×200×200 mm。**注意：12-09 到 1-04 服务暂停，建议 1 月 5 日以后再发** | 草稿 |
+| Cal Poly Humboldt Library Makerspace（美国） | https://libguides.humboldt.edu/makerspace/3dprinting | makerspace@humboldt.edu（页面上） | 交 .stl；打印机尺寸写了 mm 和英寸；员工可能会帮忙缩放；转换文件格式要发邮件求助。指南 2026-12-04 更新 | 草稿 |
+| Full Sail University Library（美国） | https://fullsail.libguides.com/3d_printing/request | 页面上有两个：staff@library.fullsail.com（交打印申请用，主题写 3D Print Request）；library@fullsail.com（报告问题）。**建议发 library@fullsail.com**，因为这封不是打印申请。指南作者 Stephanie Maatta（只在页面元数据里，页面上没有她的邮箱） | 交 .stl；最大 220×220×250 mm（8.7×8.7×9.8 英寸） | 草稿 |
+| University of Sydney Library, TechSpace（澳大利亚） | https://library.sydney.edu.au/support/creative-technology/3d-printing | library.peerlearningadvisors@sydney.edu.au（页面上） | 导出 STL 用 U 盘带来；要求检查是否符合规定、尽量缩小尺寸和支撑以免失败；限 4 小时、150 g。没写单位，所以理由比前几个弱 | 草稿 |
+| Dartmouth, Harold Edward Cable Makerspace（美国，校园创客空间，不是图书馆） | https://cablemakerspace.dartmouth.edu/3d-printing-guide | harold.edward.cable.makerspace@dartmouth.edu（页面上写的是「打印机一般问题」邮箱） | CAD 导出 .STL → PrusaSlicer 的流程；列了 MK3S 25×21×21 cm、Prusa XL 36×36×36 cm。没写单位要求 | 草稿 |
+
+**核对过但不选的**（备用或不合适）：
+- Oregon State Valley Library（https://guides.library.oregonstate.edu/3Dprinting/3dprinting_tips ，valley3dprinting@oregonstate.edu）：要求毫米、280 mm、5 MB，很对口，但页面已经列了 NetFabb 的云端检查服务，不符合「没列在线检查工具」→ 不选。
+- University of Arizona Libraries（https://lib.arizona.edu/study/print/3d-printing/file ，3d@lib.arizona.edu）：要求毫米，但已列浏览器修复工具 MakePrintable → 不选。
+- Binghamton MakerLab（要求每台打印机都用毫米，很对口）：页面没有公开邮箱，只有工单表单 https://www.binghamton.edu/libraries/about/locations/makerlab/ticket/ → 备用。
+- Mount Royal University（加拿大）：页面没有公开邮箱，只有 Ask Us https://library.mtroyal.ca/ask-us → 备用。
+- College of San Mateo、University of Alabama、James Cook（澳）、Flinders（澳，打印试点已结束）、York（英，没写单位和提交要求）、Liverpool（英，没写单位）、Manchester Met（不是图书馆、没写单位）、UTK（没写单位和尺寸）、UCSD 城市研究所（院系实验室，不是图书馆）→ 不选。
+- NAU Cline Library（https://nau.edu/library/preparing-your-file）：跳转后的页面读取需要权限确认，没人确认，没读到 → 未核实，不选。
+
+**发信建议**：每周 2～3 封；WMU 等 1 月 5 日以后；从 Jiayi 的 Gmail 发，签名保留 hello@cadhop.com。发出后告诉 Claude 记日期，并在 LINKS.md 改状态。
+
+### 邮件草稿（英文，可直接复制）
+
+#### 1. University of Alberta Library
+```
+Subject: A quick mm check before students submit to the library 3D printing service
+
+Hello,
+
+Your 3D printing page warns that a model designed in imperial units can look very small or very large in PrusaSlicer, and that students may be asked to adjust and resubmit.
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool where a student can drop an STL, see its size in mm, check it fits 240 × 194 × 210 mm, and fix inch or metre scale (×25.4 or ×1000) before submitting. Nothing is uploaded and there's no sign-up.
+
+If it seems useful, it could sit on your page as an optional "check your file" link:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+No pressure at all, and thank you for such a clear page.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 2. Penn Libraries, Education Commons
+```
+Subject: Optional "check your file" link for the Education Commons 3D printing guide
+
+Dear Tex Kang,
+
+Your Education Commons guide asks for a binary STL in millimetre units that fits 200 × 200 × 220 mm, and reminds students to check dimensions because CAD programs can export different sizes.
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool for that check: a student drops an STL and sees its size in mm and triangle count, and can fix inch or metre scale (×25.4 or ×1000). Nothing is uploaded, there's no sign-up and nothing to install.
+
+If it seems helpful, it could be an optional link next to PrusaSlicer:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+No pressure, and thank you for maintaining the guide.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 3. University of Florida, Marston Science Library makerspace
+```
+Subject: For "3D Printing for Architecture Students": a quick mm check
+
+Hello 3D printing team,
+
+Your page for architecture students makes the key point well: the STL must be in millimetres, not inches, or PrusaSlicer will print it tiny. The Rhino units walkthrough is very practical.
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool where a student can drop their STL, see its size in mm before sending the order form, and fix inch or metre scale (×25.4 or ×1000) if the export came out wrong. Nothing is uploaded and there's no sign-up.
+
+If it fits, it could be an optional "check your file" link on that page:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+No pressure at all, and thank you for the helpful guide.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 4. Western Michigan University Libraries
+```
+Subject: A free size check for the Libraries' 3D printing page
+
+Hello Tech Lab team,
+
+Your 3D printing page asks students to submit .stl files exported in millimetres and to keep models within 200 x 200 x 200 mm.
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool where a student can drop an STL, see its size in mm, and fix a file exported in inches or metres (×25.4 or ×1000) before requesting a print. Nothing is uploaded and there's no sign-up.
+
+If it seems useful, it could be an optional "check your file" link on the page:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+I saw the service is paused until early January, so there's no rush. Thank you for considering it.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 5. Cal Poly Humboldt Library Makerspace
+```
+Subject: Optional file check for the Makerspace 3D printing guide
+
+Hello Makerspace team,
+
+Your 3D printing guide asks students to export an .stl, lists the Ender 3 S1 build sizes in mm, and notes that staff may resize a model if needed.
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool where students can drop their STL and see its size in mm before filling out the request form, so they can catch a model that's too big, or one exported in inches or metres, themselves. Nothing is uploaded and there's no sign-up.
+
+If it seems helpful, it could be an optional "check your file" link in the guide:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+No pressure, and thanks for a friendly, clear guide.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 6. Full Sail University Library
+```
+Subject: A free "check your STL" link for the library's 3D printing guide
+
+Hello Full Sail Library team,
+
+Your 3D print request page asks for files saved as .stl and gives the maximum print size as 220 x 220 x 250 mm (8.7 x 8.7 x 9.8 in).
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool where students can drop their STL, see its size in mm to check it fits before sending a request, and fix inch or metre scale (×25.4 or ×1000). Nothing is uploaded and there's no sign-up.
+
+If it seems useful, it could be an optional "check your file" link in the guide:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+Could you pass this to whoever maintains the guide? No pressure, and thank you.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 7. University of Sydney Library (TechSpace)
+```
+Subject: A free size check before TechSpace 3D printing appointments
+
+Hello Peer Learning Advisors,
+
+Your 3D printing page asks students to export an STL, check it meets TechSpace policies, and reduce scale and supports where possible to avoid failed prints.
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool where a student can drop their STL before the appointment, see its size in mm, and fix a model exported in inches or metres (×25.4 or ×1000). Nothing is uploaded and there's no sign-up.
+
+If it seems useful, it could be an optional "check your file" link on the page:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+No pressure at all, and thank you.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 8. Dartmouth, Harold Edward Cable Makerspace
+```
+Subject: A free size check for the Cable Makerspace 3D printing guide
+
+Hello Cable Makerspace team,
+
+Your 3D printing guide takes students from CAD to an exported .STL and then PrusaSlicer, and lists the MK3S and Prusa XL build volumes.
+
+I'm Jiayi Shen, and I built CadHop, a free browser tool where a student can drop an STL and see its size in mm before slicing, and fix a file that came out of CAD in inches or metres (×25.4 or ×1000). Nothing is uploaded and there's no sign-up. It also converts STEP files to STL.
+
+If it seems useful, it could be an optional "check your file" link in the guide:
+https://cadhop.com/stl-viewer/?utm_source=libguide
+
+No pressure, and thank you.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
