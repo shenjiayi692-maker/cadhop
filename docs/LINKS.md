@@ -88,20 +88,20 @@
 | https://guides.atsu.edu/3Dprinting/create | A.T. Still University 3D 指南 | 图书馆指南 | dsummers@atsu.edu | 免费 | 有（同上） | /step-to-stl/ | 12-06 发信 | 已发，无回复，未收录 | 期望低 |
 | https://guides.library.vcu.edu/HSLmakerspace/3Dresources | VCU 健康科学图书馆创客空间 | 图书馆指南 | 只看到 library@vcu.edu | 免费 | 有（同上） | /step-to-stl/ | — | 备用，未写草稿 | 指南首页没读到 |
 | psu.edu 的创客空间页（具体网址未知） | 创客空间资源 | 高校页面 | 未知 | 免费 | 未知 | — | — | 线索（Convert3D 的外链来源之一） | 来自 TODO 12-08 看站表 |
-| https://www.ualberta.ca/en/library/services/3dprinting.html | 阿尔伯塔大学图书馆 3D 打印 | 图书馆服务页 | make.library@ualberta.ca | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | 页面写明英制单位会导致尺寸不对 |
-| https://guides.library.upenn.edu/c.php?g=476293 | 宾大 Education Commons 3D 打印 | 图书馆指南 | texkang@upenn.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | 要求毫米、提醒查尺寸 |
-| https://makerspace.uflib.ufl.edu/services/3dprocess/recommended-software-for-3d-printing/3d-printing-for-architecture-students/ | 佛罗里达大学 Marston 创客空间（建筑系专页） | 创客空间指南 | 3d@uflib.ufl.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | 原话：必须毫米、不能英寸 |
-| https://wmich.edu/library/3d-printing | 西密歇根大学图书馆 3D 打印 | 图书馆服务页 | lib-syshelp@wmich.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | 服务暂停到 1-04，1-05 以后再发 |
-| https://libguides.humboldt.edu/makerspace/3dprinting | Cal Poly Humboldt 图书馆创客空间 | 图书馆指南 | makerspace@humboldt.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | |
-| https://fullsail.libguides.com/3d_printing/request | Full Sail 大学图书馆 3D 打印 | 图书馆指南 | library@fullsail.com（另有 staff@library.fullsail.com 收打印申请） | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | |
-| https://library.sydney.edu.au/support/creative-technology/3d-printing | 悉尼大学图书馆 TechSpace | 图书馆服务页 | library.peerlearningadvisors@sydney.edu.au | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | 页面没写单位，理由较弱 |
-| https://cablemakerspace.dartmouth.edu/3d-printing-guide | 达特茅斯 Cable 创客空间 | 校园创客空间指南 | harold.edward.cable.makerspace@dartmouth.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **草稿**（12-10，未发） | 不是图书馆；邮箱标注为打印机问题 |
+| https://www.ualberta.ca/en/library/services/3dprinting.html | 阿尔伯塔大学图书馆 3D 打印 | 图书馆服务页 | make.library@ualberta.ca | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **已发 12-11**（Jiayi 的 Gmail）| 页面写明英制单位会导致尺寸不对 |
+| https://guides.library.upenn.edu/c.php?g=476293 | 宾大 Education Commons 3D 打印 | 图书馆指南 | texkang@upenn.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **已发 12-11**（Jiayi 的 Gmail）| 要求毫米、提醒查尺寸 |
+| https://makerspace.uflib.ufl.edu/services/3dprocess/recommended-software-for-3d-printing/3d-printing-for-architecture-students/ | 佛罗里达大学 Marston 创客空间（建筑系专页） | 创客空间指南 | 3d@uflib.ufl.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **已发 12-11**（Jiayi 的 Gmail）| 原话：必须毫米、不能英寸 |
+| https://wmich.edu/library/3d-printing | 西密歇根大学图书馆 3D 打印 | 图书馆服务页 | lib-syshelp@wmich.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **Gmail 草稿，1-05 发**（服务停到 1-04；已设 1-05 提醒） | 服务暂停到 1-04，1-05 以后再发 |
+| https://libguides.humboldt.edu/makerspace/3dprinting | Cal Poly Humboldt 图书馆创客空间 | 图书馆指南 | makerspace@humboldt.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **已发 12-11**（Jiayi 的 Gmail）| |
+| https://fullsail.libguides.com/3d_printing/request | Full Sail 大学图书馆 3D 打印 | 图书馆指南 | library@fullsail.com（另有 staff@library.fullsail.com 收打印申请） | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **已发 12-11**（Jiayi 的 Gmail）| |
+| https://library.sydney.edu.au/support/creative-technology/3d-printing | 悉尼大学图书馆 TechSpace | 图书馆服务页 | library.peerlearningadvisors@sydney.edu.au | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **已发 12-11**（Jiayi 的 Gmail）| 页面没写单位，理由较弱 |
+| https://cablemakerspace.dartmouth.edu/3d-printing-guide | 达特茅斯 Cable 创客空间 | 校园创客空间指南 | harold.edward.cable.makerspace@dartmouth.edu | 免费 | 有（同上） | /stl-viewer/?utm_source=libguide | — | **已发 12-11**（Jiayi 的 Gmail）| 不是图书馆；邮箱标注为打印机问题 |
 
 ## 五、开源与社区
 
 | 来源网址 | 主题 | 页面类型 | 能否提交/怎么拿 | 成本 | 有没有真实访问 | 对应落地页 | 日期（提交/发布） | 状态 / 是否收录 | 备注 |
 |---|---|---|---|---|---|---|---|---|---|
-| GitHub + npm（STEP 写出器开源仓库，网址未定） | STL→STEP 写出代码 | 开源项目 README | 自己建仓库，README 链回 | 免费 | 未知 | /stl-to-step/ | — | [待确认] TODO 12-08 §7 第 3 条 | forgent3d 就是靠开源工具上了 3druck.com |
+| https://github.com/shenjiayi692-maker/stl-to-step | STL→STEP 写出代码（开源 MIT） | 开源项目 README | 自己的仓库；README 和仓库 Website 都链回 | 免费 | 未知 | /stl-to-step/ | 12-11 公开 | ✅ 已上线（GitHub；npm 还没发，需要 Jiayi 的 npm 账号） | 主题标签：stl, step, stp, cad, 3d-printing, converter, iso-10303, javascript |
 | https://github.com/ad-si/awesome-fabrication | 数字制造资源清单 | GitHub 清单 | 提修改请求（Jiayi 的 GitHub 账号） | 免费 | 未知 | /step-file-viewer/ 或 /step-to-stl/ | — | 暂不提交：要求项目满 4 个月且有别人写的文章，最早 2027-04 | |
 | https://github.com/ad-si/awesome-3d-printing | 3D 打印资源清单 | GitHub 清单 | 同上 | 免费 | 未知 | 同上 | — | 同上 | |
 | https://www.printables.com/ | 3D 模型分享 | 模型描述 | 本人上传真能打印的模型（3D 二维码、铭牌、浮雕灯片），描述里写用什么工具做的 | 免费 | 未知 | 对应生成器页 | 计划第 5～8 周 | 可选，未做（Jiayi 同意再做） | 多半 nofollow；vextrude 有这类外链；不发假模型 |

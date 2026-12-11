@@ -510,22 +510,22 @@ hello@cadhop.com
 
 ---
 
-## 创客空间 / 高校图书馆外联（12-10 草稿，等 Jiayi 确认后才发）
+## 创客空间 / 高校图书馆外联（12-10 起草；12-11 Jiayi 确认后已发 7 封，WMU 等 1-05）
 
-12-10 由 Claude 查找并起草，**一封都没发**。8 个页面都用读取工具实际打开核对过（部分是读取工具的缓存，标了日期），联系方式全部是页面上写着的，没有猜。都没有列在线 STL 检查或转换工具。
+12-10 由 Claude 查找并起草；**12-11 Jiayi 看过并确认，7 封已从她的 Gmail 发出**（阿尔伯塔、宾大、佛罗里达、Humboldt、Full Sail、悉尼、达特茅斯）；Western Michigan 存为 Gmail 草稿，已设 1-05 提醒（发前删掉「服务暂停」那句）。8 个页面都用读取工具实际打开核对过（部分是读取工具的缓存，标了日期），联系方式全部是页面上写着的，没有猜。都没有列在线 STL 检查或转换工具。
 统一落地页：https://cadhop.com/stl-viewer/?utm_source=libguide （能看外框尺寸 mm、三角面数，缩放里有「英寸 → mm ×25.4」「米 → mm ×1000」）。
 已排除：上面已发过的 Bodleian、UVic、Ontario Tech、多伦多、ATSU；以及核对后不合适的（见表下）。
 
 | 学校 | 页面 | 联系方式 | 为什么合适 | 状态 |
 |---|---|---|---|---|
-| University of Alberta Library（加拿大） | https://www.ualberta.ca/en/library/services/3dprinting.html | make.library@ualberta.ca（页面上） | 只收 .stl；明说打印软件用毫米，**用英制单位设计的模型会显得特别小或特别大，可能要学生改了重交**；最大 240×194×210 mm。只列了桌面软件 | 草稿 |
-| Penn Libraries, Education Commons（美国） | https://guides.library.upenn.edu/c.php?g=476293 | texkang@upenn.edu（Tex Kang，页面联系人兼指南作者） | 要求二进制 STL、公制毫米、200×200×220 mm 以内，并提醒「不同 CAD 导出尺寸会不一样，交之前要查尺寸」；只推荐 PrusaSlicer 查尺寸（读取工具缓存 2026-12-07） | 草稿 |
-| University of Florida, Marston Science Library 创客空间（美国） | https://makerspace.uflib.ufl.edu/services/3dprocess/recommended-software-for-3d-printing/3d-printing-for-architecture-students/ | 3d@uflib.ufl.edu（页面上） | 建筑系学生专页，原话是 STL **必须是毫米、不能是英寸**，否则会打得很小；教 Rhino 改单位（缓存 2026-11-30） | 草稿 |
-| Western Michigan University Libraries（美国） | https://wmich.edu/library/3d-printing | lib-syshelp@wmich.edu（页面上「Email the Tech Lab」） | 所有模型交 .stl、导出用毫米、最大 200×200×200 mm。**注意：12-09 到 1-04 服务暂停，建议 1 月 5 日以后再发** | 草稿 |
-| Cal Poly Humboldt Library Makerspace（美国） | https://libguides.humboldt.edu/makerspace/3dprinting | makerspace@humboldt.edu（页面上） | 交 .stl；打印机尺寸写了 mm 和英寸；员工可能会帮忙缩放；转换文件格式要发邮件求助。指南 2026-12-04 更新 | 草稿 |
-| Full Sail University Library（美国） | https://fullsail.libguides.com/3d_printing/request | 页面上有两个：staff@library.fullsail.com（交打印申请用，主题写 3D Print Request）；library@fullsail.com（报告问题）。**建议发 library@fullsail.com**，因为这封不是打印申请。指南作者 Stephanie Maatta（只在页面元数据里，页面上没有她的邮箱） | 交 .stl；最大 220×220×250 mm（8.7×8.7×9.8 英寸） | 草稿 |
-| University of Sydney Library, TechSpace（澳大利亚） | https://library.sydney.edu.au/support/creative-technology/3d-printing | library.peerlearningadvisors@sydney.edu.au（页面上） | 导出 STL 用 U 盘带来；要求检查是否符合规定、尽量缩小尺寸和支撑以免失败；限 4 小时、150 g。没写单位，所以理由比前几个弱 | 草稿 |
-| Dartmouth, Harold Edward Cable Makerspace（美国，校园创客空间，不是图书馆） | https://cablemakerspace.dartmouth.edu/3d-printing-guide | harold.edward.cable.makerspace@dartmouth.edu（页面上写的是「打印机一般问题」邮箱） | CAD 导出 .STL → PrusaSlicer 的流程；列了 MK3S 25×21×21 cm、Prusa XL 36×36×36 cm。没写单位要求 | 草稿 |
+| University of Alberta Library（加拿大） | https://www.ualberta.ca/en/library/services/3dprinting.html | make.library@ualberta.ca（页面上） | 只收 .stl；明说打印软件用毫米，**用英制单位设计的模型会显得特别小或特别大，可能要学生改了重交**；最大 240×194×210 mm。只列了桌面软件 | 已发 12-11 |
+| Penn Libraries, Education Commons（美国） | https://guides.library.upenn.edu/c.php?g=476293 | texkang@upenn.edu（Tex Kang，页面联系人兼指南作者） | 要求二进制 STL、公制毫米、200×200×220 mm 以内，并提醒「不同 CAD 导出尺寸会不一样，交之前要查尺寸」；只推荐 PrusaSlicer 查尺寸（读取工具缓存 2026-12-07） | 已发 12-11 |
+| University of Florida, Marston Science Library 创客空间（美国） | https://makerspace.uflib.ufl.edu/services/3dprocess/recommended-software-for-3d-printing/3d-printing-for-architecture-students/ | 3d@uflib.ufl.edu（页面上） | 建筑系学生专页，原话是 STL **必须是毫米、不能是英寸**，否则会打得很小；教 Rhino 改单位（缓存 2026-11-30） | 已发 12-11 |
+| Western Michigan University Libraries（美国） | https://wmich.edu/library/3d-printing | lib-syshelp@wmich.edu（页面上「Email the Tech Lab」） | 所有模型交 .stl、导出用毫米、最大 200×200×200 mm。**注意：12-09 到 1-04 服务暂停，建议 1 月 5 日以后再发** | Gmail 草稿，1-05 发 |
+| Cal Poly Humboldt Library Makerspace（美国） | https://libguides.humboldt.edu/makerspace/3dprinting | makerspace@humboldt.edu（页面上） | 交 .stl；打印机尺寸写了 mm 和英寸；员工可能会帮忙缩放；转换文件格式要发邮件求助。指南 2026-12-04 更新 | 已发 12-11 |
+| Full Sail University Library（美国） | https://fullsail.libguides.com/3d_printing/request | 页面上有两个：staff@library.fullsail.com（交打印申请用，主题写 3D Print Request）；library@fullsail.com（报告问题）。**建议发 library@fullsail.com**，因为这封不是打印申请。指南作者 Stephanie Maatta（只在页面元数据里，页面上没有她的邮箱） | 交 .stl；最大 220×220×250 mm（8.7×8.7×9.8 英寸） | 已发 12-11 |
+| University of Sydney Library, TechSpace（澳大利亚） | https://library.sydney.edu.au/support/creative-technology/3d-printing | library.peerlearningadvisors@sydney.edu.au（页面上） | 导出 STL 用 U 盘带来；要求检查是否符合规定、尽量缩小尺寸和支撑以免失败；限 4 小时、150 g。没写单位，所以理由比前几个弱 | 已发 12-11 |
+| Dartmouth, Harold Edward Cable Makerspace（美国，校园创客空间，不是图书馆） | https://cablemakerspace.dartmouth.edu/3d-printing-guide | harold.edward.cable.makerspace@dartmouth.edu（页面上写的是「打印机一般问题」邮箱） | CAD 导出 .STL → PrusaSlicer 的流程；列了 MK3S 25×21×21 cm、Prusa XL 36×36×36 cm。没写单位要求 | 已发 12-11 |
 
 **核对过但不选的**（备用或不合适）：
 - Oregon State Valley Library（https://guides.library.oregonstate.edu/3Dprinting/3dprinting_tips ，valley3dprinting@oregonstate.edu）：要求毫米、280 mm、5 MB，很对口，但页面已经列了 NetFabb 的云端检查服务，不符合「没列在线检查工具」→ 不选。
