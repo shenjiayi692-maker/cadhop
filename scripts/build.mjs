@@ -86,9 +86,16 @@ const versions = new Map();
 for (const p of pages) { const key = langOf(p) === 'en' ? p.slug : p.pair; if (key === undefined) throw new Error(`${p.slug}: non-English page without "pair"`); if (!versions.has(key)) versions.set(key, {}); versions.get(key)[langOf(p)] = p; }
 for (const [key, v] of versions) if (!v.en) throw new Error(`"pair": "${key}" has no English page`);
 
+// who runs the site: one Organization and one WebSite entity on every page; each page's WebApplication points to them by @id
+const ORG_ID = `${SITE}/#organization`, SITE_ID = `${SITE}/#website`;
+const ORG = { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/`, logo: `${SITE}/favicon.svg`, email: 'hello@cadhop.com',
+  founder: { '@type': 'Person', name: 'Jiayi Shen' }, sameAs: ['https://github.com/shenjiayi692-maker/stl-to-step', 'https://www.saashub.com/cadhop'] };
+const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: BRAND, url: `${SITE}/`, publisher: { '@id': ORG_ID } };
+
 for (const p of pages) {
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: url(p), inLanguage: langOf(p), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: langOf(p) === 'de' ? 'EUR' : 'USD' }, description: p.description },
+    ORG, WEBSITE,
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.h1, url: url(p), inLanguage: langOf(p), isPartOf: { '@id': SITE_ID }, publisher: { '@id': ORG_ID }, provider: { '@id': ORG_ID }, applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: langOf(p) === 'de' ? 'EUR' : 'USD' }, description: p.description },
     { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: langOf(p), mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   const accLabel = [...new Set(p.accept.map((x) => ({ stp: 'step', igs: 'iges' }[x] || x)))].slice(0, 3).map((x) => x.toUpperCase()).join(' / ');
@@ -103,7 +110,7 @@ for (const p of pages) {
   const langs = Object.keys(v);
   const alternates = langs.length > 1 ? [...langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${url(v[l])}">`), `<link rel="alternate" hreflang="x-default" href="${url(v.en)}">`].join('\n') : '';
   const other = langs.find((l) => l !== lang);
-  const u = Object.fromEntries(Object.entries(L).map(([k, val]) => [`u_${k}`, k === 'footer' ? val : esc(val)]));
+  const u = Object.fromEntries(Object.entries(L).map(([k, val]) => [`u_${k}`, k === 'footer' || k === 'credit' ? val : esc(val)]));
   const vars = {
     ...u, lang, alternates, ogLocale: L.locale.replace('-', '_'), home: lang === 'en' ? '/' : `/${lang}/`,
     // home pages open every format, so their drop box does not name three of them
