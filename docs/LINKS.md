@@ -104,11 +104,19 @@
 | https://github.com/shenjiayi692-maker/stl-to-step | STL→STEP 写出代码（开源 MIT） | 开源项目 README | 自己的仓库；README 和仓库 Website 都链回 | 免费 | 未知 | /stl-to-step/ | 12-11 公开 | ✅ 已上线（GitHub；npm 还没发，需要 Jiayi 的 npm 账号） | 主题标签：stl, step, stp, cad, 3d-printing, converter, iso-10303, javascript |
 | https://github.com/ad-si/awesome-fabrication | 数字制造资源清单 | GitHub 清单 | 提修改请求（Jiayi 的 GitHub 账号） | 免费 | 未知 | /step-file-viewer/ 或 /step-to-stl/ | — | 暂不提交：要求项目满 4 个月且有别人写的文章，最早 2027-04 | |
 | https://github.com/ad-si/awesome-3d-printing | 3D 打印资源清单 | GitHub 清单 | 同上 | 免费 | 未知 | 同上 | — | 同上 | |
-| https://www.printables.com/ | 3D 模型分享 | 模型描述 | 本人上传真能打印的模型（3D 二维码、铭牌、浮雕灯片），描述里写用什么工具做的 | 免费 | 未知 | 对应生成器页 | 计划第 5～8 周 | 可选，未做（Jiayi 同意再做） | 多半 nofollow；vextrude 有这类外链；不发假模型 |
+| https://www.printables.com/ | 3D 模型分享 | 模型描述 | 本人上传真能打印的模型（3D 二维码、铭牌、浮雕灯片），描述里写用什么工具做的 | 免费 | 未知 | 对应生成器页 | 计划第 5～8 周 | 可选，未做（Jiayi 同意再做）；12-12 已写 3 个模型计划（OUTREACH.md 第二批 第 2 部分） | 多半 nofollow；vextrude 有这类外链；不发假模型 |
 | https://www.thingiverse.com/ | 3D 模型分享 | 模型描述 | 同上 | 免费 | 未知 | 对应生成器页 | — | 未做 | research A：描述链接目前是 dofollow；不学「假模型 + 堆标签」 |
 | https://makerworld.com/ | 3D 模型分享 | 模型描述 | — | — | — | — | — | ✗ 不做（社区规则禁止外部链接） | |
 | https://grabcad.com/tutorials | CAD 教程 | 用户教程 | 本人账号写真正讲 CAD 流程的教程 | 免费 | 未知 | /stl-to-step/ 或 /step-to-stl/ | — | 以后再做 | nofollow；社区规则禁止营销，新号可能贴不了链接（未验证） |
 | https://dev.to/ | 开发者技术文章 | 博客 | 本人写技术文章（浏览器里用 WASM 解析 STEP、不上传） | 免费 | 未知 | 首页或 /step-to-stl/ | — | 以后再做 | 整页 nofollow，只为曝光 |
+| https://github.com/mlightcad/awesome-cad | 开源 CAD 软件和库清单（263 star，12-08 更新） | GitHub 清单 | 提修改请求（Jiayi 的 GitHub 账号），放「CAD File Converters & Interoperability」 | 免费 | 未知 | stl-to-step 仓库（仓库再链 /stl-to-step/） | — | 草稿（12-12，OUTREACH.md 第二批 1.1）；**先发 npm** | 最对口；已有 mesh2cad（拟合真曲面，做法不同）；「最好 100 star」只是参考 |
+| https://github.com/awelist/awesome-mechanical-engineering | 机械工程资源清单（79 star，12-07 更新） | GitHub 清单 | 提修改请求，放「Open-Source Tools」，必须填完 PR 模板、声明是作者 | 免费 | 未知 | stl-to-step 仓库 | — | 草稿（12-12，1.2）；先发 npm | 已有 mesh2cad；会看成熟度和独立评价 |
+| https://github.com/delftopenhardware/awesome-open-hardware | 开源硬件资源清单（1,151 star，11-30 更新） | GitHub 清单 | 网页上点铅笔改，放「Design Tools → Mechanical and Electrical」最后 | 免费 | 未知 | stl-to-step 仓库 | — | 草稿（12-12，1.3）；先发 npm | 已有 mesh2cad；11-30 合并了 4 个外部 PR |
+| https://github.com/CameronBrooks11/awesome-computational-design | 计算设计开源工具清单（4 star，有 GitHub Pages 网站，11-11 更新） | GitHub 清单 | 提修改请求，放「Meshing & mesh processing」（按字母） | 免费 | 未知 | stl-to-step 仓库 | — | 草稿（12-12，1.4）；**必须先发 npm 或建 Release**（收录标准要求「以软件形式发布」） | |
+| https://github.com/anlijun/awesome-CAE-software | CAE 软件清单（35 star，中英两版，11-27 更新） | GitHub 清单 | 提修改请求，「Tools and Utilities」表格，中英 README 各加一行 | 免费 | 未知 | stl-to-step 仓库 | — | 草稿（12-12，1.5），低优先 | 偏仿真，对口程度一般 |
+| https://github.com/syntaxslicer/3d-print-toolbox | 3D 打印工具清单（5 star，有搜索网页，10-31 更新） | GitHub 清单 + GitHub Pages | 改 tools.json 后提修改请求，类别 files | 免费 | 未知 | 首页 | — | 草稿（12-12，1.6），最低优先 | 给 CadHop 网站本身；还没合并过外部 PR；已列 ImageToStl、Online 3D Viewer |
+| https://github.com/sorrycc/awesome-javascript | JS 库总清单（35k star） | GitHub 清单 | 硬性要求 100 star + 提交历史 90 天 | 免费 | 未知 | stl-to-step 仓库 | — | ✗ 暂不够格，最早 2027-03 再看 | 12-12 核对 |
+| https://github.com/shvyac/awesome-cad-cae | CAD/CAE 清单（有 STEP 一节） | GitHub 清单 | 作者自己维护，没有贡献说明，没合并过别人的 PR | — | — | — | — | ✗ 不投 | 12-12 核对 |
 
 ## 六、新闻站
 
@@ -122,3 +130,5 @@
 ## 行数统计（12-10）
 
 目录站 11 · 论坛回答 11 · 外联文章/榜单 30 · 高校/创客空间 15 · 开源与社区 8 · 新闻站 2 · 合计 77
+
+12-12：开源与社区加 8 行（6 个清单草稿 + 2 个核对后不投）→ 开源与社区 16 · 合计 85。Printables 计划和 14 封跟进信草稿见 OUTREACH.md「2026-12-12 外链第二批准备」。

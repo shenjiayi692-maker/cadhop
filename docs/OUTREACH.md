@@ -698,3 +698,511 @@ Best regards,
 Jiayi Shen
 hello@cadhop.com
 ```
+
+---
+
+## 2026-12-12 外链第二批准备（草稿，等 Jiayi 确认）
+
+12-12 由 Claude 查找并起草。**全部只是草稿：没有提交、没有开 PR、没有发信、没有登录。** 三块内容：① 开源包 stl-to-step 投 GitHub 清单；② Printables 等模型站发真模型的计划；③ 12-06 那批 15 封邮件的跟进信（1-06 左右发）。12-11 发的 7 封创客空间邮件太新，不跟进。
+
+### 0. 投清单之前先解决一件事（重要）
+
+- **npm 还没发**：12-12 查 https://registry.npmjs.org/stl-to-step 返回 404。可 README 里写着 `npm install stl-to-step` 和 `npx stl-to-step`，现在别人照着做会报错。清单维护者通常会试一下，看到装不上就会拒。
+- 两个办法选一个：(a) 用你的 npm 账号发布（推荐，`npm publish` 一条命令，需要你登录 npm）；(b) 先把 README 的安装说明改成「从 GitHub 安装」（`npm install github:shenjiayi692-maker/stl-to-step`）。
+- 另外建议在 GitHub 上建一个 Release（v0.1.0），有的清单把「有发布版本」当作「是正式软件」的标准（下面第 4 个就是）。
+- 仓库现在只有 1 个提交（12-10）、0 个 star，是很新的项目。几个清单写了「最好 100 star 以上」「看成熟度」，都不是硬门槛，但被拒的可能性要有心理准备。**建议节奏**：npm 发好后先投第 1、3 个（最对口、最近合并过外部 PR），过 2～3 周再投其余的。
+- 说明：这些清单链到的是 GitHub 仓库，不是 cadhop.com。仓库 README 再链回 cadhop.com/stl-to-step/（GitHub 上的链接是 nofollow）。它的价值是：曝光、让 CAD 开发者看到、以后有人写文章时更可能提到；不是直接给 cadhop.com 加权重。
+
+### 1. GitHub 清单（逐个打开核对过，12-12）
+
+核对方法：把每个清单克隆下来看 README、贡献说明和提交记录（谁提交、什么时候合并过外部的修改请求）。
+
+| # | 清单 | 放哪一节 | 最近更新 | 收外部 PR 吗 | 已有同类？ | 合适吗 |
+|---|---|---|---|---|---|---|
+| 1 | https://github.com/mlightcad/awesome-cad （263 star） | 🔄 CAD File Converters & Interoperability（放在 mesh2cad 后面） | 2026-12-08 | 收：11-29 一天合并了 #28～#36；README 末尾有 Contributing 和收录标准 | 有 mesh2cad（Python，从简单零件的网格**拟合出真曲面** STEP），和我们不一样：我们是零依赖 JS、每个三角面一个平面。ViewStep3D（浏览器 STEP 查看器）在别的分类 | **最合适**。标准里「最好超过 100 star」写明只是参考 |
+| 2 | https://github.com/awelist/awesome-mechanical-engineering （79 star） | Open-Source Tools（放最后） | 2026-12-07 | 收：11-26 合并了 #45（就是 mesh2cad）；有 CONTRIBUTING.md 和必须填完的 PR 模板 | 有 mesh2cad（同上，做法不同） | 合适，但要求严：一个 PR 只加一项、必须声明「我是作者」、会看成熟度和独立评价 |
+| 3 | https://github.com/delftopenhardware/awesome-open-hardware （1,151 star） | Design Tools → Mechanical and Electrical（放最后，按字母也正好在最后） | 2026-11-30 | 收：11-30 合并了 4 个外部 PR（含 mesh2cad）；contributing.md 让你直接在网页上点铅笔改 | 有 mesh2cad（同上） | 合适：开源硬件常要把 STL 零件给只认 STEP 的 CAD 用 |
+| 4 | https://github.com/CameronBrooks11/awesome-computational-design （4 star，也发布成 GitHub Pages 网站） | Meshing & mesh processing（按字母放在 MeshLab 和 trimesh 之间） | 2026-11-11 | 收：README 写明欢迎 PR；收录三条全要满足：开源许可、**以软件形式发布（有包或发布版本或安装说明）**、近两年有维护 | 没有 STL→STEP 类 | 合适，**但要先发 npm 或建 Release**，否则不满足第二条 |
+| 5 | https://github.com/anlijun/awesome-CAE-software （35 star，中英两版） | Tools and Utilities（表格，「文件转换、数据交换」） | 2026-11-27 | 收：9～11 月合并了 #1、#3、#4、#6，都是外部贡献；没有单独的贡献说明 | 没有 | 一般：这个清单偏仿真（CAE），三角面 STEP 对仿真用处有限。中英两个 README 都要加一行 |
+| 6 | https://github.com/syntaxslicer/3d-print-toolbox （5 star，有搜索网页 syntaxslicer.github.io） | 🩹 Mesh Repair & Reverse Engineering（category id `files`，ImageToStl、Online 3D Viewer 都在这一类） | 2026-10-31 | 有 CONTRIBUTING.md（改 tools.json、跑脚本生成 README）；**还没合并过任何外部 PR** | 有 ImageToStl、Online 3D Viewer、iamRapid（同类网站） | 这个是给 **CadHop 网站本身**的（它收网站，不只收开源库）。很小、很新，维护者邮箱是 konvertix.de（可能也是做转换的），优先级最低 |
+
+**核对过但不投的**：
+- sorrycc/awesome-javascript（35k star）：硬性要求 100 star 以上、提交历史满 90 天 → 现在不够，最早 2027-03 再看。
+- shvyac/awesome-cad-cae：有「STEP (ISO 10303)」一节很对口，但全是作者自己（和 AI）维护，没有贡献说明，从没合并过别人的 PR → 不投。
+- ad-si/awesome-3d-printing、ad-si/awesome-fabrication：12-01 已定，要求项目满 4 个月且有别人写的文章，最早 2027-04（没变）。
+- qd-cae/awesome-CAE：最后更新 2024-08，超过一年 → 不投。
+- CadQuery/awesome-cadquery（只收 CadQuery 相关）、awesome-threejs / awesome-webgl（我们的包不用 three.js、不用 WebGL）、zishun/awesome-geometry-processing（偏论文，没有贡献说明）→ 不对口。
+
+#### 1.1 awesome-cad（mlightcad）——草稿
+
+插在「🔄 CAD File Converters & Interoperability」一节 mesh2cad 条目后面（格式照抄现有条目：四级标题 + star 徽章、单独一行裸链接、一句介绍、3～6 条技术要点）：
+
+```markdown
+#### stl-to-step [![GitHub Stars](https://img.shields.io/github/stars/shenjiayi692-maker/stl-to-step?style=social)](https://github.com/shenjiayi692-maker/stl-to-step)
+
+<https://github.com/shenjiayi692-maker/stl-to-step>
+
+A zero-dependency JavaScript library and CLI that writes a triangle mesh (binary or ASCII STL) as a **STEP AP214** file, so mesh-only parts can be opened in CAD programs that expect STEP.
+
+**Key Features**
+
+-   Faceted output: each triangle becomes one planar face; no plane/cylinder recognition, so holes and fillets are not editable by dimension
+-   Closed meshes are written as a `MANIFOLD_SOLID_BREP`, open meshes as a `SHELL_BASED_SURFACE_MODEL`
+-   Merges coincident vertices so neighbouring faces share edges
+-   Plain ESM, runs in browsers and Node.js 18+, with a small CLI (`stl-to-step input.stl`)
+-   MIT license
+```
+
+PR 标题：`Add stl-to-step to CAD File Converters & Interoperability`
+
+PR 说明：
+```
+Adds stl-to-step, a zero-dependency JavaScript library (MIT) that converts STL meshes to STEP AP214.
+
+It fits "CAD File Converters & Interoperability": it lets mesh-only parts (3D-printing STLs, scans) be opened in CAD tools that only accept STEP. Per the quality guidelines, the entry states clearly that the output is mesh-based (one planar face per triangle, no feature recognition), unlike mesh2cad, which fits exact surfaces.
+
+Disclosure: I am the author. The project is new (first release December 2026) and the same code runs the browser converter on my site, cadhop.com.
+```
+
+#### 1.2 awesome-mechanical-engineering（awelist）——草稿
+
+在「Open-Source Tools」最后加一行：
+
+```markdown
+- **[stl-to-step](https://github.com/shenjiayi692-maker/stl-to-step)** - A zero-dependency JavaScript library and CLI that converts STL meshes into faceted STEP (AP214) files, one planar face per triangle, so mesh-only parts can be opened in CAD software.
+```
+
+PR 标题：`Add stl-to-step to Open-Source Tools`
+
+PR 说明（**他们的模板每一节都要填、每个勾都要看**，下面是要填进模板的内容；勾选框按实际情况勾，不确定的不勾、在说明里解释）：
+```
+Resource name: stl-to-step
+Resource URL: https://github.com/shenjiayi692-maker/stl-to-step
+Proposed category: Open-Source Tools
+Description: A JavaScript library and command-line tool (MIT, no dependencies) that converts STL meshes into STEP AP214 files. Each triangle becomes one planar face, so the result opens in CAD programs that need STEP, but it is not an editable feature model.
+
+Additional information:
+- Maturity: first release in December 2026; small codebase with automated tests, including one that reads the output back with OpenCascade.
+- Adoption: no independent reviews yet. It is the same code that runs the STL to STEP converter on my website (cadhop.com).
+- Limitations (documented in the README): no recognition of planes or cylinders; hole diameters and fillets cannot be edited; large meshes give large files (about 1 KB per triangle).
+- License: MIT, free. No data collection; it runs locally.
+
+Relationship: Creator / Owner / Maintainer.
+```
+
+#### 1.3 awesome-open-hardware（Delft Open Hardware）——草稿
+
+按他们的说明：在 README 页面点铅笔 → 在「Design Tools → Mechanical and Electrical」最后加一行 → 「Add an optional extended description」写理由 → Propose changes。
+
+```markdown
+* [stl-to-step](https://github.com/shenjiayi692-maker/stl-to-step) - A JavaScript library and command line tool that converts STL meshes into faceted STEP files, so mesh-only parts can be opened in CAD programs that expect STEP.
+```
+
+修改标题：`Add stl-to-step to Mechanical and Electrical design tools`
+
+扩展说明：
+```
+Open hardware projects often publish parts only as STL, while collaborators' CAD tools work with STEP. stl-to-step (MIT, no dependencies, runs in Node.js and browsers) writes an STL as a STEP AP214 file. It is honest about its limits: each triangle becomes a flat face, so it is useful for fitting and referencing parts, not for editing features. I am the author.
+```
+
+#### 1.4 awesome-computational-design（CameronBrooks11）——草稿（npm 或 Release 之后）
+
+在「Meshing & mesh processing」按字母插在 MeshLab 和 trimesh 之间（这个清单用长破折号、小写开头、句末不加句号）：
+
+```markdown
+- [stl-to-step](https://github.com/shenjiayi692-maker/stl-to-step) — zero-dependency JavaScript library and CLI that writes STL meshes as faceted STEP AP214 files, one planar face per triangle
+```
+
+PR 标题：`docs: add stl-to-step to meshing & mesh processing`（照他们提交记录的写法）
+
+PR 说明：
+```
+Adds stl-to-step to "Meshing & mesh processing".
+
+Inclusion criteria:
+1. Licence: MIT (LICENSE file in the repository).
+2. Distributed as software: published on npm as `stl-to-step` with install and API docs in the README.   <- 发 npm 之后才能这么写；没发就改成 "tagged release v0.1.0 with install instructions"
+3. Maintained: first release December 2026.
+
+It converts a triangle mesh to STEP for CAD tools that only read STEP; the README documents that the result is faceted (no surface fitting). Disclosure: I am the author.
+```
+
+#### 1.5 awesome-CAE-software（anlijun）——草稿（优先级低）
+
+「Tools and Utilities」表格最后加一行（README.md）：
+```markdown
+| [stl-to-step](https://github.com/shenjiayi692-maker/stl-to-step) | JavaScript | Open Source | Converts STL meshes into STEP (AP214) files, one planar face per triangle, so mesh-only geometry can be imported by CAD/CAE tools that require STEP. No feature recognition; MIT license. |
+```
+README.zh-CN.md「工具与实用程序」表格同样加一行：
+```markdown
+| [stl-to-step](https://github.com/shenjiayi692-maker/stl-to-step) | JavaScript | 开源 | 把 STL 网格转换为 STEP（AP214）文件，每个三角面写成一个平面，方便只能导入 STEP 的 CAD/CAE 软件读取网格模型。不做特征识别；MIT 许可。 |
+```
+PR 标题：`Add stl-to-step to Tools and Utilities`
+PR 说明：
+```
+Adds stl-to-step (MIT, zero-dependency JavaScript) to Tools and Utilities, in both README.md and README.zh-CN.md. It covers a file-conversion step: getting mesh-only geometry (STL) into tools that only import STEP. The output is faceted, which the description states. I am the author.
+```
+
+#### 1.6 3D Print Toolbox（syntaxslicer）——草稿（给 CadHop 网站，优先级最低）
+
+按 CONTRIBUTING：在 tools.json 加一条，跑 `python scripts/build_readme.py` 重新生成 README，再开 PR。
+```json
+{
+  "name": "CadHop",
+  "url": "https://cadhop.com/",
+  "category": "files",
+  "description": "Opens and converts STEP, IGES, STL, 3MF, OBJ and GLB locally in the browser without uploading, shows the size in mm, and can save an STL as a faceted STEP.",
+  "pricing": "free",
+  "opensource": false,
+  "account": false,
+  "platforms": ["web"],
+  "tags": ["viewer", "converter", "step", "privacy", "no-cad"],
+  "formats": ["STL", "STEP", "3MF", "OBJ"]
+}
+```
+PR 标题：`Add CadHop (in-browser STEP/STL/3MF viewer and converter)`
+PR 说明：
+```
+Adds CadHop to "Mesh Repair & Reverse Engineering" next to ImageToStl and Online 3D Viewer. It is free, needs no account, and converts files locally in the browser (nothing is uploaded). Disclosure: I made it. The site is new (November 2026). The STL-to-STEP part is open source (github.com/shenjiayi692-maker/stl-to-step), but the site as a whole is not, so "opensource" is false.
+```
+
+#### 1.7 开源发布帖可以发在哪里
+
+| 地方 | 规则核对结果 | 建议 |
+|---|---|---|
+| Hacker News「Show HN」 | 12-12 读了 https://news.ycombinator.com/showhn.html ：必须是别人能直接试用的东西（不要注册、不要落地页）；是你自己做的、能在帖子里回答问题；不要找朋友点赞；「Foo 1.3.1 发布了」这类小更新不算。另外 HN 总规则不允许 AI 写或 AI 改的评论（LINKS.md 已记） | **帖子和回复必须你自己写**，下面只给中文要点 |
+| r/3Dprinting | 12-12 没读到：reddit.com 被这台机器的网络拦了，镜像站也不让访问 → **规则未核实** | 你的 Reddit 账号还在恢复、要先攒 karma（PROMO.md 第一部分）。开源库对 r/3Dprinting 偏「开发者」，更适合用「回答 STL 转 STEP 提问时顺带一提」的方式；发帖前自己看一遍版规里关于 self-promotion 的条目 |
+| FreeCAD 论坛 forum.freecad.org | 12-12 没读到：网站有防机器人页（Anubis），打不开 → **版块和规则未核实** | 你自己打开看有没有「Open discussion」一类版块；发的话讲清「三角面 STEP，不是可编辑曲面，FreeCAD 里自带的 Mesh→Shape 也能做到类似效果，这个库的用处是浏览器和 Node 里不装 FreeCAD 也能转」 |
+| 3Druck.com | 已有联系（12-06 发过一次）。forgent3d 就是靠开源工具上的 3Druck | 用下面第 3 部分的德语跟进信，顺带当成开源新闻线索 |
+
+**Show HN 中文要点（只是思路，帖子标题和正文请用你自己的话写）**：
+- 标题思路：Show HN + 一个零依赖的 JS 库，把 STL 写成 STEP。
+- 为什么做：做 CadHop 时需要在浏览器里把 STL 变成 STEP，现成的办法要么要装 FreeCAD / OpenCascade（几十 MB 的 WASM），要么要上传到服务器；STEP 的写出部分其实可以很小。
+- 说清局限（HN 读者最看重诚实）：每个三角面一个平面，不识别平面圆柱，孔不能改直径；文件大（约 1 KB / 三角面）；30 万面以上不现实。
+- 技术细节可以聊的：顶点合并（5 位小数取整）、闭合网格写成 MANIFOLD_SOLID_BREP、不闭合写成 SHELL_BASED_SURFACE_MODEL；用 occt-import-js 回读做测试。
+- 可以问大家的：要不要做平面合并（共面三角形合成一个面）？有没有人需要真曲面识别？
+- 链接放 GitHub 仓库为主，在线版 cadhop.com/stl-to-step/ 作为「不想装的可以直接在浏览器试」。
+- 时间：美国工作日上午（北京时间晚上 21～23 点），发完留 2～3 小时回复评论。**npm 发好之后再发**，不然有人 `npx` 会失败。
+
+---
+
+### 2. Printables / 模型站：3 个真模型的计划
+
+#### 各站规则（12-12 核对）
+
+| 站 | 读到的规则 | 结论 |
+|---|---|---|
+| Printables | 服务条款（2026-10-15 生效，https://www.prusa3d.com/page/printables-com-terms-of-service_231249/ ）：只能发自己的内容；不能发低质量内容；**重复上传同一模型或照片算违规**；不能刷赞刷下载；不能给其他用户发不请自来的商业信息。条款里**没有提到描述里放外部链接**。另有一篇「AI 标签规则」（help.prusa3d.com，article 1306155），页面正文没读出来，只看到标题：什么时候要打 AI 标签、「图片和文字 100% 准确」规则 | **可以发**。CadHop 不是 AI，生成器是按参数算出来的，按理不用打 AI 标签（那篇正文没读到，你上传时如果有 AI 选项，看一下说明再定）。照片必须是真打印出来的（「100% 准确」；论坛老用户也说渲染图没人看） |
+| Thingiverse | 网站是纯前端页面，条款页抓不下来 → **未核实**。12-06 的调研（research A）记的是：描述里的链接目前是 dofollow；反面教材是「假模型 + 堆标签」 | 可以用同一套文字发，但发前你自己看一下 Thingiverse 的 Terms of Use 里关于广告的条款 |
+| MakerWorld | 社区规则（https://makerworld.com/community-guidelines ）「Spam & Unauthorized Promotion」：不能过度推广、**不能把用户引到站外** | 维持 12-02 的决定：**不放链接**。不发，或者只发模型、描述里一个链接都不放（那就没有外链价值） |
+
+**通用规矩**：每个模型只发一次（不要换个名字再发）；照片用自己打印的实物；描述先讲模型本身有什么用，「用什么做的」放最后一段，一句话 + 一个链接；标签只放相关的 5～8 个；**不要发自己家 Wi-Fi 的真密码**。
+
+#### 模型 1：访客 Wi-Fi 二维码牌（扫码就连网）
+
+- 用哪个工具：https://cadhop.com/3d-qr-code-generator/
+- 做法：在文字框里填 Wi-Fi 专用格式 `WIFI:T:WPA;S:网络名;P:密码;;`。**上传的那个文件请用示范网络名和密码**（比如 `S:Guest-WiFi;P:ChangeMe-2027`），描述里写清楚扫了连不上、请自己生成。尺寸 60～80 mm、勾「圆角」，可选「钥匙扣孔」。生成器会显示「模块多大、在几毫米换色」，模块小于 1.2 mm 时它会提醒放大。
+- 照片：自己打印一块，用手机扫码成功的截图或照片放第二张。
+- 标题：`Guest Wi-Fi QR Code Sign (2-Colour, Scan to Join) – Make Your Own`
+- 描述（英文，可直接用）：
+```
+A small two-colour sign that lets guests join your Wi-Fi by scanning it with a phone camera. No typing long passwords.
+
+The file here encodes a demo network (Guest-WiFi / ChangeMe-2027), so it will not connect to anything. To make your own, open the free generator I made, CadHop's 3D QR Code Generator, and enter:
+WIFI:T:WPA;S:YourNetworkName;P:YourPassword;;
+It runs in your browser, so your network name and password are not uploaded anywhere.
+https://cadhop.com/3d-qr-code-generator/
+
+Tested: scans with iPhone and Android camera apps at 70 mm.   <- 按你实际测试的手机和尺寸改
+```
+- 建议打印参数：PLA，0.4 mm 喷嘴，层高 0.2 mm，填充 15～20%，不需要支撑；平放打印。底板一个颜色（白），到生成器提示的高度（默认 2 mm）暂停换黑色。单色打印机用 M600 / 暂停换料；多色机直接按高度分色。**二维码黑白对比要强**（白底黑码最稳）；打完先用两三部手机实际扫一下再拍照上传。
+
+#### 模型 2：桌面名牌（立式）
+
+- 用哪个工具：https://cadhop.com/3d-name-plate-generator/ （样式选「Desk name plate (standing)」）
+- 做法：上传的示范名字用中性的（比如 `Your Name` / `Front Desk` / `Meeting Room 2`），或者你自己的英文名。可以做 2～3 个不同字体的照片，但**只上传成一个模型**（同一个页面里放多个文件），不要拆成几个重复上传。
+- 标题：`Customizable Desk Name Plate (Standing, Two-Colour)`
+- 描述：
+```
+A standing name plate for a desk, reception counter or meeting room door. The letters are raised, so you can print them in a second colour.
+
+The files here say "Front Desk" and "Meeting Room 2". To make one with your own text, I made a free generator: CadHop's 3D Name Plate Generator. Type the text, pick a font, and download an STL or 3MF. It runs in your browser and needs no account.
+https://cadhop.com/3d-name-plate-generator/
+
+Printed in PLA at 0.2 mm, no supports.   <- 按实际改
+```
+- 建议打印参数：PLA，层高 0.2 mm，填充 15%，平放（按导出的方向放进切片软件，看一下是否需要支撑，一般不需要）；字的高度处换色。名字很长时字会变小，字高最好不低于 8 mm，笔画太细的字体 0.4 mm 喷嘴打不清。
+
+#### 模型 3：用你自己的照片做的弧形透光浮雕（Lithophane）
+
+- 用哪个工具：https://cadhop.com/lithophane-maker/ （选弧形 curved，宽 100 mm 左右）
+- **照片必须是你自己拍的**（版权）；照片里有其他人要征得同意，最好用风景、宠物、静物。不要用网上找的图。
+- 照片：一张不打光、一张背后放 LED 灯的对比照最有说服力。弧形的灯放在弧的内侧（生成器 FAQ 写明不要用明火蜡烛）。
+- 标题：`Curved Lithophane – [照片内容，例如 Lake at Sunset]（Photo by Me）`
+- 描述：
+```
+A curved lithophane of a photo I took of [describe it]. It looks flat grey until you put a light behind it; then the picture appears. Put an LED tea light inside the curve.   <- 按你实际用的灯改
+
+Made with CadHop's free Lithophane Maker, which I built. It turns your own photo into a flat or curved lithophane STL in the browser, without uploading the photo, if you want to make one from your own picture:
+https://cadhop.com/lithophane-maker/
+
+Print upright in white PLA at 0.12 mm layers, 100% infill.   <- 按实际改
+```
+- 建议打印参数：白色（或自然色）PLA；层高 0.1～0.12 mm；填充 100%（或外墙数调大到填满）；**立着打印**（生成器导出的弧形本来就是立着的，照导出方向放）；速度放慢、加 brim 防倒；不需要支撑。厚度用生成器默认就好（最薄 0.8 mm、最厚 3.0 mm、3 mm 边框）。
+
+#### 发布顺序建议
+1. 先发 Printables（规则清楚、你已有 Prusa 账号 shen）：一周一个，按 1 → 2 → 3。
+2. 每个模型在 Printables 上有了一两周之后，再把同样的模型和文字发到 Thingiverse（先看它的条款）。
+3. MakerWorld 不发（或不带链接发）。
+4. 发出后告诉 Claude 记到 LINKS.md 和 PROMO.md 发帖记录。
+
+---
+
+### 3. 12-06 那批邮件的跟进信（建议 2027-01-06 前后发）
+
+- **对象**：12-06 发的 15 封里，除了 33d.ch（退信）以外的 14 封。All3DP 和 FacFox 只收到自动回复，没有真人回，也跟进。12-11 的 7 封创客空间邮件太新，不跟进。
+- **怎么发**：在 Gmail 里找到当时那封信，**直接点「回复」**，这样主题自动变成「Re: 原主题」，对方能看到上下文。每封只多说一个新事实，并说「不合适的话告诉我，我就不再写了」。
+- **发前再看一眼**：Gmail 里这家有没有回过信（巡检会盯，但发前自己再搜一下域名）。有人回过的就不用这封了。
+- 一天发 3～5 封，不要一次全发。
+- 用到的新事实（都是 12-12 已上线的）：①没有 WebGL（3D 显卡加速）的电脑也能转换，只是不显示预览——适合图书馆、机房、虚拟机；②STL→STEP 写出器开源了（MIT）；③每个转换页都有一键示例文件（bracket 小零件），不用自己的文件也能试；④损坏或截断的 STL 会用人话提示。
+- 字数：每封正文都在 70 词以内（不算签名）。
+- 3Druck 和 Teil3 两封是德语（原信就是德语）。德语跟以前一样，有空可以请母语者看一眼。
+
+#### 1. All3DP（editors@all3dp.com）
+```
+Subject: Re: STEP viewer, STL viewer and 3MF-to-STL guides - a no-upload browser tool
+
+Hello All3DP editors,
+
+A short follow-up to my December 6 note about your STEP viewer, STL viewer and 3MF-to-STL guides. One update: the STL-to-STEP writer behind CadHop is now open source (MIT), so anyone can check what the export does:
+https://github.com/shenjiayi692-maker/stl-to-step
+
+The STEP viewer is still the most relevant page: https://cadhop.com/step-file-viewer/
+
+If it isn't a fit, just say so and I won't follow up again.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 2. 牛津 Bodleian（spiro.vranjes@bodleian.ox.ac.uk）
+```
+Subject: Re: Bodleian 3D guide: a free, no-upload option for checking models before printing
+
+Dear Spiro Vranjes,
+
+Following up on my December 6 email about the "Check your model before printing" section. One update that may matter on library PCs: CadHop now converts files and shows their size even on computers without WebGL (3D graphics), such as locked-down or virtual machines; only the preview is skipped.
+https://cadhop.com/stl-viewer/
+
+If it's not a fit, a one-line reply is fine and I won't write again.
+
+Kind regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 3. 维多利亚大学 UVic（dscommons@uvic.ca）
+```
+Subject: Re: Suggestion for the 3D printing guide's Software page: free STEP/STL converter
+
+Hello Digital Scholarship Commons team,
+
+A brief follow-up to my December 6 note about your Software and Free Models page. Since then, CadHop also works on computers without WebGL (3D graphics), such as lab or virtual machines: the STEP-to-STL conversion and the size in mm still work; only the 3D preview is skipped.
+https://cadhop.com/step-to-stl/
+
+If it doesn't fit, just let me know and I won't follow up again.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 4. Ontario Tech（library.3dprinting@ontariotechu.ca）
+```
+Subject: Re: Ontario Tech 3D printing guide: free tool for STEP-to-STL/3MF before submitting
+
+Dear Kate Gibbings,
+
+Following up on my December 6 email about converting STEP files to STL or 3MF before students submit a job. One update: CadHop now converts files and shows dimensions even on computers without WebGL (3D graphics), for example locked-down lab PCs; only the preview is skipped.
+https://cadhop.com/step-to-stl/
+
+If it's not a fit, a one-line reply is enough and I won't write again.
+
+Kind regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 5. 3Druck.com（redaktion@3druck.com，德语）
+```
+Subject: Re: News-Tipp: CadHop – STEP/STL-Konverter, der komplett im Browser läuft
+
+Sehr geehrte Redaktion,
+
+kurz zu meinem Hinweis vom 6. Dezember: Der STL-zu-STEP-Schreiber hinter CadHop ist jetzt als Open-Source-Bibliothek veröffentlicht (MIT-Lizenz, reines JavaScript ohne Abhängigkeiten, läuft im Browser und in Node.js):
+https://github.com/shenjiayi692-maker/stl-to-step
+
+Die deutsche Seite dazu: https://cadhop.com/de/stl-to-step/
+
+Falls das für Sie nicht passt, genügt ein kurzes Wort, dann melde ich mich nicht mehr.
+
+Mit freundlichen Grüßen
+Jiayi Shen
+hello@cadhop.com
+```
+（中文意思：接 12-6 的线索——CadHop 背后的 STL 转 STEP 写出器已开源，MIT，纯 JS 无依赖，浏览器和 Node 都能跑；附德语页；不合适说一声就不再打扰。）
+
+#### 6. 多伦多大学（carey.toane@utoronto.ca）
+```
+Subject: Re: Suggestion for "3D Design and Modelling Online Apps": free STEP/STL viewer and converter
+
+Dear Carey Toane,
+
+A short follow-up to my December 6 email about the "3D Design and Modelling Online Apps" section. One update: CadHop now converts STEP to STL even on computers without WebGL (3D graphics), such as library or virtual machines; only the 3D preview is skipped.
+https://cadhop.com/step-to-stl/
+
+If it's not a fit, just tell me and I won't follow up again.
+
+Kind regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 7. 3D Printer World（support@3dprinterworld.com）
+```
+Subject: Re: Review suggestion: a free browser tool for STEP to STL
+
+Hello,
+
+Following up on my December 6 email suggesting CadHop for a review. If you'd like to test it without your own files, the STEP to STL page has a one-click sample (a small bracket), so you can see the conversion, the size in mm and the download straight away.
+https://cadhop.com/step-to-stl/
+
+If it's not something you cover, just say so and I won't write again.
+
+Thank you,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 8. Tom's Hardware（editors@tomshardware.com）
+```
+Subject: Re: OBJ to STL guide (July 2023) - a converter that doesn't upload files
+
+Hello Tom's Hardware editors,
+
+A brief follow-up to my December 6 note about "How to Convert OBJ Files to STL". One update: CadHop's OBJ to STL converter now also works on computers without WebGL (3D graphics), such as older laptops or virtual machines; only the preview is skipped.
+https://cadhop.com/obj-to-stl/
+
+If it's not a fit for the guide, just let me know and I won't follow up again.
+
+Best regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 9. MBx-IF（psev@prostep.com）
+```
+Subject: Re: Suggestion for the MBx-IF STEP Viewers list
+
+Dear MBx-IF team,
+
+A short follow-up to my December 6 message about your STEP Viewers list. In case it helps: the STEP writer used by CadHop is now open source (MIT). It writes AP214 and documents its limits (faceted faces, no feature recognition):
+https://github.com/shenjiayi692-maker/stl-to-step
+
+The viewer itself: https://cadhop.com/step-file-viewer/
+
+If it doesn't meet your criteria, a short reply is enough and I won't write again.
+
+Kind regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 10. 3D Insider（contact@3dinsider.com）
+```
+Subject: Re: Suggestion for "Top 4 best free online STL viewers"
+
+Hello,
+
+Following up on my December 6 email about your "Top 4 best free online STL viewers" section. If you'd like to try CadHop without a file of your own, the STL viewer has a one-click sample model, so you can check the size in mm and triangle count in a few seconds.
+https://cadhop.com/stl-viewer/
+
+If it isn't a fit, just tell me and I won't follow up again.
+
+Thanks,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 11. Teil3（info@teil3.ch，德语）
+```
+Subject: Re: Ergänzung für „Verbessern der Datenqualität“: STEP zu STL im Browser
+
+Guten Tag
+
+Kurz zu meiner E-Mail vom 6. Dezember: CadHop wandelt STEP jetzt auch auf Computern ohne WebGL (3D-Grafikbeschleunigung) in STL um, etwa auf Büro-PCs oder virtuellen Maschinen. Nur die 3D-Vorschau fällt dann weg; die Masse in mm werden weiterhin angezeigt.
+https://cadhop.com/de/step-to-stl/
+
+Falls das für Ihre Seite nicht passt, genügt eine kurze Antwort, dann melde ich mich nicht mehr.
+
+Freundliche Grüsse
+Jiayi Shen
+hello@cadhop.com
+```
+（中文意思：接 12-6 那封——没有 WebGL 的电脑（办公电脑、虚拟机）现在也能把 STEP 转成 STL，只是不显示 3D 预览，毫米尺寸照样显示；不合适回一句就不再打扰。）
+
+#### 12. A.T. Still University（dsummers@atsu.edu）
+```
+Subject: Re: Possible addition to the 3D Printing guide's Software Recommendations table
+
+Dear Debra Loguda-Summers,
+
+A short follow-up to my December 6 email about the Software Recommendations table. One update: CadHop now converts files and shows dimensions even on computers without WebGL (3D graphics), such as locked-down campus PCs; only the 3D preview is skipped.
+https://cadhop.com/step-to-stl/
+
+If it's not a fit, a one-line reply is fine and I won't write again.
+
+Kind regards,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 13. ilovefreesoftware（ishan@ilovefreesoftware.com）
+```
+Subject: Re: A no-upload STEP viewer for "3 Online STEP File Viewer Free Websites"
+
+Hello Ishan,
+
+Following up on my December 6 email about your "3 Online STEP File Viewer Free Websites" post. If you'd like to try CadHop without a STEP file of your own, the viewer has a one-click sample part to see the size in mm and export options.
+https://cadhop.com/step-file-viewer/
+
+If it's not a fit, just let me know and I won't follow up again.
+
+Thank you,
+Jiayi Shen
+hello@cadhop.com
+```
+
+#### 14. FacFox（info@facfox.com）
+```
+Subject: Re: Suggestion for "20 Best Free STL File Viewer Tools"
+
+Hello FacFox team,
+
+A brief follow-up to my December 6 note about your "20 Best Free STL File Viewer Tools" article. One update that may help your customers: when an STL is damaged or truncated, CadHop now says so in plain language instead of showing a raw browser error, so they know to re-export before ordering.
+https://cadhop.com/stl-viewer/
+
+If it's not a fit, just say so and I won't write again.
+
+Thank you,
+Jiayi Shen
+hello@cadhop.com
+```
+
+### 4. 没核实到的（发之前请你自己看）
+
+- r/3Dprinting 版规、FreeCAD 论坛版块：这台机器打不开（见 1.7）。
+- Thingiverse 条款：页面抓不下来。
+- Printables 的 AI 标签规则正文：只读到标题。
+- npm：要你自己的 npm 账号发布；发之前清单的 PR 先别提。
