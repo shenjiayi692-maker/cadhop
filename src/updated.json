@@ -1,7 +1,7 @@
 {
   "": {
-    "date": "2026-12-06",
-    "hash": "01e3ba87db96"
+    "date": "2026-12-12",
+    "hash": "a5d6423c595e"
   },
   "3mf-to-stl": {
     "date": "2026-12-06",
@@ -12,20 +12,20 @@
     "hash": "ff1030f09e07"
   },
   "stl-to-step": {
-    "date": "2026-12-11",
-    "hash": "f62c8cd2660b"
+    "date": "2026-12-12",
+    "hash": "9d736f6a7e80"
   },
   "step-file-viewer": {
     "date": "2026-12-06",
     "hash": "2ec2031578d1"
   },
   "stl-viewer": {
-    "date": "2026-12-06",
-    "hash": "487252802a3e"
+    "date": "2026-12-12",
+    "hash": "51f22fec7119"
   },
   "obj-to-stl": {
-    "date": "2026-12-06",
-    "hash": "73957255d372"
+    "date": "2026-12-12",
+    "hash": "3bee51ba67c4"
   },
   "glb-to-stl": {
     "date": "2026-12-06",
@@ -36,8 +36,8 @@
     "hash": "348520d0c471"
   },
   "stl-to-obj": {
-    "date": "2026-12-06",
-    "hash": "187d4188cf46"
+    "date": "2026-12-12",
+    "hash": "f71e18418e5a"
   },
   "image-to-stl": {
     "date": "2026-12-06",
