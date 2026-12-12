@@ -368,6 +368,7 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 - 12-12 本对话补的：每日数据检查认识 `nogl`（只是信息，不报警）和 `want`（有人点就当好消息推送）；12-12 审查自己留下的测试失败数据不报警。
 - **等 Jiayi 决定**（另一对话已改好、放在分支 `review-content`，按「已排名页面一次只改一处」暂不上线）：4 个页面各加一句指向 GLB 两页的内链；/stl-to-step/ 正文加一句开源说明。审查认为 GLB 两页（glb to obj 排 23、glb to stl 排 39）离首页最近，值得先给内链。
 - 记为候选（冻结期后再议）：再做一两个德语页（OBJ 转 STL、STEP 查看器德语版），看一个月数据再决定——依据是仅有的 2 次点击里 1 次来自德国、德语 STL 转 STEP 页 11 次展示 1 次点击，样本很小。
+  - **[12-12 已在分支 wt-de 准备好，未上线，等 12-29 冻结期后 Jiayi 决定]** 两个德语页做好了：/de/obj-to-stl/（标题「OBJ in STL umwandeln – kostenlos, online, ohne Upload」，H1「OBJ-Datei in STL umwandeln」）和 /de/step-file-viewer/（标题「STEP-Viewer online – STP-Datei kostenlos öffnen, ohne Upload」，H1「STEP-Datei online öffnen: Teile ansehen und Maße prüfen」）。内容按英文页的事实改写成德语（单位表、MTL/物体/法线表、零件列表说明、做不到的事），hreflang 双向自动生成，进了 sitemap，德语菜单加了「STEP-Viewer」。零件面板原来只有英文，这次加了德语文字（英文页显示不变）。新句子全部追加到 docs/de-review-2026-12-06.md「Nachtrag 2026-12-12 (neue Seiten, noch nicht online)」，**上线前要请母语审稿人看**。注意：德语首页 /de/ 的标题也写了「STEP- und STL-Viewer online」，和新的 STEP 查看器页会抢同一个词；上线后看 GSC，必要时把首页标题改回通用写法（这次没动现有页面）。
 - 记下来的事实：Search Console 外部链接仍是 0（SaaSHub 12-05 通过但 Google 还没算进来）；搜品牌名 CadHop 还找不到本站；Impressum 没有邮寄地址——免费阶段问题不大，**开始收费前要找懂德国规定的人确认经营者信息**（加进 1-14 收费判断时的检查项）。
 - 外联跟进：最早一批外联邮件 12-06 发出，按计划 1 月初跟进一次（OUTREACH.md）。
 

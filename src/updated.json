@@ -94,5 +94,13 @@
   "3d-name-plate-generator": {
     "date": "2026-12-01",
     "hash": "8d3dc4be6c66"
+  },
+  "de/step-file-viewer": {
+    "date": "2026-12-12",
+    "hash": "f82b96a8038f"
+  },
+  "de/obj-to-stl": {
+    "date": "2026-12-12",
+    "hash": "43f77e5d2c77"
   }
 }

@@ -1,5 +1,5 @@
 // Unit test of the parts panel helpers (src/gen/parts.js). Run: node scripts/test-parts.mjs
-import { partLabels, boxOf, unionBox, sizeOf, matchParts, exportNote } from '../src/gen/parts.js';
+import { partLabels, boxOf, unionBox, sizeOf, matchParts, exportNote, TEXT } from '../src/gen/parts.js';
 
 let fails = 0;
 const is = (name, cond, detail = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); if (!cond) fails++; };
@@ -28,6 +28,12 @@ is('export note: nothing hidden', exportNote(18, 18) === '');
 is('export note: some hidden', exportNote(5, 18) === 'Exporting 5 of 18 parts: hidden parts are left out of the download.');
 is('export note: all hidden', /All parts are hidden/.test(exportNote(0, 18)));
 is('export note: single part', exportNote(1, 1) === '');
+
+// German panel (/de/step-file-viewer/): same keys as English, German words
+is('German text: same keys as English', same(Object.keys(TEXT.de).sort(), Object.keys(TEXT.en).sort()));
+is('German labels: Teil n', same(partLabels(['', 'nut'], TEXT.de.part), ['Teil 1', 'nut']));
+is('German export note: some hidden', exportNote(5, 18, TEXT.de) === 'Exportiert werden 5 von 18 Teilen. Ausgeblendete Teile sind im Download nicht enthalten.');
+is('German export note: all hidden', /^Alle Teile sind ausgeblendet/.test(exportNote(0, 18, TEXT.de)));
 
 console.log(fails ? `${fails} failed` : 'all passed');
 process.exit(fails ? 1 : 0);

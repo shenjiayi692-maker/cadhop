@@ -79,7 +79,7 @@ const href = (p) => `/${p.slug ? p.slug + '/' : ''}`;
 // navigation per language (German labels follow German search wording)
 const NAV = {
   en: [['3mf-to-stl', '3MF To STL'], ['step-to-stl', 'STEP To STL'], ['stl-to-step', 'STL To STEP'], ['step-file-viewer', 'STEP File Viewer'], ['stl-viewer', 'STL Viewer']],
-  de: [['de/3mf-to-stl', '3MF in STL'], ['de/step-to-stl', 'STEP in STL'], ['de/stl-to-step', 'STL in STEP'], ['de/stl-viewer', 'STL-Viewer']],
+  de: [['de/3mf-to-stl', '3MF in STL'], ['de/step-to-stl', 'STEP in STL'], ['de/stl-to-step', 'STL in STEP'], ['de/step-file-viewer', 'STEP-Viewer'], ['de/stl-viewer', 'STL-Viewer']],
 };
 const navHtml = (lang) => NAV[lang].map(([slug, label]) => { const p = pages.find((x) => x.slug === slug); if (!p) throw new Error('nav page missing: ' + slug); return `<a href="${href(p)}">${esc(label)}</a>`; }).join('');
 // language versions: English page slug -> { en: page, de: page }. A non-English page names its English page in "pair".
