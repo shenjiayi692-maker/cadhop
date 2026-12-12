@@ -27,3 +27,17 @@ h2{font-size:1.25rem;margin-top:2.2rem}.faq h3{font-size:1rem;margin:1.1rem 0 .2
 .info-section p{color:#333}.info-section .table-wrap{overflow-x:auto;margin:.8rem 0}
 .info-section table{width:100%;border-collapse:collapse;font-size:.92rem}
 .info-section th,.info-section td{border:1px solid var(--line);padding:.35rem .6rem;text-align:left;vertical-align:top}.info-section th{background:var(--bg)}
+/* no WebGL: a note in place of the 3D preview (src/app.js show) */
+.viewer.nogl{height:auto;padding:1rem 1.1rem;background:var(--bg);font-size:.95rem}
+/* "Missing something?" line after a download (src/app.js askWant) */
+.ask{margin:.4rem 0 0;font-size:.88rem;color:var(--muted)}.ask button{padding:.2rem .6rem;font-size:.85rem;margin:.2rem 0 .2rem .3rem;white-space:normal;text-align:left;max-width:100%}
+/* phones: the menu stays on one line and scrolls sideways; the language link stays pinned at the right edge */
+@media(max-width:640px){
+.top{flex-wrap:nowrap;gap:.7rem}.top .brand{flex:none}
+.top nav{display:flex;align-items:center;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none}.top nav a:first-child{margin-left:0}
+.top nav a.lang{position:sticky;right:0;background:#fff;box-shadow:-.6rem 0 .5rem .1rem #fff}
+.top nav:not(:has(.lang)) a:last-child{margin-right:1.4rem}
+.top nav:not(:has(.lang))::after{content:"";position:sticky;right:0;flex:none;width:1.6rem;margin-left:-1.6rem;align-self:stretch;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);pointer-events:none}
+}

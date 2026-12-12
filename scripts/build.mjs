@@ -40,10 +40,14 @@ for (const p of pages) {
 }
 
 // "No file? Try a sample": files in public/samples/ (made by scripts/make-samples.mjs), chosen by the page's accept list.
-// File pages only (not generators, not picture pages); home pages offer STEP and STL, other pages the first match.
-const SAMPLE = { step: 'bracket.step', stp: 'bracket.step', iges: 'bracket.step', igs: 'bracket.step', brep: 'bracket.step', stl: 'bracket.stl', '3mf': 'two-parts.3mf', obj: 'bracket.obj', glb: 'bracket.glb', gltf: 'bracket.glb' };
+// File and picture pages (not generators); home pages offer STEP and STL, other pages the first match.
+// Picture pages: medal.png (grey picture for a relief), landscape.jpg (drawn scene for a lithophane); a page can name
+// its own file with "sample": "<file>" in pages.json (png-to-stl: gear.png, a shape on a transparent background).
+const SAMPLE = { step: 'bracket.step', stp: 'bracket.step', iges: 'bracket.step', igs: 'bracket.step', brep: 'bracket.step', stl: 'bracket.stl', '3mf': 'two-parts.3mf', obj: 'bracket.obj', glb: 'bracket.glb', gltf: 'bracket.glb',
+  png: 'medal.png', jpg: 'landscape.jpg', jpeg: 'landscape.jpg' };
 const samplesOf = (p) => {
   if (p.gen) return [];
+  if (p.sample) { if (!fs.existsSync(path.join(root, 'public/samples', p.sample))) throw new Error(`${p.slug}: public/samples/${p.sample} missing`); return [p.sample]; }
   const list = [...new Set(p.accept.map((x) => SAMPLE[x]).filter(Boolean))].filter((f) => fs.existsSync(path.join(root, 'public/samples', f)));
   return list.slice(0, p.slug === '' || p.slug === p.lang ? 2 : 1);
 };
@@ -97,7 +101,8 @@ for (const p of pages) {
   const u = Object.fromEntries(Object.entries(L).map(([k, val]) => [`u_${k}`, k === 'footer' ? val : esc(val)]));
   const vars = {
     ...u, lang, alternates, ogLocale: L.locale.replace('-', '_'), home: lang === 'en' ? '/' : `/${lang}/`,
-    u_dropTitle: esc(fmt(L.dropTitle, { types: accLabel })), u_ogAlt: esc(fmt(L.ogAlt, { brand: BRAND })),
+    // home pages open every format, so their drop box does not name three of them
+    u_dropTitle: esc(p.slug === '' || p.slug === lang ? L.dropTitleAny : fmt(L.dropTitle, { types: accLabel })), u_ogAlt: esc(fmt(L.ogAlt, { brand: BRAND })),
     langSwitch: other ? `<a class="lang" href="${href(v[other])}" hreflang="${other}" lang="${other}">${esc(UI[lang].otherLang)}</a>` : '',
     title: esc(p.title), description: esc(p.description), canonical: url(p), brand: esc(BRAND), nav: navHtml(lang), ogImage: SITE + '/og.png',
     robots: NOINDEX ? '<meta name="robots" content="noindex,nofollow">' : '',
@@ -127,7 +132,7 @@ fs.writeFileSync(path.join(dist, 'licenses/index.html'), `<!doctype html><meta c
 
 // privacy page (indexable, linked from the footer)
 fs.mkdirSync(path.join(dist, 'privacy'), { recursive: true });
-fs.writeFileSync(path.join(dist, 'privacy/index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy | ${esc(BRAND)}</title><meta name="description" content="How ${esc(BRAND)} handles your files and data: files are converted in your browser and never uploaded."><link rel="canonical" href="${SITE}/privacy/"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/">${esc(BRAND)}</a></header><main><h1>Privacy</h1><p><strong>Your files never leave your device.</strong> STEP, STL, 3MF, OBJ and GLB files are opened and converted by code running in your browser. Nothing about a file's content or name is sent to us or to anyone else.</p><h2>Anonymous usage counts</h2><p>To learn which conversions work and where visitors come from, each page sends anonymous counts: that the page was viewed and the referring site (for example "google.com" or "direct"), that a file was opened, whether it loaded, and which formats an export went from and to (for example "step:stl"). Only daily totals are stored. File names, file contents, IP addresses and cookies are not recorded.</p><h2>Hosting</h2><p>The site is hosted on Cloudflare. As with any website, Cloudflare processes technical request data such as IP addresses to deliver pages.</p><h2>Contact</h2><p>A file that does not convert correctly, or anything else: <a href="mailto:hello@cadhop.com?subject=%5B${encodeURIComponent(BRAND)}%20feedback%5D">hello@cadhop.com</a>. If you attach a file, it is used only to fix the tool and deleted afterwards.</p></main><footer><p><a href="/">Back to the converter</a></p></footer></html>`);
+fs.writeFileSync(path.join(dist, 'privacy/index.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy | ${esc(BRAND)}</title><meta name="description" content="How ${esc(BRAND)} handles your files and data: files are converted in your browser and never uploaded."><link rel="canonical" href="${SITE}/privacy/"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/">${esc(BRAND)}</a></header><main><h1>Privacy</h1><p><strong>Your files never leave your device.</strong> STEP, STL, 3MF, OBJ and GLB files are opened and converted by code running in your browser. Nothing about a file's content or name is sent to us or to anyone else.</p><h2>Anonymous usage counts</h2><p>To learn which conversions work and where visitors come from, each page sends anonymous counts: that the page was viewed and the referring site (for example "google.com" or "direct"), that a file was opened, whether it loaded, whether the browser could show the 3D preview, which formats an export went from and to (for example "step:stl"), and a press on one of the "Missing something?" buttons shown after a download. Only daily totals are stored. File names, file contents, IP addresses and cookies are not recorded.</p><h2>Hosting</h2><p>The site is hosted on Cloudflare. As with any website, Cloudflare processes technical request data such as IP addresses to deliver pages.</p><h2>Contact</h2><p>A file that does not convert correctly, or anything else: <a href="mailto:hello@cadhop.com?subject=%5B${encodeURIComponent(BRAND)}%20feedback%5D">hello@cadhop.com</a>. If you attach a file, it is used only to fix the tool and deleted afterwards.</p></main><footer><p><a href="/">Back to the converter</a></p></footer></html>`);
 
 // 404 page: its presence makes Cloudflare Pages return real 404s instead of serving the home page for unknown paths
 fs.writeFileSync(path.join(dist, '404.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | ${esc(BRAND)}</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/">${esc(BRAND)}</a></header><main><h1>Page not found</h1><p>This page doesn't exist. Try one of the free converters:</p><ul>${pages.filter((p) => langOf(p) === 'en').map((p) => `<li><a href="${href(p)}">${esc(p.h1)}</a></li>`).join('')}</ul></main></html>`);

@@ -91,6 +91,21 @@
 - ✅ 核对代码：STEP 导入统一换算为毫米（app.js linearUnit:'millimeter'），德语和英文 step-to-stl 的单位 FAQ 都改为明确说毫米（英文原说法「按 STEP 文件单位」不准确）。
 - ✅ 每日线上检查的德语步骤随新文字更新；docs/de-review.md 已重新生成；本地检查 0 失败。
 
+### 2026-12-12 落实《CadHop 网站审查》里能直接改的项（分支 review-fixes → main）
+来源：12-12 的网站审查文档（Claude Doc「CadHop 网站审查」）。Jiayi 12-12 说「能改的全部执行，不能做的列清单」。
+- 🐞 **浏览器没有 WebGL 时不能转换**：以前创建 3D 预览失败会被当成「读不了文件」。现在 `src/app.js` 的 `show()` 里预览创建失败只影响预览：原位置显示一句说明（`T.noPreview`），尺寸行、格式和下载照常。统计单独记 `nogl` 事件（每次页面访问一次，detail = 文件类型），不再混进 `open_fail` 的 parse。
+- 🐞 **下载按钮在屏幕外**：`revealPreview()` 以前只在预览顶部超过窗口 60% 时滚动；窗口高约 810–1045 px 时预览在屏内、按钮在屏外、页面不动。现在按钮不在屏内也会把预览滚到顶部。
+- 🐞 首页拖放框标题从「STEP / IGES / BREP」改为通用写法（`dropTitleAny`，英德各一条）；其它页不变。
+- 🐞 文案：1 个三角形显示「1 triangle」；「Could not read this file: ….. If」的双句号去掉（`errMsg()`）；截断或损坏的文件、解码失败的图片、内存不足这三类浏览器原始报错换成人话（`ERR.broken / badImage / memory`）。其它没见过的报错仍原样显示，方便用户来信时贴给我们。
+- ✅ 图片类 4 页（image-to-stl、png-to-stl、jpg-to-stl、lithophane-maker）加了示例图按钮：`public/samples/medal.png`（灰度浮雕）、`gear.png`（透明底齿轮，png-to-stl 用，pages.json 里 `"sample": "gear.png"`）、`landscape.jpg`（手绘风景，透光片用）。三张图都是用脚本自己画的，没有第三方素材。
+- ✅ 手机顶部菜单不再折成 2–3 行：一行横向滑动，语言切换固定在右边（`src/styles.css` 末尾）。
+- ✅ 页脚加一句「STL 转 STEP 的写出器是开源的」，链到 github.com/shenjiayi692-maker/stl-to-step（英德各一条）。
+- ✅ 需求测试：第一次下载成功后，在下载按钮下面出现一行「Missing something?」＋按钮（批量转换；导出 STEP 时多一个「要可编辑曲面的 STEP」）。点一下只记一条匿名 `want` 事件（detail = `batch:<格式>` / `surfaces:<格式>`），没有表单、邮箱、弹窗。隐私页同步加了一句。**看数**：`SELECT day, page, detail, n FROM counts WHERE site='cadhop.com' AND event IN ('want','nogl') ORDER BY day DESC`。
+- ✅ 每日线上检查：新增 `scripts/checks/review-fixes.cjs`（1280×900 下载按钮在屏内、关掉 WebGL 仍能转换、首页标题 / 1 triangle / 截断 STL 的提示、手机菜单一行）；`onpage.cjs` 改为检查图片页示例。`live-check.yml` 手动运行时可以填 `base`（比如 Cloudflare 预览地址），上线前先验分支。
+- 没做：sitemap 的 lastmod（构建时拿不到每页可靠的修改日期，写错比不写更糟）；Title / H1 没动；没加新页面（冻结到 12-29）。
+- **等 Jiayi 决定**：已排名页面正文里的 5 处小改（4 个页面各加一句指向 GLB 两页的内链、/stl-to-step/ 正文加一句开源说明）按「一次只改一处、观察 1–2 周」的规则先不上线，改好放在分支 `review-content`。
+- 德语新增的界面文字待母语审稿，见 `docs/de-review-2026-12-06.md` 末尾「Nachtrag 2026-12-12」。
+
 ## 下一步
 1. Jiayi 定品牌名并买域名 → `SITE_URL=https://域名 BRAND=名字 npm run build` → 建 GitHub 仓库，Cloudflare Pages 从仓库部署（构建命令 `npm run build`，输出目录 `dist`）。
 2. 上线后提交 sitemap 到 Search Console；按《出海网站实操手册》发布检查走一遍。

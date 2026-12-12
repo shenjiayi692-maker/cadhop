@@ -764,6 +764,7 @@
   },
   {
     "slug": "png-to-stl",
+    "sample": "gear.png",
     "kw": "png to stl",
     "title": "PNG to STL — Logo or Silhouette to Solid 3D Shape, Free",
     "h1": "Convert PNG to STL: Logo to 3D Shape",

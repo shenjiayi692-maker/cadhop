@@ -1,7 +1,7 @@
 // On-page checks (哥飞 SEO tips #12 and #17):
 // - the option panels (scale, mesh quality, format, download) are not in the static HTML of a converter page,
 //   only in a <template>; after a file is opened they are in the page and work.
-// - "No file? Try a sample" loads a sample file like a dropped one; the download button appears.
+// - "No file? Try a sample" loads a sample file like a dropped one; the download button appears (file pages and picture pages).
 module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl, near }) => {
   // the option controls themselves (and option labels that never appear in page copy) must not be in the static body;
   // page copy may legitimately explain "Mesh quality" or "Coarse", so only control markup and UI-only labels are checked
@@ -44,8 +44,21 @@ module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl,
     ok(L('sample on 3MF to STL'), `two-parts.3mf → 2 parts, STL ${s.tris} triangles, closed`);
   });
 
-  await step('no sample line on picture and generator pages', async () => {
-    for (const slug of ['/image-to-stl/', '/3d-text-generator/']) { await page.goto(BASE + slug); if (await page.$('#samples')) throw new Error('sample line on ' + slug); }
-    ok(L('no sample line on picture and generator pages'));
+  // picture pages: a sample picture opens like a dropped file (medal.png relief, gear.png outline, landscape.jpg lithophane)
+  await step('sample on picture pages', async () => {
+    let r = await sample('/image-to-stl/', 'medal.png', /100 × [\d.]+ × [\d.]+ mm/);
+    if (r.s.open || !near(r.s.size[0], 100) || r.s.size[2] < 2 || r.s.size[2] > 3.01) throw new Error('medal.png STL ' + JSON.stringify(r.s));
+    r = await sample('/png-to-stl/', 'gear.png', /80 × [\d.]+ × 3 mm/);
+    if (r.s.open || !near(r.s.size[0], 80) || !near(r.s.size[2], 3)) throw new Error('gear.png STL ' + JSON.stringify(r.s));
+    for (const slug of ['/jpg-to-stl/', '/lithophane-maker/']) {
+      r = await sample(slug, 'landscape.jpg', /\d × [\d.]+ × [\d.]+ mm/);
+      if (r.s.open || r.s.tris < 1000) throw new Error(slug + ' landscape.jpg STL ' + JSON.stringify(r.s));
+    }
+    ok(L('sample on picture pages'), 'medal.png 100 mm wide relief, gear.png 80 mm wide outline, landscape.jpg on JPG and lithophane pages; all closed solids');
+  });
+
+  await step('no sample line on generator pages', async () => {
+    for (const slug of ['/3d-text-generator/', '/3d-qr-code-generator/']) { await page.goto(BASE + slug); if (await page.$('#samples')) throw new Error('sample line on ' + slug); }
+    ok(L('no sample line on generator pages'));
   });
 };

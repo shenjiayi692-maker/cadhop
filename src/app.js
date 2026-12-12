@@ -34,6 +34,8 @@ let view = null;
 const LANG = UI[document.documentElement.lang] ? document.documentElement.lang : 'en';
 const T = UI[LANG];
 const errText = (e) => { const m = String((e && e.message) || e); for (const k in ERR) if (ERR[k].test(m)) return T[k]; return m; };
+// the same text for use inside a sentence that goes on after it ("…: {msg}. If it opens…"): no full stop of its own
+const errMsg = (e) => errText(e).replace(/[.。]\s*$/, '');
 const status = (msg, cls = '') => { const s = $('status'); s.textContent = msg; s.className = 'status ' + cls; };
 const tick = () => new Promise((r) => setTimeout(r, 30));
 // Anonymous usage count (functions/api/e.js → shared D1 "site-events"): event name, a short category and the page path.
@@ -63,7 +65,7 @@ for (const b of document.querySelectorAll('#samples [data-sample]')) b.addEventL
   try {
     const r = await fetch(b.dataset.sample); if (!r.ok) throw new Error('HTTP ' + r.status);
     await open(new File([await r.blob()], b.dataset.sample.split('/').pop()), true);
-  } catch (e) { console.error(e); status(F(T.cannotRead, { msg: errText(e) }), 'err'); }
+  } catch (e) { console.error(e); status(F(T.cannotRead, { msg: errMsg(e) }), 'err'); }
   b.disabled = false;
 });
 
@@ -103,7 +105,7 @@ async function load() {
     track(src.tag ? 'sample_ok' : 'open_ok', src.ext);
   } catch (e) {
     console.error(e); model = null;
-    status(F(T.cannotRead, { msg: errText(e) }), 'err');
+    status(F(T.cannotRead, { msg: errMsg(e) }), 'err');
     track(src.tag ? 'sample_fail' : 'open_fail', failReason(e) + ':' + src.ext);
   }
 }
@@ -121,11 +123,15 @@ function failReason(e) {
   return 'parse';
 }
 
-// Phones: the preview sits below the drop zone, often under the first screen. After a file or sample opens,
-// bring it up near the top so the user sees something happened (instant when the user prefers reduced motion).
+// After a file or sample opens, bring the preview up near the top when the visitor would otherwise miss the result:
+// on phones the preview sits below the drop zone, often under the first screen; on laptop screens (window about
+// 800–1050 px high) the preview is on screen but the download button under it is not.
+// Instant when the user prefers reduced motion.
 function revealPreview() {
   const el = $('viewer'); if (!el || el.hidden) return;
-  const top = el.getBoundingClientRect().top; if (top <= innerHeight * 0.6) return;
+  const top = el.getBoundingClientRect().top; if (top <= 12) return;
+  const btn = $('download'); const bottom = btn && btn.offsetParent ? btn.getBoundingClientRect().bottom : 0;
+  if (top <= innerHeight * 0.6 && bottom <= innerHeight - 8) return;
   const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   scrollTo({ top: scrollY + top - 12, behavior: smooth ? 'smooth' : 'auto' });
 }
@@ -311,41 +317,74 @@ function wireControls() {
       }
       status(F(T.done, { file: lastSaved }), 'ok');
       track('export_ok', (src.tag || '') + src.ext + ':' + fmt);
+      askWant(fmt);
     } catch (e) { console.error(e); status(F(T.exportFailed, { msg: errText(e) }), 'err'); track('export_fail', (src.tag || '') + src.ext + ':' + fmt); }
     btn.disabled = false;
   });
 }
 
+// ---------- "Missing something?" ----------
+// Shown once per page view, under the download button, after the first finished download. A press is counted
+// anonymously as event "want" (detail "<choice>:<format>") and nothing else is sent: no form, no e-mail, no pop-up.
+let asked = false;
+function askWant(fmt) {
+  if (asked) return; asked = true;
+  const p = document.createElement('p'); p.id = 'ask'; p.className = 'ask';
+  const lead = document.createElement('span'); lead.textContent = T.askLead; p.append(lead);
+  const choices = [['batch', T.askBatch]]; if (fmt === 'step') choices.push(['surfaces', T.askSurfaces]);
+  for (const [k, label] of choices) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ghost'; b.dataset.want = k; b.textContent = label;
+    b.addEventListener('click', () => { track('want', k + ':' + fmt); p.textContent = T.askThanks; });
+    p.append(' ', b);
+  }
+  $('controls').after(p);
+}
+
 // ---------- viewer ----------
+// The 3D preview needs WebGL. Some browsers have none (old graphics drivers, remote desktops, locked-down work
+// computers); three.js then throws while creating the renderer. Reading and converting a file does not need WebGL,
+// so in that case the page shows a note in place of the preview and keeps the size line, the formats and the download.
+let noGL = false;
+function makeView(el) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  el.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 1e7);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
+  const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(1, 2, 3); camera.add(d); scene.add(camera);
+  const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+  const resize = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  new ResizeObserver(resize).observe(el); resize();
+  const loop = () => { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }; loop();
+  const v = { scene, camera, controls, holder: new THREE.Group() }; scene.add(v.holder);
+  return v;
+}
 function show(obj, keepCamera = false) {
   ensureControls();
-  $('viewer').hidden = false; $('info').hidden = false; $('controls').hidden = false;
+  const el = $('viewer');
+  el.hidden = false; $('info').hidden = false; $('controls').hidden = false;
   $('reliefWrap').hidden = !IMG.includes(src.ext);
-  if (!view) {
-    const el = $('viewer');
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    el.appendChild(renderer.domElement);
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 1e7);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 2.2));
-    const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(1, 2, 3); camera.add(d); scene.add(camera);
-    const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
-    const resize = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
-    new ResizeObserver(resize).observe(el); resize();
-    const loop = () => { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }; loop();
-    view = { scene, camera, controls, holder: new THREE.Group() }; scene.add(view.holder);
+  if (!view && !noGL) {
+    try { view = makeView(el); } catch (e) {
+      console.warn(e); noGL = true;
+      el.classList.add('nogl'); el.textContent = T.noPreview;
+      // counted once per page view, apart from failed opens: the file itself was read
+      track('nogl', src.ext === 'gen' ? 'gen:' + GEN : (src.tag || '') + src.ext);
+    }
   }
-  view.holder.clear(); view.holder.add(obj);
-  // CAD and STL are usually Z-up; glTF is Y-up. Show Z-up files standing upright.
-  view.holder.rotation.x = ['glb', 'gltf', 'obj'].includes(src.ext) ? 0 : -Math.PI / 2;
-  view.holder.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(view.holder), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
+  if (view) {
+    view.holder.clear(); view.holder.add(obj);
+    // CAD and STL are usually Z-up; glTF is Y-up. Show Z-up files standing upright.
+    view.holder.rotation.x = ['glb', 'gltf', 'obj'].includes(src.ext) ? 0 : -Math.PI / 2;
+    view.holder.updateMatrixWorld(true);
+  }
   if (addon) { try { addon.update(obj, src); } catch (e) { console.error(e); } }
-  if (keepCamera) { fillFormats(); info(); return; }
-  view.controls.target.copy(c); view.camera.position.copy(c).add(new THREE.Vector3(r * 1.8, r * 1.4, r * 2.3)); view.camera.near = r / 1000; view.camera.far = r * 100; view.camera.updateProjectionMatrix();
   fillFormats();
   info();
+  if (!view || keepCamera) return;
+  const box = new THREE.Box3().setFromObject(view.holder), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
+  view.controls.target.copy(c); view.camera.position.copy(c).add(new THREE.Vector3(r * 1.8, r * 1.4, r * 2.3)); view.camera.near = r / 1000; view.camera.far = r * 100; view.camera.updateProjectionMatrix();
 }
 
 function stats(obj) {
@@ -372,7 +411,7 @@ function info() {
   const f = (n) => (n * k).toLocaleString(T.locale, { maximumSignificantDigits: 6 });
   const format = $('format').value;
   const unit = format === 'stl' ? T.unitStl : format === 'glb' ? T.unitM : ['step', '3mf'].includes(format) ? T.unitMm : T.unitNone;
-  $('info').innerHTML = `${T.size}: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString(T.locale)}</b> ${T.triangles} · <b>${parts}</b> ${parts === 1 ? T.part : T.parts}`;
+  $('info').innerHTML = `${T.size}: <b>${f(s.x)} × ${f(s.y)} × ${f(s.z)}</b> ${unit} · <b>${tris.toLocaleString(T.locale)}</b> ${tris === 1 ? T.triangle : T.triangles} · <b>${parts}</b> ${parts === 1 ? T.part : T.parts}`;
 }
 
 function fillFormats() {

@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: '37 1 * * *'   # 01:37 UTC = 09:37 Beijing time, every day
   workflow_dispatch:
+    inputs:
+      base:
+        description: 'Site to check (leave empty for https://cadhop.com; a Cloudflare preview address checks a branch before it goes live)'
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -23,4 +28,4 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node scripts/live-check.cjs
         env:
-          BASE: https://cadhop.com
+          BASE: ${{ inputs.base || 'https://cadhop.com' }}

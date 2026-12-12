@@ -4,7 +4,7 @@
 export const UI = {
   en: {
     locale: 'en-US',
-    dropTitle: 'Drop your {types} file here',
+    dropTitle: 'Drop your {types} file here', dropTitleAny: 'Drop your 3D file here',
     uploadHint: 'or click to choose · free, no limits · files stay on your computer',
     formatsLine: 'Opens {list} · no fixed file size limit (a few hundred MB usually works in a desktop browser)',
     width: 'Width (mm)', base: 'Base (mm)', relief: 'Relief height (mm)', raised: 'Raised part', dark: 'Dark areas', light: 'Light areas',
@@ -23,7 +23,7 @@ export const UI = {
     format: 'Format', download: 'Download', downloadFmt: 'Download {fmt}', openAnother: 'Open another file',
     howto: 'How to use it', questions: 'Questions', otherTools: 'Other free tools',
     sampleLead: 'No file? Try a sample:',
-    footer: 'All conversion happens in your browser. Built with <a href="https://threejs.org">three.js</a> and <a href="https://github.com/kovacsv/occt-import-js">occt-import-js</a> (Open CASCADE). <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/licenses/">Licenses</a> · Problem with a file? <a href="mailto:hello@cadhop.com?subject=%5BCadHop%20feedback%5D">hello@cadhop.com</a>',
+    footer: 'All conversion happens in your browser. Built with <a href="https://threejs.org">three.js</a> and <a href="https://github.com/kovacsv/occt-import-js">occt-import-js</a> (Open CASCADE). The STL to STEP writer is <a href="https://github.com/shenjiayi692-maker/stl-to-step">open source</a>. <a href="/privacy/">Privacy</a> · <a href="/impressum/">Impressum</a> · <a href="/licenses/">Licenses</a> · Problem with a file? <a href="mailto:hello@cadhop.com?subject=%5BCadHop%20feedback%5D">hello@cadhop.com</a>',
     ogAlt: '{brand}: free STEP, STL, 3MF, OBJ and GLB converter that runs in your browser',
     otherLang: 'Deutsch',
     unsupported: '.{ext} files are not supported. Try STEP, STP, IGES, STL, 3MF, OBJ, GLB, or a PNG/JPG picture.',
@@ -33,15 +33,21 @@ export const UI = {
     readingCad: 'Reading the CAD file…', engine: 'Loading the CAD engine (about 7 MB, only the first time)…',
     meshing: 'Turning the solid into a mesh… (large files can take a while; the page stays usable)',
     size: 'Estimated export size', unitStl: 'mm (slicer interpretation)', unitM: 'm', unitMm: 'mm', unitNone: 'units',
-    triangles: 'triangles', part: 'part', parts: 'parts',
+    triangle: 'triangle', triangles: 'triangles', part: 'part', parts: 'parts',
+    noPreview: 'This browser cannot show the 3D preview (WebGL is switched off or not available). Your file was still read: check the size below and download the converted file.',
+    askLead: 'Missing something?', askBatch: 'I need to convert many files at once', askSurfaces: 'I need STEP with smooth, editable surfaces',
+    askThanks: 'Thanks, noted. Only the press of the button was counted; nothing else was sent.',
     writing: 'Writing {fmt}…', done: 'Done — {file} is in your downloads.', exportFailed: 'Export failed: {msg}',
     tooMany: 'more than 300,000 triangles — simplify the mesh first', engineFailed: 'CAD engine failed to load',
     noSolids: 'no solids or surfaces found', tooSmall: 'image too small',
     noShape: 'no shape found in the picture. Move the threshold or tick Invert',
+    broken: 'the file looks incomplete or damaged (it may not have finished downloading or saving)',
+    badImage: 'the picture could not be decoded (try saving it again as PNG or JPG)',
+    memory: 'the browser ran out of memory for this file (close other tabs or try a desktop computer)',
   },
   de: {
     locale: 'de-DE',
-    dropTitle: 'Datei hier ablegen ({types})',
+    dropTitle: 'Datei hier ablegen ({types})', dropTitleAny: '3D-Datei hier ablegen',
     uploadHint: 'Oder klicken Sie hier, um eine Datei auszuwählen. Ihre Datei bleibt auf Ihrem Gerät.',
     formatsLine: 'Öffnet {list} · keine feste Größenbeschränkung (einige hundert MB funktionieren im Browser am Computer meist problemlos)',
     width: 'Breite (mm)', base: 'Grundstärke (mm)', relief: 'Reliefhöhe (mm)', raised: 'Erhabene Bereiche', dark: 'Dunkle Bereiche', light: 'Helle Bereiche',
@@ -60,7 +66,7 @@ export const UI = {
     format: 'Zielformat', download: 'Herunterladen', downloadFmt: '{fmt} herunterladen', openAnother: 'Andere Datei öffnen',
     howto: 'So funktioniert es', questions: 'Häufige Fragen', otherTools: 'Weitere kostenlose Tools',
     sampleLead: 'Keine Datei? Beispiel ausprobieren:',
-    footer: 'Die Umwandlung erfolgt direkt in Ihrem Browser. Technische Grundlage: <a href="https://threejs.org">three.js</a> und <a href="https://github.com/kovacsv/occt-import-js">occt-import-js</a> (Open CASCADE). <a href="/impressum/">Impressum</a> · <a href="/privacy/">Datenschutz (auf Englisch)</a> · <a href="/licenses/">Lizenzen</a> · Probleme mit einer Datei? Schreiben Sie an <a href="mailto:hello@cadhop.com?subject=%5BCadHop%20Feedback%5D">hello@cadhop.com</a>.',
+    footer: 'Die Umwandlung erfolgt direkt in Ihrem Browser. Technische Grundlage: <a href="https://threejs.org">three.js</a> und <a href="https://github.com/kovacsv/occt-import-js">occt-import-js</a> (Open CASCADE). Der STEP-Export für Dreiecksnetze ist <a href="https://github.com/shenjiayi692-maker/stl-to-step">Open Source</a>. <a href="/impressum/">Impressum</a> · <a href="/privacy/">Datenschutz (auf Englisch)</a> · <a href="/licenses/">Lizenzen</a> · Probleme mit einer Datei? Schreiben Sie an <a href="mailto:hello@cadhop.com?subject=%5BCadHop%20Feedback%5D">hello@cadhop.com</a>.',
     ogAlt: '{brand}: STEP, STL, 3MF, OBJ und GLB kostenlos im Browser umwandeln',
     otherLang: 'English',
     unsupported: 'Dateien mit der Endung .{ext} werden nicht unterstützt. Wählen Sie eine 3D-Datei (STEP/STP, IGES/IGS, BREP, STL, 3MF, OBJ, GLB/glTF) oder ein PNG- oder JPG-Bild.',
@@ -70,15 +76,23 @@ export const UI = {
     readingCad: 'CAD-Datei wird eingelesen …', engine: 'CAD-Modul wird geladen (ca. 7 MB) …',
     meshing: 'Dreiecksnetz wird erstellt … Bei großen Modellen kann das etwas dauern.',
     size: 'Voraussichtliche Abmessungen nach dem Export', unitStl: 'mm (bei STL-Import in Millimetern)', unitM: 'm', unitMm: 'mm', unitNone: 'Einheiten',
-    triangles: 'Dreiecke', part: 'Teil', parts: 'Teile',
+    triangle: 'Dreieck', triangles: 'Dreiecke', part: 'Teil', parts: 'Teile',
+    noPreview: 'Dieser Browser kann die 3D-Vorschau nicht anzeigen (WebGL ist deaktiviert oder nicht verfügbar). Ihre Datei wurde trotzdem eingelesen: Prüfen Sie unten die Abmessungen und laden Sie die umgewandelte Datei herunter.',
+    askLead: 'Fehlt Ihnen etwas?', askBatch: 'Ich möchte viele Dateien auf einmal umwandeln', askSurfaces: 'Ich brauche STEP mit glatten, bearbeitbaren Flächen',
+    askThanks: 'Danke, das ist notiert. Gezählt wurde nur der Klick; sonst wurde nichts gesendet.',
     writing: '{fmt}-Datei wird erstellt …', done: 'Download gestartet: {file}', exportFailed: 'Export fehlgeschlagen: {msg}',
     tooMany: 'Das Modell enthält mehr als 300.000 Dreiecke. Vereinfachen Sie das Netz und versuchen Sie es erneut.', engineFailed: 'Das CAD-Modul konnte nicht geladen werden',
     noSolids: 'Die Datei enthält keine lesbaren Volumenkörper oder Flächen', tooSmall: 'Bild zu klein',
     noShape: 'keine Form im Bild gefunden. Schwelle verschieben oder „Umkehren“ ankreuzen',
+    broken: 'Die Datei ist offenbar unvollständig oder beschädigt (möglicherweise wurde sie nicht vollständig heruntergeladen oder gespeichert)',
+    badImage: 'Das Bild konnte nicht gelesen werden (speichern Sie es erneut als PNG oder JPG)',
+    memory: 'Dem Browser ist bei dieser Datei der Arbeitsspeicher ausgegangen (schließen Sie andere Tabs oder versuchen Sie es an einem Computer)',
   },
 };
 
 // fill "{name}" placeholders
 export const fmt = (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 // error messages raised in English inside the tools, shown in the page language
-export const ERR = { tooMany: /more than 300,000 triangles/, engineFailed: /CAD engine failed to load/, noSolids: /no solids or surfaces found/, tooSmall: /image too small/, noShape: /no shape found/ };
+// broken / badImage / memory: the browser's own technical messages for a cut-off file, an unreadable picture and a file too big for memory
+export const ERR = { tooMany: /more than 300,000 triangles/, engineFailed: /CAD engine failed to load/, noSolids: /no solids or surfaces found/, tooSmall: /image too small/, noShape: /no shape found/,
+  broken: /outside the bounds|out of bounds|invalid typed array length|unexpected end of/i, badImage: /could not be decoded|image.*decod/i, memory: /array buffer allocation failed|out of memory|invalid (array|string) length|\boom\b/i };
