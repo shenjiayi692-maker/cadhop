@@ -66,6 +66,12 @@ module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl,
       await p2.goto(BASE + '/stl-viewer/'); await p2.setInputFiles('#file', f2);
       await p2.waitForFunction(() => /err/.test(document.querySelector('#status').className), null, { timeout: 30000 });
       st = await p2.textContent('#status');
+      // an empty file: also a plain message, no browser error text
+      const f3 = path.join(out, 'empty.stl'); fs.writeFileSync(f3, Buffer.alloc(0));
+      await p2.goto(BASE + '/stl-viewer/'); await p2.setInputFiles('#file', f3);
+      await p2.waitForFunction(() => /err/.test(document.querySelector('#status').className), null, { timeout: 30000 });
+      const st0 = await p2.textContent('#status');
+      if (/DataView|RangeError|TypeError|undefined|\.\./.test(st0)) throw new Error('empty file status: ' + st0);
     } finally { await p2.close(); }
     if (!/incomplete or damaged/.test(st) || /\.\./.test(st) || /DataView|RangeError/.test(st)) throw new Error('status: ' + st);
     ok(L('texts: home drop box, one triangle, cut-off STL'), '"Drop your 3D file here"; "1 triangle"; cut-off STL: plain message');
