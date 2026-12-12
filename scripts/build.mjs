@@ -89,7 +89,7 @@ for (const [key, v] of versions) if (!v.en) throw new Error(`"pair": "${key}" ha
 // who runs the site: one Organization and one WebSite entity on every page; each page's WebApplication points to them by @id
 const ORG_ID = `${SITE}/#organization`, SITE_ID = `${SITE}/#website`;
 const ORG = { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE}/`, logo: `${SITE}/favicon.svg`, email: 'hello@cadhop.com',
-  founder: { '@type': 'Person', name: 'Jiayi Shen' }, sameAs: ['https://github.com/shenjiayi692-maker/stl-to-step', 'https://www.saashub.com/cadhop'] };
+  founder: { '@type': 'Person', name: 'Jiayi' }, sameAs: ['https://github.com/shenjiayi692-maker/stl-to-step', 'https://www.saashub.com/cadhop'] };
 const WEBSITE = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE_ID, name: BRAND, url: `${SITE}/`, publisher: { '@id': ORG_ID } };
 
 for (const p of pages) {
