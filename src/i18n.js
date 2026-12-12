@@ -44,6 +44,7 @@ export const UI = {
     broken: 'the file looks incomplete or damaged (it may not have finished downloading or saving)',
     badImage: 'the picture could not be decoded (try saving it again as PNG or JPG)',
     memory: 'the browser ran out of memory for this file (close other tabs or try a desktop computer)',
+    allHidden: 'all parts are hidden — show at least one part to download',
   },
   de: {
     locale: 'de-DE',
@@ -87,6 +88,7 @@ export const UI = {
     broken: 'Die Datei ist offenbar unvollständig oder beschädigt (möglicherweise wurde sie nicht vollständig heruntergeladen oder gespeichert)',
     badImage: 'Das Bild konnte nicht gelesen werden (speichern Sie es erneut als PNG oder JPG)',
     memory: 'Dem Browser ist bei dieser Datei der Arbeitsspeicher ausgegangen (schließen Sie andere Tabs oder versuchen Sie es an einem Computer)',
+    allHidden: 'Alle Teile sind ausgeblendet. Blenden Sie mindestens ein Teil ein, um etwas herunterzuladen',
   },
 };
 
@@ -95,4 +97,5 @@ export const fmt = (s, vars = {}) => s.replace(/\{(\w+)\}/g, (_, k) => (k in var
 // error messages raised in English inside the tools, shown in the page language
 // broken / badImage / memory: the browser's own technical messages for a cut-off file, an unreadable picture and a file too big for memory
 export const ERR = { tooMany: /more than 300,000 triangles/, engineFailed: /CAD engine failed to load/, noSolids: /no solids or surfaces found/, tooSmall: /image too small/, noShape: /no shape found/,
-  broken: /outside the bounds|out of bounds|invalid typed array length|unexpected end of/i, badImage: /could not be decoded|image.*decod/i, memory: /array buffer allocation failed|out of memory|invalid (array|string) length|\boom\b/i };
+  broken: /outside the bounds|out of bounds|invalid typed array length|unexpected end of/i, badImage: /could not be decoded|image.*decod/i, memory: /array buffer allocation failed|out of memory|invalid (array|string) length|\boom\b/i,
+  allHidden: /all parts are hidden/ };
