@@ -102,7 +102,8 @@
 - ✅ 页脚加一句「STL 转 STEP 的写出器是开源的」，链到 github.com/shenjiayi692-maker/stl-to-step（英德各一条）。
 - ✅ 需求测试：第一次下载成功后，在下载按钮下面出现一行「Missing something?」＋按钮（批量转换；导出 STEP 时多一个「要可编辑曲面的 STEP」）。点一下只记一条匿名 `want` 事件（detail = `batch:<格式>` / `surfaces:<格式>`），没有表单、邮箱、弹窗。隐私页同步加了一句。**看数**：`SELECT day, page, detail, n FROM counts WHERE site='cadhop.com' AND event IN ('want','nogl') ORDER BY day DESC`。
 - ✅ 每日线上检查：新增 `scripts/checks/review-fixes.cjs`（1280×900 下载按钮在屏内、关掉 WebGL 仍能转换、首页标题 / 1 triangle / 截断 STL 的提示、手机菜单一行）；`onpage.cjs` 改为检查图片页示例。`live-check.yml` 手动运行时可以填 `base`（比如 Cloudflare 预览地址），上线前先验分支。
-- 没做：sitemap 的 lastmod（构建时拿不到每页可靠的修改日期，写错比不写更糟）；Title / H1 没动；没加新页面（冻结到 12-29）。
+- ✅ sitemap 加了 `<lastmod>`：`src/updated.json` 记每页正文（pages.json / pages.d 里那一条）最后改动的日期和内容哈希，初始日期取自 git 历史。**以后改了某页的文字，跑一次 `node scripts/stamp-updated.mjs` 再提交**；忘了也不会写出过旧的日期（哈希对不上时构建用当天日期并打一条 warning）。隐私页不带日期。
+- 没做：Title / H1 没动；没加新页面（冻结到 12-29）。
 - **等 Jiayi 决定**：已排名页面正文里的 5 处小改（4 个页面各加一句指向 GLB 两页的内链、/stl-to-step/ 正文加一句开源说明）按「一次只改一处、观察 1–2 周」的规则先不上线，改好放在分支 `review-content`。
 - 德语新增的界面文字待母语审稿，见 `docs/de-review-2026-12-06.md` 末尾「Nachtrag 2026-12-12」。
 

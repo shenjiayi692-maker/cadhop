@@ -3,6 +3,7 @@
 //   was on screen but the button under it was not, and nothing scrolled);
 // - a browser without WebGL still reads and converts: a note replaces the 3D preview, the size line and the download work;
 // - the home page drop box does not name only three formats; one triangle is "1 triangle"; a cut-off STL gets a plain message;
+// - the sitemap gives a last-changed date for every tool page;
 // - phone: the menu stays on one line.
 module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl, near, fs, path, out }) => {
   const desktop = (page.viewportSize() || {}).width >= 768;
@@ -37,6 +38,15 @@ module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl,
       if (s.open || !near(s.size[0], 40, 0.1) || !near(s.size[1], 20, 0.1) || !near(s.size[2], 30, 0.1)) throw new Error('STL ' + JSON.stringify(s));
       ok(L('no WebGL: file still converts'), `note shown, size line shown, closed STL ${s.size.join(' × ')} mm`);
     } finally { await p2.close(); }
+  });
+
+  if (desktop) await step('sitemap: last-changed dates', async () => {
+    const sm = await (await page.request.get(BASE + '/sitemap.xml')).text();
+    const urls = sm.match(/<url>.*?<\/url>/g) || []; const dates = urls.map((u) => (u.match(/<lastmod>([^<]+)/) || [])[1]).filter(Boolean);
+    const today = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+    const wrong = dates.filter((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d) || d > today || d < '2026-11-01');
+    if (dates.length < urls.length - 1 || wrong.length) throw new Error(`${dates.length} of ${urls.length} URLs have a date; wrong: ${wrong.join(', ') || 'none'}`);
+    ok(L('sitemap: last-changed dates'), `${dates.length} of ${urls.length} URLs, newest ${dates.slice().sort().pop()}`);
   });
 
   if (desktop) await step('texts: home drop box, one triangle, cut-off STL', async () => {

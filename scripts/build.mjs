@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { UI, fmt } from '../src/i18n.js';
+import { entryHash } from './entry-hash.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const NOINDEX = process.env.NOINDEX === '1';
@@ -14,6 +15,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const pagesD = path.join(src, 'pages.d');
 const pages = [JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8')),
   ...(fs.existsSync(pagesD) ? fs.readdirSync(pagesD).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(pagesD, f), 'utf8'))) : [])].flat();
+// hashes of the entries exactly as read, before anything below touches them (for <lastmod>, see the sitemap)
+const entryHashes = new Map(pages.map((p) => [p.slug, entryHash(p)]));
 // tool modules: src/gen/<name>.js (generator pages: "gen": name; panels on file pages: "addon": name)
 const genDir = path.join(src, 'gen');
 const genFiles = fs.existsSync(genDir) ? fs.readdirSync(genDir).filter((f) => f.endsWith('.js')).sort() : [];
@@ -142,7 +145,13 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisall
 fs.mkdirSync(path.join(dist, 'impressum'), { recursive: true });
 fs.writeFileSync(path.join(dist, 'impressum/index.html'), `<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Impressum | ${esc(BRAND)}</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${SITE}/impressum/"><link rel="stylesheet" href="/styles.css"><header class="top"><a class="brand" href="/de/">${esc(BRAND)}</a></header><main><h1>Impressum</h1><h2>Anbieter</h2><p>Jiayi Shen</p><h2>Kontakt</h2><p>E-Mail: <a href="mailto:hello@cadhop.com">hello@cadhop.com</a></p><p>${esc(BRAND)} ist ein kostenloses Werkzeug ohne Anmeldung. Alle Dateien werden in Ihrem Browser verarbeitet und nicht hochgeladen.</p><h2 lang="en">Legal notice (English)</h2><p lang="en">Operator: Jiayi Shen. Contact: <a href="mailto:hello@cadhop.com">hello@cadhop.com</a>.</p></main><footer><p><a href="/de/">Zurück zum Konverter</a> · <a href="/">Back to the converter</a></p></footer></html>`);
 
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${url(p)}</loc></url>`).join('')}<url><loc>${SITE}/privacy/</loc></url></urlset>\n`);
+// <lastmod>: src/updated.json holds, per page, the day its entry in src/pages.json / src/pages.d last changed, and a hash of that entry.
+// After changing a page's text run `node scripts/stamp-updated.mjs` and commit the file. If that was forgotten, the hash no longer
+// matches and the page gets today's date here (it did change, and this build publishes it), so the sitemap never claims an older date.
+const updated = JSON.parse(fs.readFileSync(path.join(src, 'updated.json'), 'utf8'));
+const today = new Date().toISOString().slice(0, 10);
+const lastmod = (p) => { const u = updated[p.slug]; if (u && u.hash === entryHashes.get(p.slug)) return u.date; console.warn(`warning: ${p.slug || '/'}: changed since src/updated.json was stamped; sitemap uses ${today}. Run: node scripts/stamp-updated.mjs`); return today; };
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${url(p)}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join('')}<url><loc>${SITE}/privacy/</loc></url></urlset>\n`);
 // Cache busting: our own scripts and styles are requested with ?v=<content hash>, so a visitor never gets
 // a new page with an old cached script (Cloudflare adds a browser cache time to them).
 {
