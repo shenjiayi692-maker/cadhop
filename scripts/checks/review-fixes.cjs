@@ -50,8 +50,13 @@ module.exports = async ({ page, BASE, step, ok, L, loaded, shown, download, stl,
     // the same file cut off in the middle of the triangle, with a header that promises 1,000 triangles
     const cut = Buffer.from(one.subarray(0, 100)); cut.writeUInt32LE(1000, 80);
     const f2 = path.join(out, 'cut.stl'); fs.writeFileSync(f2, cut);
-    await page.goto(BASE + '/stl-viewer/'); await page.setInputFiles('#file', f2); await loaded();
-    const st = await page.textContent('#status');
+    // on a page of its own: the app also writes the raw error to the console on purpose, and the main page counts console errors as failures
+    const p2 = await page.context().newPage(); let st;
+    try {
+      await p2.goto(BASE + '/stl-viewer/'); await p2.setInputFiles('#file', f2);
+      await p2.waitForFunction(() => /err/.test(document.querySelector('#status').className), null, { timeout: 30000 });
+      st = await p2.textContent('#status');
+    } finally { await p2.close(); }
     if (!/incomplete or damaged/.test(st) || /\.\./.test(st) || /DataView|RangeError/.test(st)) throw new Error('status: ' + st);
     ok(L('texts: home drop box, one triangle, cut-off STL'), '"Drop your 3D file here"; "1 triangle"; cut-off STL: plain message');
   });
