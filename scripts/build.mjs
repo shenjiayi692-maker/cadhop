@@ -28,6 +28,8 @@ const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
 // optional page fields: "h2": { "howto": "...", "faq": "..." } replaces the standard headings;
 // "sections": [{ "h2": "...", "html": "..." }] adds info blocks between "How to use it" and the FAQ (html is inserted as is)
 const SECTION_TAGS = new Set(['p', 'ul', 'li', 'strong', 'em', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'a']);
+// The only outside addresses a page body may link to: our own open-source code.
+const OWN_LINKS = ['https://github.com/shenjiayi692-maker/stl-to-step'];
 for (const p of pages) {
   if (p.h2 !== undefined && (typeof p.h2 !== 'object' || Object.keys(p.h2).some((k) => !['howto', 'faq'].includes(k)))) console.warn(`warning: ${p.slug || '/'}: "h2" takes only "howto" and "faq"`);
   if (p.sections === undefined) continue;
@@ -37,7 +39,7 @@ for (const p of pages) {
     for (const [, tag, attrs] of x.html.matchAll(/<\s*([a-zA-Z][\w-]*)([^>]*)>/g)) {
       const t = tag.toLowerCase();
       if (!SECTION_TAGS.has(t)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] uses <${t}> (allowed: ${[...SECTION_TAGS].join(', ')})`);
-      else if (t === 'a' && !/^\s*$/.test(attrs) && !/\shref="\/(?!\/)[^"]*"/.test(attrs)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] link must be internal (href="/..."): <a${attrs}>`);
+      else if (t === 'a' && !/^\s*$/.test(attrs) && !/\shref="\/(?!\/)[^"]*"/.test(attrs) && !OWN_LINKS.some((u) => attrs === ` href="${u}"`)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] link must be internal (href="/..."): <a${attrs}>`);
     }
   });
 }
