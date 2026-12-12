@@ -722,7 +722,7 @@ hello@cadhop.com
 | 1 | https://github.com/mlightcad/awesome-cad （263 star） | 🔄 CAD File Converters & Interoperability（放在 mesh2cad 后面） | 2026-12-08 | 收：11-29 一天合并了 #28～#36；README 末尾有 Contributing 和收录标准 | 有 mesh2cad（Python，从简单零件的网格**拟合出真曲面** STEP），和我们不一样：我们是零依赖 JS、每个三角面一个平面。ViewStep3D（浏览器 STEP 查看器）在别的分类 | **最合适**。标准里「最好超过 100 star」写明只是参考 |
 | 2 | https://github.com/awelist/awesome-mechanical-engineering （79 star） | Open-Source Tools（放最后） | 2026-12-07 | 收：11-26 合并了 #45（就是 mesh2cad）；有 CONTRIBUTING.md 和必须填完的 PR 模板 | 有 mesh2cad（同上，做法不同） | 合适，但要求严：一个 PR 只加一项、必须声明「我是作者」、会看成熟度和独立评价 |
 | 3 | https://github.com/delftopenhardware/awesome-open-hardware （1,151 star） | Design Tools → Mechanical and Electrical（放最后，按字母也正好在最后） | 2026-11-30 | 收：11-30 合并了 4 个外部 PR（含 mesh2cad）；contributing.md 让你直接在网页上点铅笔改 | 有 mesh2cad（同上） | 合适：开源硬件常要把 STL 零件给只认 STEP 的 CAD 用 |
-| 4 | https://github.com/CameronBrooks11/awesome-computational-design （4 star，也发布成 GitHub Pages 网站） | Meshing & mesh processing（按字母放在 MeshLab 和 trimesh 之间） | 2026-11-11 | 收：README 写明欢迎 PR；收录三条全要满足：开源许可、**以软件形式发布（有包或发布版本或安装说明）**、近两年有维护 | 没有 STL→STEP 类 | 合适，**但要先发 npm 或建 Release**，否则不满足第二条 |
+| 4 | https://github.com/CameronBrooks11/awesome-computational-design （4 star，也发布成 GitHub Pages 网站） | Meshing & mesh processing（按字母放在 MeshLab 和 trimesh 之间） | 2026-11-11 | 收：README 写明欢迎 PR；收录三条全要满足：开源许可、**以软件形式发布（有包或发布版本或安装说明）**、近两年有维护 | 没有 STL→STEP 类 | 合适；Release v0.1.0 已建（12-12），第二条已满足 |
 | 5 | https://github.com/anlijun/awesome-CAE-software （35 star，中英两版） | Tools and Utilities（表格，「文件转换、数据交换」） | 2026-11-27 | 收：9～11 月合并了 #1、#3、#4、#6，都是外部贡献；没有单独的贡献说明 | 没有 | 一般：这个清单偏仿真（CAE），三角面 STEP 对仿真用处有限。中英两个 README 都要加一行 |
 | 6 | https://github.com/syntaxslicer/3d-print-toolbox （5 star，有搜索网页 syntaxslicer.github.io） | 🩹 Mesh Repair & Reverse Engineering（category id `files`，ImageToStl、Online 3D Viewer 都在这一类） | 2026-10-31 | 有 CONTRIBUTING.md（改 tools.json、跑脚本生成 README）；**还没合并过任何外部 PR** | 有 ImageToStl、Online 3D Viewer、iamRapid（同类网站） | 这个是给 **CadHop 网站本身**的（它收网站，不只收开源库）。很小、很新，维护者邮箱是 konvertix.de（可能也是做转换的），优先级最低 |
 
@@ -805,7 +805,7 @@ Relationship: Creator / Owner / Maintainer.
 Open hardware projects often publish parts only as STL, while collaborators' CAD tools work with STEP. stl-to-step (MIT, no dependencies, runs in Node.js and browsers) writes an STL as a STEP AP214 file. It is honest about its limits: each triangle becomes a flat face, so it is useful for fitting and referencing parts, not for editing features. I am the author.
 ```
 
-#### 1.4 awesome-computational-design（CameronBrooks11）——草稿（npm 或 Release 之后）
+#### 1.4 awesome-computational-design（CameronBrooks11）——草稿（Release 已建，12-12）
 
 在「Meshing & mesh processing」按字母插在 MeshLab 和 trimesh 之间（这个清单用长破折号、小写开头、句末不加句号）：
 
@@ -821,7 +821,7 @@ Adds stl-to-step to "Meshing & mesh processing".
 
 Inclusion criteria:
 1. Licence: MIT (LICENSE file in the repository).
-2. Distributed as software: published on npm as `stl-to-step` with install and API docs in the README.   <- 发 npm 之后才能这么写；没发就改成 "tagged release v0.1.0 with install instructions"
+2. Distributed as software: published on npm as `stl-to-step` with install and API docs in the README.   <- npm 还没发，提交时用这句：tagged release v0.1.0 with install instructions in the README
 3. Maintained: first release December 2026.
 
 It converts a triangle mesh to STEP for CAD tools that only read STEP; the README documents that the result is faceted (no surface fitting). Disclosure: I am the author.
