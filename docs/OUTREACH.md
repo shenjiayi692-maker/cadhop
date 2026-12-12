@@ -733,7 +733,7 @@ hello@cadhop.com
 - qd-cae/awesome-CAE：最后更新 2024-08，超过一年 → 不投。
 - CadQuery/awesome-cadquery（只收 CadQuery 相关）、awesome-threejs / awesome-webgl（我们的包不用 three.js、不用 WebGL）、zishun/awesome-geometry-processing（偏论文，没有贡献说明）→ 不对口。
 
-#### 1.1 awesome-cad（mlightcad）——草稿
+#### 1.1 awesome-cad（mlightcad）——✅ 12-12 已提交 PR #51（Key Features 第 4 条加了「no CAD application needed」，对应他们的质量要求）
 
 插在「🔄 CAD File Converters & Interoperability」一节 mesh2cad 条目后面（格式照抄现有条目：四级标题 + star 徽章、单独一行裸链接、一句介绍、3～6 条技术要点）：
 
@@ -790,7 +790,7 @@ Additional information:
 Relationship: Creator / Owner / Maintainer.
 ```
 
-#### 1.3 awesome-open-hardware（Delft Open Hardware）——草稿
+#### 1.3 awesome-open-hardware（Delft Open Hardware）——✅ 12-12 已提交 PR #53（放在 PCB TraceMill 后面，即该分类最后）
 
 按他们的说明：在 README 页面点铅笔 → 在「Design Tools → Mechanical and Electrical」最后加一行 → 「Add an optional extended description」写理由 → Propose changes。
 
