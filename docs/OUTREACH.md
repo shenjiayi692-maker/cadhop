@@ -888,6 +888,8 @@ Adds CadHop to "Mesh Repair & Reverse Engineering" next to ImageToStl and Online
 
 ### 2. Printables / 模型站：3 个真模型的计划
 
+> **12-13 暂停**：Jiayi 没有 3D 打印机。只放效果图既不符合「图片 100% 准确」的精神，效果也差，所以先不发。12-13 已在 Prusa 账号上同意 Printables 条款，账号可用。以后能打印（自己买、朋友或创客空间帮忙）再按下面的方案做。
+
 #### 各站规则（12-12 核对）
 
 | 站 | 读到的规则 | 结论 |
