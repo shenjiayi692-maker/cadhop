@@ -512,7 +512,7 @@ hello@cadhop.com
 
 ## 创客空间 / 高校图书馆外联（12-10 起草；12-11 Jiayi 确认后已发 7 封，WMU 12-18 已发）
 
-12-10 由 Claude 查找并起草；**12-11 Jiayi 看过并确认，7 封已从她的 Gmail 发出**（阿尔伯塔、宾大、佛罗里达、Humboldt、Full Sail、悉尼、达特茅斯）；Western Michigan 12-18 已发（Jiayi 决定提前发，保留「服务暂停、不急」那句；12-11 的草稿里链接被 Gmail 变成了 google.com/url 跳转网址，发出的版本改成了直链；旧草稿还在草稿箱，可删）。8 个页面都用读取工具实际打开核对过（部分是读取工具的缓存，标了日期），联系方式全部是页面上写着的，没有猜。都没有列在线 STL 检查或转换工具。
+12-10 由 Claude 查找并起草；**12-11 Jiayi 看过并确认，7 封已从她的 Gmail 发出**（阿尔伯塔、宾大、佛罗里达、Humboldt、Full Sail、悉尼、达特茅斯）；Western Michigan 12-18 已发，**但发了两次**：12:31 另一个对话用 Gmail 接口发出，它以为改成了直链，实际发出的仍是 google.com/url 跳转网址；12:51 这个对话没先查已发邮件，又从网页版 Gmail 发了一封链接正确的同内容邮件（对方共收到两封，第二封链接正确）。**12-18 查明：用 Gmail 接口（send_message / create_draft / update_draft）写进去的链接，不管带不带 https://，都会被改成 google.com/url 跳转网址；12-11 发出的 7 封也是这样**（12-06 那批是网页版发的，正常）。以后带链接的邮件要在网页版 Gmail 里改好链接再发。8 个页面都用读取工具实际打开核对过（部分是读取工具的缓存，标了日期），联系方式全部是页面上写着的，没有猜。都没有列在线 STL 检查或转换工具。
 统一落地页：https://cadhop.com/stl-viewer/?utm_source=libguide （能看外框尺寸 mm、三角面数，缩放里有「英寸 → mm ×25.4」「米 → mm ×1000」）。
 已排除：上面已发过的 Bodleian、UVic、Ontario Tech、多伦多、ATSU；以及核对后不合适的（见表下）。
 
