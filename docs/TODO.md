@@ -380,3 +380,41 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 | **搜品牌名找不到** | 给 Google 和 Bing 更明确的品牌信号 | ✅ 12-12 已上线：每页加 Organization + WebSite 结构化数据（sameAs 链到 GitHub 开源仓库和 SaaSHub）；页脚加「Made by Jiayi Shen · hello@cadhop.com」（德语待母语复核）；12-12 晚 Jiayi 定「就写 Jiayi」，页脚和结构化数据改成 Made by Jiayi / Erstellt von Jiayi（Impressum 按法律要求仍写全名）；用 IndexNow 把 25 个页面报给 Bing 等（返回 200）。品牌搜索一般要等外链和时间，1 月再看。12-13 线上核对：页脚、结构化数据 founder「Jiayi」、Impressum 全名都正确；5 个 12-12 改过的页面补了更新日期（sitemap 用 12-12），线上检查通过 |
 | **德语有苗头** | 再做两个德语页，冻结期后先上一个看数据 | ✅ 已做好放在 GitHub 分支 de-pages（/de/obj-to-stl/、/de/step-file-viewer/ 含德语零件面板，26 页构建、线上检查 0 失败），**未上线**；德语句子在 de-review 文档末尾等母语复核；12-29 冻结期复查会决定先上哪一个 |
 | **Impressum 没有邮寄地址** | 免费阶段不急；开始收费前要补「可送达的地址」。办法：用德国或欧盟的虚拟办公室/代收地址服务（有月费），或用自己的真实地址；**不能编造地址**。收费前请懂德国规定的人确认 | 等 Jiayi 决定，已加进 1-14 收费判断的检查项 |
+
+## 2026-12-19 评估：要不要加 Gridfinity 生成器页（只评估，未改代码）
+
+起因：哥飞 12-18 文章，第四届上站 Hackathon 第 2 名做的是 gridfinity stl generator（谷歌收录 10 条；作者调研时说排第一的竞品流量不小、DR 接近 0）。
+
+**结论：不做。** 理由三条，见下面数据。
+
+### ① 量级（Google Trends 美国 + Ahrefs 免费难度检查器，12-19 查）
+| 词 | Trends 美国近 12 个月平均（同图） | Ahrefs KD | 备注 |
+|---|---|---|---|
+| gridfinity generator | 34（同图 hex to pantone 61、stl to step 39） | 20（要约 22 个外链域名） | 2026-01 有一个高峰，之后回落，现在和 stl to step 差不多 |
+| gridfinity stl generator | 0（太小） | Ahrefs 没有数据 | 实际搜的人用的是上面的词 |
+| gridfinity bin generator | 0（太小；12 月底刚冒头） | 24（约 27 个外链域名） | |
+
+- 5 年图（参照 pizza calculator）：gridfinity generator 5 年平均只有 3，主要是近一年才起来的词。
+- 用 hex to pantone 当参照粗算，美国每月大约一两千到三千次搜索；这个参照词本身在下降，**可信度一般**。不是季节词，但 2026 年 1 月有个尖峰（圣诞拿到打印机的人多）。
+
+### ② 首页谁在排（Google 美国，三个词首页基本一样，都有 AI 总结）
+| 名次 | 页面 | DR / 外链域名 / 估算流量 | 注册时间 | 实际试用 |
+|---|---|---|---|---|
+| 1 | gridfinitygenerator.com/en | DR 40 / 861 个 / 1.4 万 | 2024-07 | 盒子、底板、按导入的 STL 挖槽、组合；导出 STL / STEP / GLB（没有 3MF）；免费，登录后能存模型，有付费档 |
+| 2 | gridfinitylayouttool.com/gridfinity-generator | DR 35 / 4 个 / 846 | **2026-01**（一年内新站） | **浏览器本地生成、离线可用**；参数极全（半格、6 种底座、隔格、挖槽、标签、地板插件、按打印床自动切底板）；导出 **STL / STEP / 3MF**；免费、无广告、无账号；十几种语言；还有抽屉布局规划、AI 助手、社区设计 |
+| 3 | gridfinity.perplexinglabs.com | DR 40 / 125 个 / 1,200 | — | 基于 gridfinity-rebuilt，参数全，点「Render」在服务器上生成；Ko-fi 捐助、可下单买成品 |
+| 其后 | gridfinity.bouwens.co（Gridfinity Creator，开源，STL/STEP）、gridfinitygen.com（2026-01 新站）、buildcad.ai、tools.creative3dp.com、Google Play 上的 App、reddit、YouTube（CNC Kitchen「免费 AI 工具自动生成 Gridfinity 盒子」）、gridfinity.tools、gridfinity.xyz | | | |
+
+另外：Meshy（meshy.ai，大站）已经做了 /3d-tools/gridfinity-generator/，十几种语言，同样主打「浏览器本地生成、不上传、免费」。
+
+**注意**：文章里说的「排第一的竞品 DR 接近 0」现在不成立——现在排第一的是 DR 40、861 个外链域名的老站。文章说的可能是比赛时期的情况或别的词。小站能排上来的证据倒是有：gridfinitylayouttool.com 和 gridfinitygen.com 都是 2026 年 1 月才注册的。
+
+### ③ 我们能多给什么（信息增量）
+原来设想的三个卖点，**首页第 2 名已经全有了**：浏览器本地生成（它还能离线）、参数更全（它比我们能做的多得多）、直接导出 3MF（它有 STL / STEP / 3MF）。Meshy 也在讲「不上传、免费」。剩下能想到的差别（和 CadHop 其他工具互链、页面更轻）都不构成「比首页前几名多给什么」。
+
+按哥飞的规则「写不出比首页前几名多给什么，就不做」：
+1. **没有信息增量**：第 2 名是一年内新站，功能、语言、免费程度都超过我们短期能做的。
+2. **赛道已经挤满**：首页 10 个结果里有 6～7 个专门的生成器（含开源项目和 Meshy 这样的大站），还有 AI 总结；做一个功能更少的版本，排不上去。
+3. **和「一个页面一个词、做精品」冲突**：要做到不比第 2 名差，得做半格、底座、隔格、标签、挖槽、切底板、3MF 多色……是一个独立产品的工作量，不是 CadHop 的一个内页；而且现在还在冻结期，排队的是 stl dimensions 和 gcode viewer。
+
+**什么时候可以重新看**：如果 Gridfinity 出现首页前几名都没覆盖的细分需求（例如某个新标准、某种新的插件格式，搜索量起来、首页只有论坛和视频），再按老词流程查一次。普通的 bin / baseplate 生成器不做。
