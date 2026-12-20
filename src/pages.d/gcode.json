@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "gcode-viewer",
+    "kw": "gcode viewer",
+    "title": "G-code Viewer Online — Layers, Colours & Bambu .gcode.3mf, No Upload",
+    "h1": "G-code viewer",
+    "description": "Free online G-code viewer: see every layer in colour by feature, travel moves, print time and filament. Opens .gcode and Bambu Studio .gcode.3mf files. No upload.",
+    "lead": "Drop a .gcode file, or a sliced .gcode.3mf from Bambu Studio or OrcaSlicer, to check it before you print: step through the layers, see walls, infill, supports and bridges in different colours, and read the print time and filament your slicer calculated. The file is read in your browser and never uploaded.",
+    "kind": "generate",
+    "gen": "gcode",
+    "accept": [
+      "stl"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl"
+    ],
+    "steps": [
+      "Drop your .gcode or .gcode.3mf file into the box, or tap it on a phone to pick the file. No file? Click Try a sample print.",
+      "Drag the Layer slider to step through the print. Tick Only this layer to see a single layer, and Show travel moves to see where the nozzle moves without printing.",
+      "Untick a colour in the legend to hide that feature, for example infill, to look at the walls.",
+      "Read the print time, filament, layer count and printed size at the top. For a .gcode.3mf with several plates, pick the plate."
+    ],
+    "faq": [
+      [
+        "How do I open a .gcode.3mf file from Bambu Studio?",
+        "Drop it into the box. A .gcode.3mf is a zip that holds the sliced G-code of each plate (Metadata/plate_1.gcode and so on); the viewer reads it directly, and if there are several plates you can switch between them. A plain project .3mf (not sliced) has no G-code inside; open that one on the 3MF to STL page instead."
+      ],
+      [
+        "Which slicers and printers does it work with?",
+        "G-code from Bambu Studio, OrcaSlicer, PrusaSlicer, SuperSlicer and Cura, for Marlin, Klipper and RepRap firmware: absolute and relative positioning, relative extrusion (M83), arcs (G2/G3) and inch units (G20) are handled. Colours by feature need the feature comments these slicers write by default; without them everything shows as one colour."
+      ],
+      [
+        "Where do the print time and filament come from?",
+        "From your slicer: it writes its estimate into the file (for example \"total estimated time\" in Bambu Studio, \"estimated printing time\" in PrusaSlicer, \";TIME:\" in Cura). The viewer shows those numbers as written and does not simulate the printer, so firmware acceleration and pauses can make the real time differ."
+      ],
+      [
+        "Can it view CNC or laser G-code?",
+        "It is made for 3D-printer G-code: it draws moves that extrude filament (with E values) as the print and the rest as travel. CNC and laser files usually have no E values, so the viewer says it found no extrusion moves."
+      ],
+      [
+        "Can I edit the G-code or convert it back to STL?",
+        "No. The viewer only shows the toolpath. To change the print, change the settings in your slicer and slice again. A model cannot be rebuilt exactly from G-code."
+      ],
+      [
+        "How big a file can it open?",
+        "There is no fixed limit; it depends on your device's memory. Files of tens of megabytes (a few million moves) open on a normal computer. On a phone, very large files may be slow."
+      ],
+      [
+        "Is my file uploaded?",
+        "No. The file is read by code running in your browser and never leaves your device."
+      ]
+    ],
+    "h2": {
+      "howto": "How to view G-code online",
+      "faq": "G-code viewer FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What the G-code viewer shows",
+        "html": "<ul><li><strong>Every layer</strong>, with a slider to step through the print, and a single-layer view.</li><li><strong>Colours by feature</strong>: outer wall, inner wall, infill, top and bottom surfaces, support, bridges, skirt and brim. Untick a colour to hide it.</li><li><strong>Travel moves</strong> (where the nozzle moves without printing) if you switch them on, to spot long travels and stringing risks.</li><li>The <strong>print time and filament</strong> your slicer wrote into the file, the <strong>layer count</strong> and the <strong>printed size</strong>.</li><li><strong>Bambu Studio and OrcaSlicer .gcode.3mf</strong> files, plate by plate.</li></ul><p>Typical reasons to look at G-code before printing: checking that supports are where you expect, that a thin part has walls and is not only infill, which layer a colour change or pause falls on, or simply what a file someone sent you will print.</p>"
+      }
+    ]
+  }
+]
