@@ -421,3 +421,24 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 
 ## 2026-12-20 老站带新站：/obj-to-stl/ 加一条到 skpolder.com 的链接
 - /obj-to-stl/ 新增一小段「OBJ files from SketchUp」：本页不读 .skp，先从 SketchUp 导出 OBJ；如果收到 SketchUp 2021 及以后存的 .skp、自己用 SketchUp 2017 打不开，用 [SKP Older](https://skpolder.com/) 在浏览器里转成 2017 格式。全站只有这一处，不放页头页脚（避免像链接网络）。`scripts/build.mjs` 的 OWN_LINKS 白名单加了 https://skpolder.com/。不算新页面，不违反冻结期。
+
+## 2026-12-20 三个新页已做好（都在分支上，没上线）
+
+Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前上线先积累（她的理由：新页要几个月才能被收录、排上来，淡季也有生日、复活节、万圣节的需求）。
+
+| 顺序 | 页面 | 分支 | 主词（Trends 美国 12 个月，同图 stl to step = 66） | 比首页竞品多给什么 | 测试 |
+|---|---|---|---|---|---|
+| 1 | /stl-dimensions/ | `stl-dimensions`（69990a0） | stl dimensions 54（stl volume 23） | 竞品只给尺寸，或尺寸 + 体积 + 表面积；我们另外有**能不能放进 10 款常见打印机**（放得下 / 要侧放 / 太大，以及缩到多少能放下）、按材料和填充率估克数和米数、模型是否封闭的提示 | test-measure 13 项、checks/measure.cjs 电脑 + 手机通过 |
+| 2 | /gcode-viewer/ | `gcode-viewer`（48a97f9） | gcode viewer（首页：NC Viewer、gcode.ws、printpal、imagetostl、Meshy、Tripo…） | **直接打开 Bambu Studio / OrcaSlicer 的 .gcode.3mf**（多盘可切换）；按层看、只看一层、按类型着色和隐藏、空走、显示切片软件写的时间和耗材 | test-gcode 37 项、checks/gcode.cjs 通过 |
+| 3 | /cookie-cutter-generator/ | `cookie-cutter`（a647bd3） | cookie cutter generator（首页：cookiecad、bakepress、doughforge、meshcast、vextrude） | 内置 6 种形状或上传自己的图（PNG/JPG/SVG），刀壁、高度、加强边可调，饼干尺寸按你填的数出来；一个封闭实体，STL/3MF/OBJ | test-cookie 18 项、checks/cookie.cjs 通过 |
+
+打印机尺寸（stl-dimensions 用）都对照了厂家参数（Bambu Lab wiki、Prusa FAQ、Creality / Elegoo / Anycubic 商品页），12-20 核对。
+
+**上线规矩不变**：一次一页，上一页被收录、有展示后（约 2 周）再上下一页；德语两页（`de-pages` 分支，等母语复核）也排在这个队里，12-29 冻结期复查决定先上哪个。
+
+**合并每个分支时要做的**：
+1. rebase 到最新 main，`npm run build` 没有报错。
+2. `node scripts/stamp-updated.mjs`（新页会提示 changed since stamped），提交 src/updated.json。
+3. stl-dimensions 分支改了 functions/api/e.js（允许新事件 `measure_edit`）；合并后要在每日数据检查的定时任务里加一句这个事件的含义。
+4. gcode-viewer 和 cookie-cutter 是生成器页：打开文件 / 生成会记成 `open gen:gcode`、`open gen:cookie`；G-code 页的「试一个示例」也会记一次 `open gen:gcode`（另有 `sample gcode`），看数据时要减掉。
+5. 合并后跑线上检查（GitHub Actions），在发布记录里记一行，提交 IndexNow 和 GSC 的编入索引请求。
