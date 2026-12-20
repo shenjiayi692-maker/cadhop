@@ -429,8 +429,8 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 | 顺序 | 页面 | 分支 | 主词（Trends 美国 12 个月，同图 stl to step = 66） | 比首页竞品多给什么 | 测试 |
 |---|---|---|---|---|---|
 | 1 | /stl-dimensions/ | `stl-dimensions`（69990a0） | stl dimensions 54（stl volume 23） | 竞品只给尺寸，或尺寸 + 体积 + 表面积；我们另外有**能不能放进 10 款常见打印机**（放得下 / 要侧放 / 太大，以及缩到多少能放下）、按材料和填充率估克数和米数、模型是否封闭的提示 | test-measure 13 项、checks/measure.cjs 电脑 + 手机通过 |
-| 2 | /gcode-viewer/ | `gcode-viewer`（48a97f9） | gcode viewer（首页：NC Viewer、gcode.ws、printpal、imagetostl、Meshy、Tripo…） | **直接打开 Bambu Studio / OrcaSlicer 的 .gcode.3mf**（多盘可切换）；按层看、只看一层、按类型着色和隐藏、空走、显示切片软件写的时间和耗材 | test-gcode 37 项、checks/gcode.cjs 通过 |
-| 3 | /cookie-cutter-generator/ | `cookie-cutter`（a647bd3） | cookie cutter generator（首页：cookiecad、bakepress、doughforge、meshcast、vextrude） | 内置 6 种形状或上传自己的图（PNG/JPG/SVG），刀壁、高度、加强边可调，饼干尺寸按你填的数出来；一个封闭实体，STL/3MF/OBJ | test-cookie 18 项、checks/cookie.cjs 通过 |
+| 2 | /gcode-viewer/ | `gcode-viewer`（48a97f9） | gcode viewer（首页：NC Viewer、gcode.ws、printpal、imagetostl、Meshy、Tripo…） | **直接打开 Bambu Studio / OrcaSlicer 的 .gcode.3mf**（多盘可切换）；按层看、只看一层、按类型着色和隐藏、空走、显示切片软件写的时间和耗材 | test-gcode 42 项、checks/gcode.cjs 通过 |
+| 3 | /cookie-cutter-generator/ | `cookie-cutter`（a647bd3） | cookie cutter generator（首页：cookiecad、bakepress、doughforge、meshcast、vextrude） | 内置 6 种形状或上传自己的图（PNG/JPG/SVG），刀壁、高度、加强边可调，饼干尺寸按你填的数出来；一个封闭实体，STL/3MF/OBJ | test-cookie 17 项、checks/cookie.cjs 通过 |
 
 打印机尺寸（stl-dimensions 用）都对照了厂家参数（Bambu Lab wiki、Prusa FAQ、Creality / Elegoo / Anycubic 商品页），12-20 核对。
 
