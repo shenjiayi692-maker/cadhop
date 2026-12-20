@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "cookie-cutter-generator",
+    "kw": "cookie cutter generator",
+    "title": "Cookie Cutter Generator — Free STL from a Shape or Your Picture",
+    "h1": "Cookie cutter generator",
+    "description": "Free cookie cutter generator: pick a shape or upload your own picture, set size, wall and height, and download a printable STL or 3MF. Runs in your browser.",
+    "lead": "Turn a heart, star, Christmas tree or your own drawing into a 3D-printable cookie cutter. Set the cookie size, cutting height and wall thickness, see it in 3D, and download an STL or 3MF for your slicer. Your picture is processed in your browser and never uploaded.",
+    "kind": "generate",
+    "gen": "cookie",
+    "accept": [
+      "stl"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj"
+    ],
+    "steps": [
+      "Pick a built-in shape, or choose My own picture and select a PNG, JPG or SVG with a dark shape on a light background (a transparent PNG works too).",
+      "Set the cookie size (the longest side of the cookie itself), the cutting height and the wall thickness. Keep the flange for a sturdier cutter that is kinder to your hand.",
+      "Turn the 3D preview to check the outline, then pick STL or 3MF and click Download.",
+      "Print it flange-down with no supports, in a food-safe filament, and wash it before use."
+    ],
+    "faq": [
+      [
+        "What picture works best for my own cookie cutter?",
+        "A bold, solid shape: a dark silhouette on a white background, or a PNG with a transparent background. The generator traces the outer outline. Thin details below about 2 mm, and narrow gaps, disappear or merge at cookie size. If your shape is light on a dark background, tick Light shape on a dark background."
+      ],
+      [
+        "How thick should the cutting wall be?",
+        "1.2 mm suits a 0.4 mm nozzle: three lines wide, stiff enough to cut dough and still thin at the edge. Go down to 0.8 mm only for small, simple shapes; go up to 1.6 mm for large cutters that will be used a lot."
+      ],
+      [
+        "What is the flange for?",
+        "The flange is the wider, low rim at the top of the cutter (it sits on the print bed). It stiffens the thin wall, makes the cutter easier to press, and protects your palm. Set its width to 0 to print the wall alone."
+      ],
+      [
+        "How tall should a cookie cutter be?",
+        "12 to 15 mm cuts rolled dough up to about 8 mm thick and prints quickly. Use 20 mm or more for thick dough, fondant stacks or sandwiches."
+      ],
+      [
+        "Is a 3D-printed cookie cutter food safe?",
+        "Use a filament sold as food-contact safe (many PLA and PETG brands are), a clean stainless-steel nozzle, and wash the cutter by hand in warm water. Printed layers have small grooves where dough can stay, so most bakers use printed cutters for occasional baking, or keep one cutter per batch and print a new one later."
+      ],
+      [
+        "How should I print it?",
+        "Flange-down on the bed, no supports, no brim needed. 0.2 mm layers, 2 to 3 walls (with 1.2 mm walls the cutter is solid anyway), and the default speed are fine."
+      ],
+      [
+        "Is my picture uploaded?",
+        "No. The picture is traced and the cutter is built by code running in your browser; nothing leaves your device."
+      ]
+    ],
+    "h2": {
+      "howto": "How to make a cookie cutter STL",
+      "faq": "Cookie cutter generator FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What you can set",
+        "html": "<ul><li><strong>Shape</strong>: heart, star, circle, scalloped circle, Christmas tree, egg, or your own picture (PNG, JPG, WebP or SVG).</li><li><strong>Cookie size</strong>: the longest side of the cookie, from 20 to 250 mm. The cutter wall and flange go around it, so the cookie comes out the size you typed.</li><li><strong>Cutting height</strong>, <strong>wall thickness</strong>, <strong>flange width</strong> and <strong>flange thickness</strong>.</li><li>For pictures: whether the shape is dark on light or light on dark, and whether holes inside the shape are ignored (outer outline only, the usual choice) or get their own inner walls.</li></ul><p>The download is one closed solid in millimetres, flat on the bed, as STL, 3MF or OBJ. Bambu Studio, PrusaSlicer, OrcaSlicer and Cura open it directly.</p>"
+      }
+    ]
+  }
+]
