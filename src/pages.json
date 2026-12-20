@@ -427,6 +427,86 @@
     ]
   },
   {
+    "slug": "stl-dimensions",
+    "kw": "stl dimensions",
+    "title": "STL Dimensions — Size, Volume & Printer Fit Check, No Upload",
+    "h1": "Check STL dimensions online",
+    "description": "Free STL dimensions checker: size in mm and inches, volume, surface area, filament weight, and whether the model fits common 3D printers. No upload.",
+    "lead": "Drop an .stl file to see its exact size in millimetres and inches, its volume and surface area, how much filament it needs, and whether it fits on a Bambu Lab, Prusa, Creality, Elegoo or Anycubic printer. The file is measured in your browser and never uploaded.",
+    "kind": "view",
+    "addon": "measure",
+    "accept": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb",
+      "gltf",
+      "step",
+      "stp"
+    ],
+    "out": "stl",
+    "outputs": [
+      "stl",
+      "3mf",
+      "obj",
+      "glb"
+    ],
+    "steps": [
+      "Drop your .stl file into the box, or tap it on a phone to pick the file.",
+      "Read the width, depth and height in mm and inches, the volume and the surface area under the preview.",
+      "Pick your material and infill to see the filament weight, and check the printer table to see whether the model fits your printer as it stands, only on its side, or not at all.",
+      "If the size is 25.4 times too small, set Scale to inches → mm; every number updates. Download a rescaled STL or 3MF if you need one."
+    ],
+    "faq": [
+      [
+        "How do I find the dimensions of an STL file?",
+        "Drop it into the box above. The width, depth and height of the model's bounding box are shown in millimetres and inches as soon as it opens. STL files store no units, so the numbers are read as millimetres, which is what slicers such as Bambu Studio, PrusaSlicer, OrcaSlicer and Cura assume too."
+      ],
+      [
+        "Why is my model 25.4 times too small (or 1000 times too big)?",
+        "The file was saved in a different unit. A model drawn in inches comes out 25.4 times too small when read as millimetres; one saved in metres comes out 1000 times too small, and one in micrometres 1000 times too big. Set Scale to the unit the file was drawn in: all sizes, the volume, the weight and the printer check update, and you can download a corrected STL or 3MF."
+      ],
+      [
+        "How is the volume calculated, and how exact is it?",
+        "From the triangles themselves, by adding up signed tetrahedra (the divergence theorem), which is exact for a closed mesh. The page checks whether every edge has a matching neighbour. If the mesh has holes or flipped faces it says so, because the volume is then only approximate."
+      ],
+      [
+        "How much filament will my print use?",
+        "The page estimates it from the shape: solid walls, top and bottom of 1.2 mm plus the infill you choose for the inside, times the density of the material (for example 1.24 g/cm³ for PLA). It also shows the solid weight and the length of 1.75 mm filament. Your slicer's number is exact, because it knows your real walls, supports and settings."
+      ],
+      [
+        "How does the printer fit check work?",
+        "It compares the model's width, depth and height with each printer's published build volume. Fits means it fits standing as it is (turning it on the plate is allowed). Fits on its side means it fits only if you lay it on another face, which can change supports and strength. Too big shows by how much, and the largest scale at which it would fit. Only 90° turns are checked; a long part can sometimes still fit diagonally in the slicer."
+      ],
+      [
+        "My printer is not in the list. What do I do?",
+        "Compare its build volume (in the printer's specifications, usually written as width × depth × height in mm) with the size shown above. The list covers popular printers: Bambu Lab A1 mini, A1, P1S and X1, Prusa MINI+, MK4S, CORE One and CORE One L, Creality Ender-3 V3 SE and K1 Max, Elegoo Neptune 4 Pro and Anycubic Kobra 3."
+      ],
+      [
+        "Can I measure the distance between two points?",
+        "Not yet. The page measures the overall size, volume and surface area. For a point-to-point distance, use your slicer's measuring tool or a CAD program."
+      ],
+      [
+        "Is my file uploaded?",
+        "No. The file is read and measured by code running in your browser and never leaves your device, so it is fine for confidential parts."
+      ]
+    ],
+    "h2": {
+      "howto": "How to check the dimensions of an STL file",
+      "faq": "STL dimensions FAQ"
+    },
+    "sections": [
+      {
+        "h2": "What this STL dimensions checker shows",
+        "html": "<ul><li><strong>Size</strong>: width × depth × height of the model's bounding box, in millimetres and inches.</li><li><strong>Volume</strong> in cm³ and in³, and <strong>surface area</strong> in cm² and in².</li><li>Whether the mesh is <strong>closed (watertight)</strong>. Only a closed mesh has an exact volume, and slicers handle it best.</li><li><strong>Filament weight</strong> for PLA, PETG, ABS, ASA, TPU or nylon at the infill you choose, and the solid weight, with the length of 1.75 mm filament.</li><li>A <strong>printer fit table</strong> for ten popular printers: fits as it stands, fits only on its side, or too big, with the scale at which it would fit.</li></ul><p>Typical reasons to check: you downloaded a model and want to know how big it really is before printing, a file prints tiny because it was drawn in inches, you want to know whether a part fits your printer or a friend's, or you need the volume to quote a print.</p>"
+      },
+      {
+        "h2": "Printers in the fit check",
+        "html": "<p>Build volumes as published by the makers (width × depth × height):</p><ul><li>Bambu Lab A1 mini: 180 × 180 × 180 mm; Bambu Lab A1, P1S and X1 series: 256 × 256 × 256 mm</li><li>Prusa MINI+: 180 × 180 × 180 mm; Prusa MK4S: 250 × 210 × 220 mm; Prusa CORE One: 250 × 220 × 270 mm; Prusa CORE One L: 300 × 300 × 330 mm</li><li>Creality Ender-3 V3 SE: 220 × 220 × 250 mm; Creality K1 Max: 300 × 300 × 300 mm</li><li>Elegoo Neptune 4 Pro: 225 × 225 × 265 mm</li><li>Anycubic Kobra 3: 250 × 250 × 260 mm</li></ul><p>Slicers may keep a few millimetres free near the edges of the plate, so a model that fits with almost nothing to spare is worth checking in your slicer before you print.</p>"
+      }
+    ]
+  },
+  {
     "slug": "obj-to-stl",
     "kw": "obj to stl",
     "title": "OBJ to STL Converter — Free & Unlimited, No Upload",
