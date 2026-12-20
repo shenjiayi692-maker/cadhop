@@ -418,3 +418,6 @@ CadHop 的空档：Convert3D 没有 STL→STEP，FurniMesh 完全没有 STEP/IGE
 3. **和「一个页面一个词、做精品」冲突**：要做到不比第 2 名差，得做半格、底座、隔格、标签、挖槽、切底板、3MF 多色……是一个独立产品的工作量，不是 CadHop 的一个内页；而且现在还在冻结期，排队的是 stl dimensions 和 gcode viewer。
 
 **什么时候可以重新看**：如果 Gridfinity 出现首页前几名都没覆盖的细分需求（例如某个新标准、某种新的插件格式，搜索量起来、首页只有论坛和视频），再按老词流程查一次。普通的 bin / baseplate 生成器不做。
+
+## 2026-12-20 老站带新站：/obj-to-stl/ 加一条到 skpolder.com 的链接
+- /obj-to-stl/ 新增一小段「OBJ files from SketchUp」：本页不读 .skp，先从 SketchUp 导出 OBJ；如果收到 SketchUp 2021 及以后存的 .skp、自己用 SketchUp 2017 打不开，用 [SKP Older](https://skpolder.com/) 在浏览器里转成 2017 格式。全站只有这一处，不放页头页脚（避免像链接网络）。`scripts/build.mjs` 的 OWN_LINKS 白名单加了 https://skpolder.com/。不算新页面，不违反冻结期。

@@ -28,8 +28,9 @@ const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
 // optional page fields: "h2": { "howto": "...", "faq": "..." } replaces the standard headings;
 // "sections": [{ "h2": "...", "html": "..." }] adds info blocks between "How to use it" and the FAQ (html is inserted as is)
 const SECTION_TAGS = new Set(['p', 'ul', 'li', 'strong', 'em', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'a']);
-// The only outside addresses a page body may link to: our own open-source code.
-const OWN_LINKS = ['https://github.com/shenjiayi692-maker/stl-to-step'];
+// The only outside addresses a page body may link to: our own open-source code, and our own related site
+// (SKP Older, linked once from /obj-to-stl/; one contextual link, never site-wide).
+const OWN_LINKS = ['https://github.com/shenjiayi692-maker/stl-to-step', 'https://skpolder.com/'];
 for (const p of pages) {
   if (p.h2 !== undefined && (typeof p.h2 !== 'object' || Object.keys(p.h2).some((k) => !['howto', 'faq'].includes(k)))) console.warn(`warning: ${p.slug || '/'}: "h2" takes only "howto" and "faq"`);
   if (p.sections === undefined) continue;

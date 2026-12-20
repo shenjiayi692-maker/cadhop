@@ -488,6 +488,10 @@
       {
         "h2": "OBJ units and scale",
         "html": "<p>An OBJ file stores plain numbers without a unit. Slicers read STL numbers as millimetres, so the unit the model was built in decides the printed size. Blender's default scene uses 1 unit = 1 metre: a 5 cm figure modelled at real size is stored as 0.05 and would print as a speck. The size line under the preview is the quickest check; it shows the dimensions after the Scale option you picked.</p><table><thead><tr><th>Model built in</th><th>Scale option</th><th>Example: 5 cm part shows as</th></tr></thead><tbody><tr><td>Millimetres</td><td>Automatic or Keep size</td><td>50 mm</td></tr><tr><td>Centimetres</td><td>cm → mm (×10)</td><td>50 mm (5 before scaling)</td></tr><tr><td>Metres (Blender default)</td><td>metres → mm (×1000)</td><td>50 mm (0.05 before scaling)</td></tr><tr><td>Inches</td><td>inches → mm (×25.4)</td><td>50.8 mm for a 2 in part</td></tr></tbody></table><p>Scans from phone apps are often in metres too. A GLB or glTF file always stores metres, so <a href=\"/glb-to-stl/\">GLB to STL</a> scales it to millimetres without a Scale choice.</p>"
+      },
+      {
+        "h2": "OBJ files from SketchUp",
+        "html": "<p>This page reads <code>.obj</code>, not SketchUp's own <code>.skp</code> files, so export the model from SketchUp as OBJ first (in SketchUp Pro: File &gt; Export &gt; 3D Model) and drop that file here. If someone sent you a .skp file saved by SketchUp 2021 or later and your SketchUp 2017 will not open it, <a href=\"https://skpolder.com/\">SKP Older</a> converts it to the 2017 format in your browser, without uploading it.</p>"
       }
     ]
   },
