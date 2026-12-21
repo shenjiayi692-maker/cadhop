@@ -1210,8 +1210,8 @@
         "Bei einem geschlossenen, wasserdichten Netz erzeugt CadHop einen facettierten Volumenkörper. Offene Netze werden als Flächenmodell exportiert."
       ],
       [
-        "Kann ich Bohrungsdurchmesser oder Verrundungen in der STEP-Datei ändern?",
-        "Nein. CadHop schreibt jedes Dreieck als ebene Fläche und erkennt keine Ebenen, Zylinder oder Verrundungen. Eine Bohrung bleibt deshalb eine facettierte Bohrung, deren Durchmesser Sie im CAD-Programm nicht ändern können. Sie können das Modell aber vermessen, andere Bauteile daran ausrichten und neue Konstruktionselemente darauf aufbauen. Wenn Sie bearbeitbare Flächen benötigen, verwenden Sie einen Konverter mit Flächen- bzw. Feature-Erkennung, oder konstruieren Sie das Teil im CAD-Programm neu und nutzen Sie die STEP-Datei dabei als Referenz."
+        "Kann ich den Durchmesser einer Bohrung oder den Radius einer Verrundung nachträglich ändern?",
+        "Nicht direkt über ein Maß. CadHop übernimmt jedes Dreieck als eigene ebene Fläche. Eine Bohrung besteht deshalb auch in der STEP-Datei aus einzelnen Facetten. Sie hat keinen Durchmesserparameter, den Sie im CAD-Programm ändern könnten. Sie können das Modell aber vermessen, andere Bauteile daran ausrichten und neue Konstruktionselemente darauf aufbauen. Wenn Sie Bohrungen oder Verrundungen parametrisch bearbeiten möchten, nutzen Sie eine Software mit Feature-Erkennung oder modellieren Sie das Teil anhand der STEP-Datei neu."
       ]
     ],
     "h2": {
