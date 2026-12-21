@@ -456,3 +456,14 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 - 唯一没有专门页面的是「3mf file viewer」。现有页面已经能看 3MF，另做一页和 /stl-viewer/、/3mf-to-stl/ 抢同类词，按规矩不做；以后如果 GSC 里这几页大量拿到「3mf viewer」类查询，再考虑在 /3mf-to-stl/ 的标题或说明里补上「查看」。
 
 **12-21 Jiayi 确认的上线顺序（英语优先，德语等复核）**：12-30 前后 /stl-dimensions/（12-29 复查通过才上）→ 1-13 判断 /gcode-viewer/ → 1-27 判断 /cookie-cutter-generator/ → 2 月中 /de/obj-to-stl/（德语复核材料：docs/de-review-2026-12-21.md，已交给 Jiayi）→ 2 月底以后 /de/step-file-viewer/（先看德语首页数据，避免两页抢「STEP-Viewer online」）。对应定时任务已改到 1-13、1-27；上一页不满 2 周或没收录时会自动顺延一周。
+
+## 2026-12-21 德语母语复核回来了，已全部采纳（在分支上，没上线）
+
+原件存在 docs/de-review-2026-12-21-reviewed.md。
+
+| 分支 | 内容 | 什么时候上 |
+|---|---|---|
+| `de-text-fixes`（f9774f1） | 已上线德语页的文字：WebGL 提示、两个「Fehlt Ihnen etwas?」按钮、点击后的感谢语、三条报错（文件损坏 / 图片打不开 / 内存不够）、/de/stl-to-step/ 关于孔径的那条 FAQ。页脚「Open Source」保留原句（复核的条件是许可证确认开源，stl-to-step 是 MIT） | 冻结期过后（12-29 复查之后）。合并前先 rebase；合并后跑 `node scripts/stamp-updated.mjs`（/de/stl-to-step/ 内容变了）、线上检查 |
+| `de-pages`（c75cd9f，已 rebase 到 de-text-fixes 上面） | /de/obj-to-stl/、/de/step-file-viewer/ 两页按复核改完；零件面板 7 条德语文字；标题 48 / 58 字符。唯一一处二选一：查看器「不能两点测距」那句用了复核给的备选「Außenmaße entlang der drei Modellachsen」，和全页「Breite × Tiefe × Höhe」一致 | 按 12-21 上线顺序：2 月中 /de/obj-to-stl/，2 月底以后 /de/step-file-viewer/（de-pages 合并时会带上 de-text-fixes，所以要先合 de-text-fixes） |
+
+测试：单元测试全过；本地全站线上检查 0 失败（零件面板导出提示的检查已跟着新句子改）。
