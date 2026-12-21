@@ -32,7 +32,7 @@ is('export note: single part', exportNote(1, 1) === '');
 // German panel (/de/step-file-viewer/): same keys as English, German words
 is('German text: same keys as English', same(Object.keys(TEXT.de).sort(), Object.keys(TEXT.en).sort()));
 is('German labels: Teil n', same(partLabels(['', 'nut'], TEXT.de.part), ['Teil 1', 'nut']));
-is('German export note: some hidden', exportNote(5, 18, TEXT.de) === 'Exportiert werden 5 von 18 Teilen. Ausgeblendete Teile sind im Download nicht enthalten.');
+is('German export note: some hidden', exportNote(5, 18, TEXT.de) === 'Für den Export ausgewählt: 5 von 18. Ausgeblendete Teile werden übersprungen.');
 is('German export note: all hidden', /^Alle Teile sind ausgeblendet/.test(exportNote(0, 18, TEXT.de)));
 
 console.log(fails ? `${fails} failed` : 'all passed');

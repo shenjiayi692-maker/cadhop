@@ -18,16 +18,16 @@ export const TEXT = {
     exporting: 'Exporting {v} of {t} parts: hidden parts are left out of the download.',
   },
   de: {
-    part: 'Teil', title: 'Teile', empty: 'Ziehen Sie oben eine STEP-Datei in das Feld, um ihre Teile aufzulisten.', searchPh: 'Teile nach Namen suchen', searchLabel: 'Teile suchen',
+    part: 'Teil', title: 'Teile', empty: 'Ziehen Sie eine STEP-Datei in das Feld oben. Die Teile erscheinen dann in dieser Liste.', searchPh: 'Teile nach Namen suchen', searchLabel: 'Teile nach Namen suchen',
     showAll: 'Alle einblenden', hideAll: 'Alle ausblenden', showMatches: 'Treffer einblenden', hideMatches: 'Treffer ausblenden',
     iso: 'Isolieren', isoTitle: 'Nur das hervorgehobene Teil (oder die Suchtreffer) anzeigen',
     showOne: '{name} anzeigen', clickOne: '{name}: zum Hervorheben anklicken', triangles: 'Dreiecke', units: 'Einheiten',
-    noMatch: 'Kein Teil passt zur Suche.', more: '{k} weitere anzeigen ({left} noch nicht aufgeführt)',
+    noMatch: 'Keine passenden Teile gefunden.', more: 'Weitere anzeigen ({k} von {left})',
     highlighted: 'Hervorgehoben: <b>{name}</b>, {dims} {unit}. Klicken Sie erneut auf den Namen, um die Hervorhebung aufzuheben.',
     visibleSize: 'Abmessungen der sichtbaren Teile: {dims} {unit}.',
-    sumOne: 'Teil', sumMany: 'Teile', overall: 'gesamt', noParts: 'Diese Datei enthält keine Teile mit Flächen.',
-    allHidden: 'Alle Teile sind ausgeblendet. Blenden Sie mindestens ein Teil ein, um etwas herunterzuladen.',
-    exporting: 'Exportiert werden {v} von {t} Teilen. Ausgeblendete Teile sind im Download nicht enthalten.',
+    sumOne: 'Teil', sumMany: 'Teile', overall: 'gesamt', noParts: 'In dieser Datei wurden keine Flächen gefunden.',
+    allHidden: 'Alle Teile sind ausgeblendet. Blenden Sie für den Export mindestens ein Teil ein.',
+    exporting: 'Für den Export ausgewählt: {v} von {t}. Ausgeblendete Teile werden übersprungen.',
   },
 };
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));

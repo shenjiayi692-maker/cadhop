@@ -34,7 +34,7 @@ module.exports = async (c) => {
     await page.click('.parts .bar [data-a=hide]'); await page.fill('#pSearch', '');
     await page.waitForFunction(() => document.querySelectorAll('.parts .row').length === 18, null, { timeout: 5000 });
     const exp = await page.$eval('#pExp', (e) => e.textContent);
-    if (!/^Exportiert werden 10 von 18 Teilen/.test(exp)) throw new Error('export note: ' + exp);
+    if (!/^Für den Export ausgewählt: 10 von 18\./.test(exp)) throw new Error('export note: ' + exp);
     if (!/\b10 Teile/.test(await info())) throw new Error('size line: ' + (await info()));
     const s = stl(await download('stl')); if (s.tris >= 5040 || s.tris < 1000) throw new Error('STL ' + JSON.stringify(s));
     ok(L('German STEP viewer: parts panel in German'), `18 Teile, German buttons and notes; nuts hidden → STL ${s.tris} triangles`);
