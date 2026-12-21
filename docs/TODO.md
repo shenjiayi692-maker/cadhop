@@ -454,3 +454,5 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 **线索二：3MF 文件查看 / 3MF 和 STL 互转——已经有了，不另加页。**
 - CadHop 已上线 /3mf-to-stl/（含德语 /de/3mf-to-stl/，会算进 Bambu Studio 的缩放）、/stl-to-3mf/，/stl-viewer/ 也能直接打开 3MF。三个查询上升，正好是这几页的需求，不用新页。
 - 唯一没有专门页面的是「3mf file viewer」。现有页面已经能看 3MF，另做一页和 /stl-viewer/、/3mf-to-stl/ 抢同类词，按规矩不做；以后如果 GSC 里这几页大量拿到「3mf viewer」类查询，再考虑在 /3mf-to-stl/ 的标题或说明里补上「查看」。
+
+**12-21 Jiayi 确认的上线顺序（英语优先，德语等复核）**：12-30 前后 /stl-dimensions/（12-29 复查通过才上）→ 1-13 判断 /gcode-viewer/ → 1-27 判断 /cookie-cutter-generator/ → 2 月中 /de/obj-to-stl/（德语复核材料：docs/de-review-2026-12-21.md，已交给 Jiayi）→ 2 月底以后 /de/step-file-viewer/（先看德语首页数据，避免两页抢「STEP-Viewer online」）。对应定时任务已改到 1-13、1-27；上一页不满 2 周或没收录时会自动顺延一周。
