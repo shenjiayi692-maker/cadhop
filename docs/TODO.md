@@ -442,3 +442,15 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 3. stl-dimensions 分支改了 functions/api/e.js（允许新事件 `measure_edit`）；合并后要在每日数据检查的定时任务里加一句这个事件的含义。
 4. gcode-viewer 和 cookie-cutter 是生成器页：打开文件 / 生成会记成 `open gen:gcode`、`open gen:cookie`；G-code 页的「试一个示例」也会记一次 `open gen:gcode`（另有 `sample gcode`），看数据时要减掉。
 5. 合并后跑线上检查（GitHub Actions），在发布记录里记一行，提交 IndexNow 和 GSC 的编入索引请求。
+
+## 2026-12-21 第六轮选题筛查的两条线索（只评估，未改代码）
+
+**线索一：step to dxf（STEP 零件导出 2D DXF 轮廓，给激光 / 数控）——现在不做，记为候选。**
+- 量太小：同图 hex to pantone 贴近零，估算每月不到 100 次；「涨 40%」是在很小的基数上涨。按「一个页面一个词、做精品」，带不来多少访客，排队也排在已做好的三页和德语页后面。
+- 技术上可行，但有一个限制要先说清：CadHop 打开 STEP 后得到的是三角网格。可以在某个高度把零件「切一刀」，导出那一层的轮廓（板件、法兰这类零件正好是激光要的形状），但圆弧会变成很多小直线段，有的 CAM 软件更喜欢真圆弧。真正保留圆弧要直接用 STEP 的曲面算截面，工作量大很多。
+- 线索里建议先测免费转换器（拿真实 STEP 在两三个转换器跑一次）：这一步要把文件上传到第三方网站，等 Jiayi 同意再做；而且就算它们出的都是三维线框、没法直接切，量仍然不到每月 100 次，所以现在不值得花这个工夫。
+- 什么时候重看：Trends 上 step to dxf 涨到和 stl dimensions 一个量级，或者 /step-file-viewer/ 等页面的「Missing something?」里有人要 DXF（以后可以加一个 DXF 选项来测需求，冻结期后再议）。
+
+**线索二：3MF 文件查看 / 3MF 和 STL 互转——已经有了，不另加页。**
+- CadHop 已上线 /3mf-to-stl/（含德语 /de/3mf-to-stl/，会算进 Bambu Studio 的缩放）、/stl-to-3mf/，/stl-viewer/ 也能直接打开 3MF。三个查询上升，正好是这几页的需求，不用新页。
+- 唯一没有专门页面的是「3mf file viewer」。现有页面已经能看 3MF，另做一页和 /stl-viewer/、/3mf-to-stl/ 抢同类词，按规矩不做；以后如果 GSC 里这几页大量拿到「3mf viewer」类查询，再考虑在 /3mf-to-stl/ 的标题或说明里补上「查看」。
