@@ -735,6 +735,8 @@ hello@cadhop.com
 
 #### 1.1 awesome-cad（mlightcad）——✅ 12-12 已提交 PR #51（Key Features 第 4 条加了「no CAD application needed」，对应他们的质量要求）
 
+> 12-19 维护者回复：条目合适，但现在要 50+ star 才收录。PR 保留，攒够 star 或有真实用户 / 外人提的 issue 后在 PR 里提醒一声。12-22 决定：不回复也行，不为攒 star 做任何互刷。
+
 插在「🔄 CAD File Converters & Interoperability」一节 mesh2cad 条目后面（格式照抄现有条目：四级标题 + star 徽章、单独一行裸链接、一句介绍、3～6 条技术要点）：
 
 ```markdown
@@ -1208,3 +1210,9 @@ hello@cadhop.com
 - Thingiverse 条款：页面抓不下来。
 - Printables 的 AI 标签规则正文：只读到标题。
 - npm：要你自己的 npm 账号发布；发之前清单的 PR 先别提。
+
+## 推销来信记录（不跟进）
+
+| 日期 | 来信 | 内容 | 处理 |
+|---|---|---|---|
+| 2026-12-19 | DodoLaunch（发到 hello@cadhop.com） | 说已替 CadHop 写好收录页，认领后免费发布一周，附一个「DR 50 网站上的页面」 | 不认领、不回复、不点链接：属于目录站推销，认领后多半推付费套餐，和「不进付费目录、不换链接」的规矩冲突 |
