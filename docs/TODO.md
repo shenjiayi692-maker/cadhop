@@ -467,3 +467,9 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 | `de-pages`（c75cd9f，已 rebase 到 de-text-fixes 上面） | /de/obj-to-stl/、/de/step-file-viewer/ 两页按复核改完；零件面板 7 条德语文字；标题 48 / 58 字符。唯一一处二选一：查看器「不能两点测距」那句用了复核给的备选「Außenmaße entlang der drei Modellachsen」，和全页「Breite × Tiefe × Höhe」一致 | 按 12-21 上线顺序：2 月中 /de/obj-to-stl/，2 月底以后 /de/step-file-viewer/（de-pages 合并时会带上 de-text-fixes，所以要先合 de-text-fixes） |
 
 测试：单元测试全过；本地全站线上检查 0 失败（零件面板导出提示的检查已跟着新句子改）。
+
+## 2026-12-22 展示 4 天归零（12-16～19）的背景
+
+- 周记（docs/WEEKLY.md 12-21）：12-13～19 展示 166（上周 568），12-16～19 每天 0；网站能打开、没有 noindex、没有人工处罚、仍有 23 页收录。
+- 同期 Google 在调排名：12 月核心更新 12-02 开始、12-18 结束（Google 12-17 才公布开始日期）；12-08～09 还有一次反垃圾更新；1 月核心更新已预告。GeoUnpack 12-09～15 也同样掉到每天个位数。
+- 结论：先不改页面（冻结期本来就到 12-29）。12-28 周记和 12-29 复查看：核心更新结束后展示有没有回来。仍是 0 → 用 GSC 网址检查看首页和 /step-to-stl/ 的抓取与索引状态，再定。
