@@ -17,7 +17,7 @@
     "title": "3D Text Generator — Free 3D Text to STL for 3D Printing",
     "h1": "3D Text Generator (STL)",
     "description": "Type a word, pick a font and get printable 3D letters as STL, 3MF, OBJ or GLB. Letters on a base plate or on their own. Free, in your browser, no sign-up.",
-    "lead": "Need a word, a logo-style name or a sign as a 3D model? Type it, choose a font, letter height and depth, and download a ready-to-print STL. Every letter is a closed solid, the model is in millimetres and nothing is uploaded.",
+    "lead": "This 3D text generator turns a word or name into a printable STL: type it, choose a font, letter height and depth, and download. Every letter is a closed solid, the model is in millimetres and nothing is uploaded.",
     "steps": [
       "Type your text and pick a font.",
       "Set the letter height and depth, and choose letters on a plate, joined by a bar, or letters only.",
