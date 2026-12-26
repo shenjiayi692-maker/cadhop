@@ -83,7 +83,7 @@
     "kw": "3mf to stl",
     "title": "3MF to STL Converter — Free & Unlimited, No Upload",
     "h1": "Convert 3MF to STL",
-    "description": "Convert .3mf files from Bambu Studio, PrusaSlicer, Cura or Windows 3D Builder to STL for free. Runs in your browser — no upload, no sign-up, no limits.",
+    "description": "Convert .3mf files from Bambu Studio, PrusaSlicer, Cura or Windows 3D Builder to STL for free. Runs in your browser — no upload, no sign-up, no daily limit.",
     "lead": "Use this 3MF to STL converter when a slicer project saved as .3mf has to go into a program that only takes STL. Every object in the file is kept in place and merged into one STL, or you can keep the objects separate by choosing OBJ or GLB. The file is read in your browser and never uploaded.",
     "kind": "convert",
     "accept": [
