@@ -543,9 +543,9 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 - 修复已做在分支 `fix-step-export-large`（ea31fa8，只改一行）：10.2 万面导出 96 MB 的 STEP（4.5 秒）、22 万面导出 210 MB（8.9 秒）、100 万面正确提示超过 30 万面；单元测试全过，本地全站检查 0 失败。**✅ 12-26 Jiayi 确认，已上线（main ff0e834）：线上 app.js 已是新代码，线上全站检查通过。**
 - 另一个较小的问题（没修，记着）：本站导出的大 STEP（36 MB 以上）自己的 STEP 查看器读不回来。真实 CAD 软件能不能读，要拿 FreeCAD 试。
 
-**分支 `geo-copy`（c45cdaa，11 个提交，一处一个，冻结期后一次上一处）**
+**分支 `geo-copy`（3a68eb8，12 个提交，一处一个，冻结期后一次上一处）**
 - 4 页开头第一句：png-to-stl、3d-text-generator、3d-print-cost-calculator、3d-name-plate-generator。
 - 「no limits」→「no sign-up, no daily limit」：拖放框一句 + 3mf-to-stl、glb-to-stl、jpg-to-stl 的描述。标题里的 Unlimited 和德语都没动。
 - 出处链接 2 处（已打开核实）：glb-to-stl 的「metres」→ Khronos glTF 2.0 规范；stl-to-3mf 的 unit="millimeter" → 3MF 联盟核心规范。配套改了 build.mjs 的外链白名单（要和这两处一起上）。
-- 没做：step-file-viewer 的 ISO 10303 出处（那句在 FAQ 里，FAQ 不支持链接）；lithophane-maker 自己的拖放框提示还写着「no limits」，等 Jiayi 定。
+- 没做：step-file-viewer 的 ISO 10303 出处（那句在 FAQ 里，FAQ 不支持链接）。lithophane-maker 自己的拖放框提示 12-26 Jiayi 说改，已加一个提交（3a68eb8，分支现在 12 个提交）。
 - 单元测试全过，本地全站检查 0 失败。
