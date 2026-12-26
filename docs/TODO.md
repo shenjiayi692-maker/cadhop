@@ -515,3 +515,37 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 - 先实测，再写数字：在桌面 Chrome 上分别打开约 50 MB、200 MB、500 MB 的 STL 和一个大 STEP，记录能不能打开、用了几秒；手机（iPhone）再试 50 MB 和 200 MB。测完把拖放框那句改成实测值，例如“tested: a 200 MB STL opens in about N s in desktop Chrome”；测不过就删掉“a few hundred MB”。桌面部分我可以在本地用无头浏览器先测，手机要她。
 - “no limits” 的真实含义是“不限次数、不用注册、没有每日额度”，拖放框和描述里改成这个说法，并保留“STEP export: up to 300,000 triangles”。4 个标题里的 “Unlimited” 是排名页标题，**先不动**，等 GSC 稳定后再单独评估。
 - 各格式现状（只写已确认的）：全部在浏览器本地处理，文件不发到服务器（统计接口只记事件名、来源和页面路径）；STEP/IGES 第一次要下载约 7 MB 的 CAD 模块；STEP 导出上限 30 万个三角面；STL/3MF/OBJ/GLB 没有写死的大小上限，实际受浏览器内存限制（未实测）。
+
+## 2026-12-26 大文件实测 + 两个分支（都没上线）
+
+**实测**（本地无头 Chromium 158，2 核 / 8 GB 的 Linux 容器，没有显卡、软件渲染；真实电脑有显卡会更快。脚本和原始结果在工作区 work/bigfile，不在仓库里）
+
+| 文件 | 大小 | 三角面 | 打开 | 用时 |
+|---|---|---|---|---|
+| 二进制 STL | 50 MB | 100 万 | 能（3 次） | 1.2–1.6 秒 |
+| ASCII STL | 50 MB | 22 万 | 能 | 0.9 秒 |
+| 二进制 STL | 200 MB | 400 万 | 能（5 次） | 3.7–4.9 秒 |
+| OBJ | 157 MB | 400 万 | 能 | 7.7 秒 |
+| 二进制 STL | 500 MB | 1000 万 | 能（2 次） | 9–11 秒 |
+| 二进制 STL | 1 GB、2 GB | 2000 万、4000 万 | 各 1 次能打开 | 只测 1 次，不算可靠 |
+| 真实 CAD 的 STEP | 0.44 MB（18 个零件） | | 能 | 1.7 秒（手头没有更大的真实 STEP，没下载） |
+| 本站自己导出的面片 STEP | 23 MB 能（27 秒）；36 MB **不能** | | | 报「no solids or surfaces found」 |
+
+导出：50 MB STL → 3MF 15.8 秒（7.4 MB）、→ OBJ 14.7 秒（414 MB）；200 MB STL → 3MF 66.6 秒（导出时页面卡住不动）、→ OBJ **失败**（内存不够，提示是我们写的那句大白话）。
+
+没测：手机、Safari、Firefox、真显卡、大的真实 STEP、500 MB 以上的导出。
+
+**结论**：拖放框那句「a few hundred MB usually works in a desktop browser」对**打开** STL/OBJ 成立（500 MB 两次都打开）。可以写成实测数字的：「a 200 MB STL (4 million triangles) opens in about 5 seconds in desktop Chrome」。导出要另说：200 MB 转 OBJ 会失败。手机还要 Jiayi 实测（50 MB、200 MB 各一个）。
+
+**实测发现的线上 bug：STL→STEP 在约 10 万个三角面以上导出失败**
+- 现象：7.8 万面以下正常；10.2 万面（5 MB 的 STL）和 22 万面都报「Export failed: Maximum call stack size exceeded」。页面上写的上限是 30 万面，实际到不了。
+- 原因：src/app.js 合并零件时用了 `push(...数组)`，数组太大就溢出，而且发生在「超过 30 万面」的友好提示之前。
+- 修复已做在分支 `fix-step-export-large`（ea31fa8，只改一行）：10.2 万面导出 96 MB 的 STEP（4.5 秒）、22 万面导出 210 MB（8.9 秒）、100 万面正确提示超过 30 万面；单元测试全过，本地全站检查 0 失败。**这是功能修复、不改页面文字，建议不等冻结期，Jiayi 说「上」就合并。**
+- 另一个较小的问题（没修，记着）：本站导出的大 STEP（36 MB 以上）自己的 STEP 查看器读不回来。真实 CAD 软件能不能读，要拿 FreeCAD 试。
+
+**分支 `geo-copy`（c45cdaa，11 个提交，一处一个，冻结期后一次上一处）**
+- 4 页开头第一句：png-to-stl、3d-text-generator、3d-print-cost-calculator、3d-name-plate-generator。
+- 「no limits」→「no sign-up, no daily limit」：拖放框一句 + 3mf-to-stl、glb-to-stl、jpg-to-stl 的描述。标题里的 Unlimited 和德语都没动。
+- 出处链接 2 处（已打开核实）：glb-to-stl 的「metres」→ Khronos glTF 2.0 规范；stl-to-3mf 的 unit="millimeter" → 3MF 联盟核心规范。配套改了 build.mjs 的外链白名单（要和这两处一起上）。
+- 没做：step-file-viewer 的 ISO 10303 出处（那句在 FAQ 里，FAQ 不支持链接）；lithophane-maker 自己的拖放框提示还写着「no limits」，等 Jiayi 定。
+- 单元测试全过，本地全站检查 0 失败。
