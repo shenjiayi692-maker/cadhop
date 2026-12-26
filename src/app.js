@@ -311,7 +311,7 @@ function wireControls() {
       else if (fmt === '3mf') save(write3mf(worldParts(root), zipSync, strToU8), '3mf', 'model/3mf');
       else if (fmt === 'step') {
         const parts = worldParts(root); const all = { positions: [], indices: [] };
-        for (const p of parts) { const o = all.positions.length / 3; all.positions.push(...p.positions); for (const i of p.indices) all.indices.push(i + o); }
+        for (const p of parts) { const o = all.positions.length / 3; for (const v of p.positions) all.positions.push(v); for (const i of p.indices) all.indices.push(i + o); } // no push(...spread): it overflows the call stack near 100,000 triangles
         if (all.indices.length / 3 > 300000) throw new Error('more than 300,000 triangles — simplify the mesh first');
         save(writeStep(all, src.name.replace(/[^\w-]/g, '_')), 'step', 'application/step');
       }
