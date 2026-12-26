@@ -31,6 +31,11 @@ const SECTION_TAGS = new Set(['p', 'ul', 'li', 'strong', 'em', 'code', 'table', 
 // The only outside addresses a page body may link to: our own open-source code, and our own related site
 // (SKP Older, linked once from /obj-to-stl/; one contextual link, never site-wide).
 const OWN_LINKS = ['https://github.com/shenjiayi692-maker/stl-to-step', 'https://skpolder.com/'];
+// Source links: the official specification behind a fact the page states (at most one per page, on the existing words).
+const SOURCE_LINKS = [
+  'https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#coordinate-system-and-units', // glTF units are metres (/glb-to-stl/)
+  'https://github.com/3MFConsortium/spec_core/blob/master/3MF%20Core%20Specification.md', // 3MF model unit attribute (/stl-to-3mf/)
+];
 for (const p of pages) {
   if (p.h2 !== undefined && (typeof p.h2 !== 'object' || Object.keys(p.h2).some((k) => !['howto', 'faq'].includes(k)))) console.warn(`warning: ${p.slug || '/'}: "h2" takes only "howto" and "faq"`);
   if (p.sections === undefined) continue;
@@ -40,7 +45,7 @@ for (const p of pages) {
     for (const [, tag, attrs] of x.html.matchAll(/<\s*([a-zA-Z][\w-]*)([^>]*)>/g)) {
       const t = tag.toLowerCase();
       if (!SECTION_TAGS.has(t)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] uses <${t}> (allowed: ${[...SECTION_TAGS].join(', ')})`);
-      else if (t === 'a' && !/^\s*$/.test(attrs) && !/\shref="\/(?!\/)[^"]*"/.test(attrs) && !OWN_LINKS.some((u) => attrs === ` href="${u}"`)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] link must be internal (href="/..."): <a${attrs}>`);
+      else if (t === 'a' && !/^\s*$/.test(attrs) && !/\shref="\/(?!\/)[^"]*"/.test(attrs) && ![...OWN_LINKS, ...SOURCE_LINKS].some((u) => attrs === ` href="${u}"`)) console.warn(`warning: ${p.slug || '/'}: sections[${i}] link must be internal (href="/..."): <a${attrs}>`);
     }
   });
 }
