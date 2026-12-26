@@ -11,7 +11,7 @@
     "out": "stl",
     "outputs": ["stl", "3mf", "obj", "glb"],
     "defaults": { "rShape": "flat", "rAngle": 120, "rWidth": 100, "rFrame": 3, "rBase": 0.8, "rRelief": 2.2, "rMode": "dark", "rDetail": "500" },
-    "uploadHint": "or click to choose a photo (JPG, PNG, WebP) · free, no limits · your photo stays on your computer",
+    "uploadHint": "or click to choose a photo (JPG, PNG, WebP) · free, no sign-up, no daily limit · your photo stays on your computer",
     "steps": [
       "Drop a photo into the box. Crop it to the subject first; portraits and scenes with clear light and shade work best.",
       "Choose Flat, Curved (set the curve in degrees) or Cylinder, the width and the frame. The defaults (0.8 mm thinnest, 3.0 mm thickest, 100 mm wide, 3 mm frame) suit most prints.",
