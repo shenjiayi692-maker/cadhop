@@ -773,7 +773,7 @@
     "title": "PNG to STL — Logo or Silhouette to Solid 3D Shape, Free",
     "h1": "Convert PNG to STL: Logo to 3D Shape",
     "description": "Turn a PNG logo, icon or silhouette into a solid STL with straight walls: set width and height in mm, holes stay open. Free, in your browser, no upload.",
-    "lead": "Drop a logo, icon or silhouette and get a solid 3D shape for a keychain, sign, wall art or cookie cutter. The outline is cut from the PNG's transparent background (or from dark against light), extruded straight up to the height you set and sized in millimetres. Letters keep their holes.",
+    "lead": "This PNG to STL converter turns a logo, icon or silhouette into a solid 3D shape for a keychain, sign or wall art, right in your browser. The outline is cut from the PNG's transparent background (or from dark against light), extruded straight up to the height you set and sized in millimetres. Letters keep their holes.",
     "kind": "convert",
     "accept": [
       "png",
