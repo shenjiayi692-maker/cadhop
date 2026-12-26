@@ -501,7 +501,7 @@
     "uploadHint": "Choose a .glb or self-contained .gltf file. If your model uses a separate .bin or texture file, export it as one .glb first.",
     "title": "GLB to STL Converter (glTF to STL) — Free, No Upload",
     "h1": "Convert GLB / glTF to STL",
-    "description": "Convert GLB and glTF models to STL for 3D printing. Metres are scaled to millimetres automatically. Free, in your browser, no upload, no limits.",
+    "description": "Convert GLB and glTF models to STL for 3D printing. Metres are scaled to millimetres automatically. Free, in your browser, no upload, no daily limit.",
     "lead": "This GLB to STL converter turns a .glb or self-contained .gltf model from Sketchfab, Blender, an AI 3D generator or a game asset pack into one STL for your slicer. glTF stores sizes in metres, so the converter multiplies them by 1000 to get millimetres and shows the final size before you download.",
     "kind": "convert",
     "accept": [
