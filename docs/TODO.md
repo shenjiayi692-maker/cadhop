@@ -473,3 +473,45 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 - 周记（docs/WEEKLY.md 12-21）：12-13～19 展示 166（上周 568），12-16～19 每天 0；网站能打开、没有 noindex、没有人工处罚、仍有 23 页收录。
 - 同期 Google 在调排名：12 月核心更新 12-02 开始、12-18 结束（Google 12-17 才公布开始日期）；12-08～09 还有一次反垃圾更新；1 月核心更新已预告。GeoUnpack 12-09～15 也同样掉到每天个位数。
 - 结论：先不改页面（冻结期本来就到 12-29）。12-28 周记和 12-29 复查看：核心更新结束后展示有没有回来。仍是 0 → 用 GSC 网址检查看首页和 /step-to-stl/ 的抓取与索引状态，再定。
+
+## 2026-12-26 两条日本线索评估（第七、八轮选题）：现在都不做
+
+**线索一：日语 DXF 查看页。结论：不做，放到 2-27 三个月复盘再议。**
+- 前提不成立：线索说“先拿日文 DXF 在现有查看器里打开”，但 CadHop **没有 DXF 查看功能**（12-11 已确认：全站只有 3D 格式，没有 dwg/dxf 页）。要做就是从零做一个 2D 查看器，不是加一页。
+- 工作量：2D 图纸渲染（可用 MIT 的 dxf-parser，渲染要自己接）；旧图纸里的日文：R2004 及以前的 DXF 按 $DWGCODEPAGE（日文图一般是 ANSI_932，即 Shift-JIS）存文字，要单独解码；图纸常用的 SHX 字体浏览器里没有，只能用系统字体近似；还要新开 /ja/ 语言区，日语页需要找日语母语者校对（和德语一样）。
+- 和本站方向：CadHop 的访客是 3D 打印和 3D CAD 用户，2D 建筑图纸是另一群人。
+- 排期：上线队列已经排到 2 月底（stl-dimensions → gcode → cookie → 两个德语页），一次一页。
+- 如果 2-27 复盘把本站归为“重点发展”，第一步是半天的技术试验：dxf-parser + 三张带日文标注的真实 DXF（新旧版本各有），能正确显示日文再谈页面。
+
+**线索二：JWW 查看和转 DXF。结论：不做，并入第 8 条（12-10 的 JWW 候选），排在线索一后面。**
+- 新查到：有两个 MIT 许可、编译成 WebAssembly 的解析库（npm 的 jww-parser；ezjww，Rust 写的，能读 JWW/JWS、导出 DXF），浏览器里本地跑是可能的。
+- 新风险：Jw_cad 2025-06 的 v10.01 为了支持 Unicode（UTF-16）大改了源代码（窓の杜 2025-06-24），新版存的 JWW 这两个库读不读得了要实测。
+- 仍未知：JWW 格式本身的使用条件；转 DWG 仍做不到（要商业库）。
+- 单个词的量很小（第一名转换页每月约 58 次访问），和线索一一样要新开日语区。
+
+## 2026-12-26 GEO 自查（按大罗 12-24 分享；嘉宾经验，不是哥飞实测）
+
+冻结期到 12-29：下面写法类的改动全部排到冻结期之后，而且按“排名页一次只改一处”的规矩分批。不为 GEO 加页面。
+
+| # | 检查项 | 结果 | 证据 | 建议动作 | 要 Jiayi 操作 |
+|---|---|---|---|---|---|
+| 1 | robots.txt 和拦截爬虫 | 过（Cloudflare 后台未知） | 线上 robots.txt 只有 `User-agent: * / Allow: /` 和 sitemap，没有任何 AI 爬虫被屏蔽，也没有 Cloudflare 托管的 robots 内容；代码里没有按 UA 拦截的逻辑（functions/ 只有统计接口 e.js）；用抓取工具取页面正常返回 | 请在 Cloudflare 后台看 cadhop.com 的「AI 爬虫」相关开关（Security › Bots 里的 Block AI bots / AI Crawl Control），没开就保持；开了就关掉（本站没有保密内容） | 要：登录 Cloudflare 看一眼并截图 |
+| 2 | 正文在不执行 JS 的 HTML 里 | 过 | 静态站。抽查首页、/stl-to-step/、/step-file-viewer/、/3d-text-generator/、/3d-print-cost-calculator/、/lithophane-maker/、/de/stl-to-step/：H1、开头说明、全部 FAQ 答案（24 页逐条比对，0 条缺失）、对照表都在 HTML 正文里，FAQ 没有折叠（页面里 0 个 details） | 无 | 不要 |
+| 3 | 正文第一句说清做什么 | 大部分过；4 页不过 | 14 个英文转换和查看页都以“This X converter/viewer …”开头并列出格式。不过：/png-to-stl/（“Drop a logo…”，没说是什么工具）、/3d-text-generator/（以问句开头）、/3d-print-cost-calculator/（“Drop your model…”）、/3d-name-plate-generator/（一长串操作）。4 个德语页以问句开头（刚经过母语复核）。12-05 发现的“19 页重复工具选项文字”已在 12-06 解决：选项面板放进了 `<template>`，不再算正文 | 改写建议见下方 | 确认改写文字 |
+| 4 | 卖点有数字和适用范围 | 部分不过 | 文案整体很具体，基本没有“快、安全、最好”。问题有两处：① 4 个标题写“Unlimited”（首页、3mf-to-stl、obj-to-stl、stl-to-obj），3 个描述和拖放框写“no limits”，但 STEP 导出上限是 30 万个三角面；② 拖放框写“a few hundred MB usually works in a desktop browser”，仓库里**没有大文件实测记录** | 见下方第 4 项 | 确认措辞；手机实测要她 |
+| 5 | 关键事实不只在图片或折叠里 | 过 | 支持格式、STEP 30 万面上限、不上传都是拖放框下的纯文字；“保留/丢失”是 HTML 表格；隐藏的只有选文件后才出现的操作控件 | 无 | 不要 |
+| 6 | 结论旁边有出处 | 不过 | 24 页里只有 2 页有站外链接（stl-to-step 链到自己的开源仓库、obj-to-stl 链到 skpolder），都不是出处 | 冻结后挑带硬事实的句子补出处，一次一页：glTF 用米（Khronos glTF 2.0 规范）、3MF 内置毫米（3MF 联盟规范）、STEP 是 ISO 10303、PrusaSlicer/Bambu Studio 能直接打开 STEP/OBJ（官方帮助页，德语复核材料里已有链接） | 不要（上线前给她看） |
+| 7 | 自排第一的榜单 / alternative 对比页 | 过（没有） | 24 个页面里没有“best/top/vs/alternative”页 | 无；以后要做对比页时按“分场景、写短板、不给总排名”写 | 不要 |
+| 8 | 真实用户问题和 AI 来源访问 | 有问题词；AI 来源 0 | GSC 近 90 天（12-26 在她 Chrome 里只读）问句：how to convert stp to stl（4 次展示，第 81 名）、how to open stl（2）、what do i need to open a step file（1）、how to convert gltf to stl（1）、how to online stl viewer（3，第 5 名）；另有 stl bearbeiten online（4，本站不能编辑 STL，不要去接）。D1 上线以来的来源：utm:libguide 10、bing.com 6、google.com 4、baidu 2 等，**没有 chatgpt.com / perplexity / claude.ai / gemini**（utm:claude-review 是我们自测） | 用上面前 3–4 个问句做第 6 步验证（改完隔一周，无痕窗口每个平台问 5–10 次） | 验证提问最好她在无痕窗口做 |
+
+**第 3 项改写建议（冻结后，一次一页）：**
+- /png-to-stl/：This PNG to STL converter turns a logo, icon or silhouette into a solid 3D shape for a keychain, sign or wall art, right in your browser.
+- /3d-text-generator/：This 3D text generator turns a word or name into a printable STL: type it, choose a font, letter height and depth, and download.
+- /3d-print-cost-calculator/：This 3D print cost calculator estimates filament, electricity and failed-print cost from your model or from the grams your slicer shows.
+- /3d-name-plate-generator/：This name plate generator makes a printable STL desk name plate or name tag (with optional key ring hole) from one or two lines of text.
+- 德语页暂不动（刚复核过，改了要再复核）。
+
+**第 4 项建议：**
+- 先实测，再写数字：在桌面 Chrome 上分别打开约 50 MB、200 MB、500 MB 的 STL 和一个大 STEP，记录能不能打开、用了几秒；手机（iPhone）再试 50 MB 和 200 MB。测完把拖放框那句改成实测值，例如“tested: a 200 MB STL opens in about N s in desktop Chrome”；测不过就删掉“a few hundred MB”。桌面部分我可以在本地用无头浏览器先测，手机要她。
+- “no limits” 的真实含义是“不限次数、不用注册、没有每日额度”，拖放框和描述里改成这个说法，并保留“STEP export: up to 300,000 triangles”。4 个标题里的 “Unlimited” 是排名页标题，**先不动**，等 GSC 稳定后再单独评估。
+- 各格式现状（只写已确认的）：全部在浏览器本地处理，文件不发到服务器（统计接口只记事件名、来源和页面路径）；STEP/IGES 第一次要下载约 7 MB 的 CAD 模块；STEP 导出上限 30 万个三角面；STL/3MF/OBJ/GLB 没有写死的大小上限，实际受浏览器内存限制（未实测）。
