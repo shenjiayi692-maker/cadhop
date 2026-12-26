@@ -5,7 +5,7 @@ export const UI = {
   en: {
     locale: 'en-US',
     dropTitle: 'Drop your {types} file here', dropTitleAny: 'Drop your 3D file here',
-    uploadHint: 'or click to choose · free, no limits · files stay on your computer',
+    uploadHint: 'or click to choose · free, no sign-up, no daily limit · files stay on your computer',
     formatsLine: 'Opens {list} · no fixed file size limit (a few hundred MB usually works in a desktop browser)',
     width: 'Width (mm)', base: 'Base (mm)', relief: 'Relief height (mm)', raised: 'Raised part', dark: 'Dark areas', light: 'Light areas',
     detail: 'Detail', detailLow: 'Low (fast)', detailNormal: 'Normal', detailHigh: 'High (big file)',
