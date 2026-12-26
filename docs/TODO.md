@@ -495,7 +495,7 @@ Jiayi 12-20：建议加的页面先做好；cookie cutter 不等 8 月，提前�
 
 | # | 检查项 | 结果 | 证据 | 建议动作 | 要 Jiayi 操作 |
 |---|---|---|---|---|---|
-| 1 | robots.txt 和拦截爬虫 | 过（Cloudflare 后台未知） | 线上 robots.txt 只有 `User-agent: * / Allow: /` 和 sitemap，没有任何 AI 爬虫被屏蔽，也没有 Cloudflare 托管的 robots 内容；代码里没有按 UA 拦截的逻辑（functions/ 只有统计接口 e.js）；用抓取工具取页面正常返回 | 请在 Cloudflare 后台看 cadhop.com 的「AI 爬虫」相关开关（Security › Bots 里的 Block AI bots / AI Crawl Control），没开就保持；开了就关掉（本站没有保密内容） | 要：登录 Cloudflare 看一眼并截图 |
+| 1 | robots.txt 和拦截爬虫 | 过（12-26 Jiayi 在 Cloudflare 后台确认：屏蔽 AI 爬虫的开关是关的） | 线上 robots.txt 只有 `User-agent: * / Allow: /` 和 sitemap，没有任何 AI 爬虫被屏蔽，也没有 Cloudflare 托管的 robots 内容；代码里没有按 UA 拦截的逻辑（functions/ 只有统计接口 e.js）；用抓取工具取页面正常返回 | 请在 Cloudflare 后台看 cadhop.com 的「AI 爬虫」相关开关（Security › Bots 里的 Block AI bots / AI Crawl Control），没开就保持；开了就关掉（本站没有保密内容） | ✅ 已看，不用改 |
 | 2 | 正文在不执行 JS 的 HTML 里 | 过 | 静态站。抽查首页、/stl-to-step/、/step-file-viewer/、/3d-text-generator/、/3d-print-cost-calculator/、/lithophane-maker/、/de/stl-to-step/：H1、开头说明、全部 FAQ 答案（24 页逐条比对，0 条缺失）、对照表都在 HTML 正文里，FAQ 没有折叠（页面里 0 个 details） | 无 | 不要 |
 | 3 | 正文第一句说清做什么 | 大部分过；4 页不过 | 14 个英文转换和查看页都以“This X converter/viewer …”开头并列出格式。不过：/png-to-stl/（“Drop a logo…”，没说是什么工具）、/3d-text-generator/（以问句开头）、/3d-print-cost-calculator/（“Drop your model…”）、/3d-name-plate-generator/（一长串操作）。4 个德语页以问句开头（刚经过母语复核）。12-05 发现的“19 页重复工具选项文字”已在 12-06 解决：选项面板放进了 `<template>`，不再算正文 | 改写建议见下方 | 确认改写文字 |
 | 4 | 卖点有数字和适用范围 | 部分不过 | 文案整体很具体，基本没有“快、安全、最好”。问题有两处：① 4 个标题写“Unlimited”（首页、3mf-to-stl、obj-to-stl、stl-to-obj），3 个描述和拖放框写“no limits”，但 STEP 导出上限是 30 万个三角面；② 拖放框写“a few hundred MB usually works in a desktop browser”，仓库里**没有大文件实测记录** | 见下方第 4 项 | 确认措辞；手机实测要她 |
